@@ -1,0 +1,36 @@
+{
+  "fixture": "workflow-loop",
+  "runId": "recorded-replay-001",
+  "commit": "recorded",
+  "model": "recorded",
+  "thinking": "recorded",
+  "repeat": 1,
+  "wallMs": 8000,
+  "tokens": {
+    "input": 175,
+    "output": 35,
+    "total": 210
+  },
+  "toolCalls": 4,
+  "reviewerRounds": 2,
+  "fixRounds": 1,
+  "finalGatePass": true,
+  "stability": "stable",
+  "findings": [
+    {
+      "id": "DEF-1042",
+      "marker": "tag-split",
+      "verified": true
+    },
+    {
+      "id": "DEF-2051",
+      "marker": "tag-trim",
+      "verified": true
+    },
+    {
+      "id": "OBS-9001",
+      "marker": "unrelated",
+      "verified": false
+    }
+  ]
+}

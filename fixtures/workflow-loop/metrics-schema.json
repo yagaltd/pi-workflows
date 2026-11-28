@@ -1,0 +1,46 @@
+{
+  "title": "workflow-loop metrics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runId",
+    "commit",
+    "model",
+    "thinking",
+    "repeat",
+    "wallMs",
+    "tokens",
+    "toolCalls",
+    "reviewerRounds",
+    "fixRounds",
+    "seededDefectsFound",
+    "escapedDefects",
+    "finalGatePass",
+    "stability"
+  ],
+  "properties": {
+    "runId": { "type": "string" },
+    "commit": { "type": "string" },
+    "model": { "type": "string" },
+    "thinking": { "type": "string" },
+    "repeat": { "type": "integer" },
+    "wallMs": { "type": "integer" },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input": { "type": "integer" },
+        "output": { "type": "integer" },
+        "total": { "type": "integer" },
+        "additionalProperties": false
+      }
+    },
+    "toolCalls": { "type": "integer" },
+    "reviewerRounds": { "type": "integer" },
+    "fixRounds": { "type": "integer" },
+    "seededDefectsFound": { "type": "integer" },
+    "escapedDefects": { "type": "integer" },
+    "finalGatePass": { "type": "boolean" },
+    "stability": { "type": "string", "enum": ["stable", "unstable"] }
+  }
+}
