@@ -86,3 +86,8 @@
 - **Read-only format gate** — mechanical `dprint check` on declared source includes; never writes files and never substitutes for reviewer judgment.
 - **Formatter profile** — deterministic detector output naming id, exact read-only check command, evidence paths, and offer/skip status; written only after explicit owner approval.
 - **Loud formatter SKIP** — missing formatter tool reported on stderr with exit 3 only when no other lint failure exists; never a PASS.
+
+### Glossary (plan 20261128-084)
+- **Design matrix** — advisory FR × DP map at `.workflows/docs/design-matrix/<slug>.md`; never a gate, verdict, or status change.
+- **Declared-order authority** — matrix classification is relative to declared FR/DP order; rows and columns are never silently permuted.
+- **Coupled-as-declared** — marks on both sides of the chosen triangle; a redesign or explicit reordering signal, not a pass.

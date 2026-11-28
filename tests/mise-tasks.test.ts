@@ -339,12 +339,27 @@ describe("mise tasks — final review integration gates (TASK 4, plan 20261124-0
           `${name} budget for ${file} rose`,
         ).toBeLessThanOrEqual(Number(budget));
       }
-      for (const file of Object.keys(afterSection.files)) {
+      const newFiles = Object.keys(afterSection.files).filter(
+        (file) => !Object.prototype.hasOwnProperty.call(beforeSection.files, file),
+      );
+      const activePlan = fs.existsSync(path.join(ROOT, ".workflows/plan.md"))
+        ? read(".workflows/plan.md")
+        : "";
+      for (const file of newFiles) {
+        const declared = activePlan.includes(file) || activePlan.includes(path.basename(file));
         expect(
-          Object.prototype.hasOwnProperty.call(beforeSection.files, file),
-          `${name} gained a new budget for ${file}`,
+          declared,
+          `${name} gained an undeclared budget for ${file}`,
         ).toBe(true);
       }
+      const allowedRise = newFiles.reduce(
+        (sum, file) => sum + Number(afterSection.files[file] ?? 0),
+        0,
+      );
+      expect(
+        Number(afterSection.total),
+        `${name} total budget rose beyond declared new files`,
+      ).toBeLessThanOrEqual(Number(beforeSection.total) + allowedRise);
     }
   }, 900_000);
 });

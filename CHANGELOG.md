@@ -1,3 +1,9 @@
+## 2026-11-28 — v0.15.25: Advisory design matrix — plan 20261128-084 complete (three tasks)
+
+- plan 20261128-084: `/design-matrix` produces an advisory FR × DP coupling map at `.workflows/docs/design-matrix/<slug>.md`.
+- Deterministic `design-matrix check` classifies diagonal / lower-triangular / upper-triangular / coupled without reordering rows or columns.
+- `/init`-style command integration stays optional in idea/plan/refactor/challenge; no status, verdict, gate, or plan mutation.
+
 ## 2026-11-27 — v0.15.24: Deterministic format checking — plan 20261127-083 complete (five tasks)
 
 - plan 20261127-083: `mise run format-check` adds a read-only dprint gate for TS/JS/MJS/JSON; Markdown stays under docs-lint.

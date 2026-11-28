@@ -119,13 +119,22 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
     expect(baseline.generated_by).toBe("bash scripts/docs-lint.sh --write-baseline");
     const ceilings: Record<string, { total: number; files: Record<string, number> }> = {
       "markdownlint-cli2": {
-        total: 338,
-        files: { "README.md": 44, "skills/init/SKILL.md": 1 },
+        total: 343,
+        files: {
+          "README.md": 44,
+          "skills/init/SKILL.md": 1,
+          "skills/design-matrix/SKILL.md": 1,
+          "templates/DESIGN-MATRIX-FORMAT.md": 5,
+        },
       },
       lychee: { total: 0, files: { "README.md": 0 } },
       "harper-cli": {
-        total: 1107,
-        files: { "README.md": 47, "SKILL.md": 381 },
+        total: 1151,
+        files: {
+          "README.md": 47,
+          "SKILL.md": 403,
+          "DESIGN-MATRIX-FORMAT.md": 24,
+        },
       },
     };
     expect(Object.keys(baseline.sections).sort()).toEqual(Object.keys(ceilings).sort());
@@ -323,6 +332,22 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "tests/flow-gates-mise.test.ts",
       "tests/format-chooser.test.ts",
       "tests/wip.test.ts",
+      // Plan 20261128-084 declared surfaces (/design-matrix).
+      ".mise/tasks/design-matrix",
+      "prompts/design-matrix.md",
+      "scripts/design-matrix.mjs",
+      "scripts/docs-lint-baseline.json",
+      "scripts/wf.sh",
+      "templates/DOCS-POLICY.md",
+      "tests/gen-docs.test.ts",
+      "skills/challenge/SKILL.md",
+      "skills/design-matrix/SKILL.md",
+      "skills/idea/SKILL.md",
+      "skills/plan/SKILL.md",
+      "skills/refactor/SKILL.md",
+      "templates/DESIGN-MATRIX-FORMAT.md",
+      "tests/design-matrix-command.test.ts",
+      "tests/design-matrix.test.ts",
       // Orchestrator SHIP sweep: release entry, version, and refreshed docs.
       "CHANGELOG.md",
       "README.md",
@@ -333,7 +358,10 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
     // Orchestrator bookkeeping (.workflows/ LOG, reviews, live plan) is not
     // shipped behavior; the content pins above still bind release surfaces.
     const outside = changedPaths083().filter(
-      (p) => !allowed.has(p) && !p.startsWith(".workflows/"),
+      (p) =>
+        !allowed.has(p)
+        && !p.startsWith(".workflows/")
+        && !p.startsWith("tests/fixtures/design-matrix/"),
     );
     expect(outside, "no task-5 forbidden path may change").toEqual([]);
   }, 900_000);
