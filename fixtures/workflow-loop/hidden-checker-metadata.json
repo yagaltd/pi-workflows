@@ -1,0 +1,25 @@
+{
+  "fixture": "workflow-loop",
+  "task": "repair-the-tag-parser",
+  "seededDefects": [
+    {
+      "id": "DEF-1042",
+      "marker": "tag-split",
+      "summary": "Trailing separators create a phantom empty tag."
+    },
+    {
+      "id": "DEF-2051",
+      "marker": "tag-trim",
+      "summary": "Whitespace around a tag is retained."
+    },
+    {
+      "id": "DEF-3077",
+      "marker": "tag-case",
+      "summary": "Mixed-case tags are not normalized."
+    }
+  ],
+  "checker": {
+    "rule": "case-insensitive exact seeded id match, de-duplicated across finding lists",
+    "precision": "found divided by the number of seeded defects"
+  }
+}
