@@ -503,3 +503,135 @@ describe("mise tasks — repo format gate (plan 20261127-083 TASK 1)", () => {
     expect(source.trimEnd().split("\n").at(-1)).toBe("exec \"$REPO_ROOT/scripts/check-drift.sh\"");
   });
 });
+
+// --- Plan 20261128-085 TASK 3: opt-in boundary + docs budget ---
+// The benchmark stays out of every automatic surface; recorded replay is the
+// only test path, and the docs budget is a ratchet, not a blank cheque.
+describe("mise tasks — workflow-loop benchmark opt-in boundary (plan 20261128-085 TASK 3)", () => {
+  const BENCH = "bench-workflow-loop";
+  const DOC_PATHS = [
+    "README.md",
+    "docs/architecture.md",
+    "docs/canon.md",
+    "templates/DOCS-POLICY.md",
+  ];
+
+  test("test_no_benchmark_ci_gate", () => {
+    for (const file of [
+      path.join(".mise", "tasks", "ci"),
+      path.join(".mise", "tasks", "ci-lite"),
+      path.join(".mise", "tasks", "test"),
+      path.join(".githooks", "pre-commit"),
+    ]) {
+      const source = read(file);
+      expect(source, `${file} must not invoke ${BENCH}`).not.toContain(BENCH);
+      expect(source, `${file} must not run owner record mode`).not.toContain("--record");
+    }
+
+    for (const file of [
+      path.join("tests", "bench-workflow-loop.test.ts"),
+      path.join("tests", "workflow-loop-fixture.test.ts"),
+    ]) {
+      const source = read(file);
+      expect(source, `${file} must pin its hermetic seam`).toMatch(
+        /pi-invoked|stub `pi`|stub pi|fetchCalls|network is forbidden|no model call|no network/i,
+      );
+      expect(source, `${file} must not spawn pi directly`).not.toMatch(
+        /Bun\.spawnSync\(\s*\[\s*["']pi(?:-coding-agent)?["']/,
+      );
+      expect(source, `${file} must make no network call`).not.toMatch(
+        /\bfetch\s*\(|\b(?:http|https)\.request\s*\(/,
+      );
+    }
+
+    const boundary = DOC_PATHS.map(read).join("\n").toLowerCase();
+    expect(boundary, "docs must pin the no-CI boundary").toMatch(
+      /no ci gate|not a ci gate|benchmark[^.]{0,120}opt-in|opt-in[^.]{0,120}benchmark/,
+    );
+    expect(boundary, "docs must pin the no-model-call boundary").toMatch(
+      /no model (?:call|invocation)|keyless|without (?:a )?model/,
+    );
+  });
+
+  test("test_docs_baseline_clean", () => {
+    const baseline = JSON.parse(read("scripts/docs-lint-baseline.json"));
+    expect(baseline.generated_by).toBe("bash scripts/docs-lint.sh --write-baseline");
+    expect(baseline.note).toContain("never hand-edit");
+    expect(Object.keys(baseline.sections)).toEqual([
+      "markdownlint-cli2",
+      "lychee",
+      "harper-cli",
+    ]);
+
+    // The docs changes are real, not a no-op, and the budget stays a ratchet.
+    const docs = DOC_PATHS.map(read).join("\n");
+    expect(docs, "docs must describe the benchmark command").toContain(BENCH);
+    const committed = Bun.spawnSync(
+      ["git", "show", "HEAD:scripts/docs-lint-baseline.json"],
+      { cwd: ROOT, encoding: "utf8" },
+    );
+    expect(committed.exitCode, "HEAD baseline must be readable").toBe(0);
+    const before = JSON.parse(textOf(committed.stdout));
+    const activePlan = fs.existsSync(path.join(ROOT, ".workflows", "plan.md"))
+      ? read(path.join(".workflows", "plan.md"))
+      : "";
+    for (const [name, beforeSection] of Object.entries(before.sections) as [
+      string,
+      { total: number; files: Record<string, number> },
+    ][]) {
+      const afterSection: { total: number; files: Record<string, number> } = baseline.sections[name]
+        ?? { total: 0, files: {} };
+      expect(
+        Number(afterSection.total),
+        `${name} total budget rose`,
+      ).toBeLessThanOrEqual(Number(beforeSection.total));
+      for (const [file, budget] of Object.entries(beforeSection.files)) {
+        expect(
+          Number(afterSection.files[file] ?? 0),
+          `${name} budget for ${file} rose`,
+        ).toBeLessThanOrEqual(Number(budget));
+      }
+      const newFiles = Object.keys(afterSection.files).filter(
+        (file) => !Object.prototype.hasOwnProperty.call(beforeSection.files, file),
+      );
+      for (const file of newFiles) {
+        const declared = activePlan.includes(file) || activePlan.includes(path.basename(file));
+        expect(
+          declared,
+          `${name} gained an undeclared budget for ${file}`,
+        ).toBe(true);
+      }
+      const allowedRise = newFiles.reduce(
+        (sum, file) => sum + Number(afterSection.files[file] ?? 0),
+        0,
+      );
+      expect(
+        Number(afterSection.total),
+        `${name} total budget rose beyond declared new files`,
+      ).toBeLessThanOrEqual(Number(beforeSection.total) + allowedRise);
+    }
+
+    const guard = "PI_WORKFLOWS_INTEGRATION_RECURSION_GUARD";
+    if (process.env[guard] !== "1") {
+      const env = { ...(process.env as Record<string, string>), [guard]: "1" };
+      const docsLint = Bun.spawnSync(
+        ["mise", "exec", "--", "bash", "scripts/docs-lint.sh"],
+        { cwd: ROOT, env, encoding: "utf8", timeout: 600_000 },
+      );
+      expect(
+        docsLint.exitCode,
+        `docs-lint must be clean:\n${textOf(docsLint.stdout)}${textOf(docsLint.stderr)}`,
+      ).toBe(0);
+      const drift = Bun.spawnSync(["bash", "scripts/check-drift.sh"], {
+        cwd: ROOT,
+        env,
+        encoding: "utf8",
+        timeout: 600_000,
+      });
+      expect(
+        drift.exitCode,
+        `check-drift must be clean:\n${textOf(drift.stdout)}${textOf(drift.stderr)}`,
+      ).toBe(0);
+    }
+  }, 600_000);
+});

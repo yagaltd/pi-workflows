@@ -163,3 +163,67 @@ describe("design-matrix docs — generated command table (plan 20261128-084 TASK
     ).toBe(true);
   });
 });
+
+// Plan 20261128-085 TASK 3 — the benchmark is a mise task, not a slash
+// command. Pin the generated prose/table split and the shipped wiring from
+// the sources of truth, without restating the harness implementation.
+describe("generated command + mise wiring — workflow-loop benchmark (plan 20261128-085 TASK 3)", () => {
+  test("test_gen_docs_and_mise_wiring", () => {
+    const bench = "bench-workflow-loop";
+    const read = (relative: string) => fs.readFileSync(path.join(ROOT, relative), "utf8");
+
+    const readme = read("README.md");
+    const generated = readCommands(readme);
+    expect(generated, "README generated markers are missing").not.toBeNull();
+    expect(generated, "generated table must match prompts/*.md").toBe(
+      buildSection(readPrompts(path.join(ROOT, "prompts"))),
+    );
+    expect(main(["--root", ROOT, "--check"]), "gen-docs --check must stay clean").toBe(0);
+    expect(generated, "no phantom slash command for a mise task").not.toContain(
+      `/${bench}`,
+    );
+    expect(
+      fs.existsSync(path.join(ROOT, "prompts", `${bench}.md`)),
+      "the benchmark must not be registered as a prompt",
+    ).toBe(false);
+
+    const prose = readme.replace(generated!, "");
+    expect(prose, "README prose must point at the mise task").toContain(
+      `mise run ${bench}`,
+    );
+    const policy = read("templates/DOCS-POLICY.md").toLowerCase();
+    expect(policy, "docs policy must record the benchmark command").toContain(bench);
+    expect(policy, "docs policy must name the generated table source").toContain(
+      "gen-docs",
+    );
+    expect(policy, "docs policy must name the mise task inventory").toContain(
+      ".mise/tasks",
+    );
+    expect(policy, "docs policy must describe generation, not hand-editing").toMatch(
+      /generated/i,
+    );
+
+    const tasks = fs.readdirSync(path.join(ROOT, ".mise", "tasks"));
+    expect(tasks, "mise task inventory must contain the benchmark").toContain(bench);
+    const task = read(path.join(".mise", "tasks", bench));
+    expect(task.startsWith("#!/usr/bin/env bash\n")).toBe(true);
+    expect(task).toContain("set -euo pipefail");
+    expect(task).toMatch(/^#MISE description="[^"]+"$/m);
+    expect(task).toMatch(
+      new RegExp(`^# Usage: mise run ${bench}(?: -- <args\\.\\.\\.>)?$`, "m"),
+    );
+    expect(task, "mise task must delegate to the shared launcher").toContain(
+      `./scripts/wf.sh ${bench} "$@"`,
+    );
+
+    const launcher = read("scripts/wf.sh");
+    expect(launcher, "wf.sh must dispatch the benchmark script").toMatch(
+      new RegExp(`\\b${bench}\\s+scripts/${bench}\\.ts`),
+    );
+    expect(fs.existsSync(path.join(ROOT, "scripts", `${bench}.ts`))).toBe(true);
+    expect(
+      fs.existsSync(path.join(ROOT, "tests", `${bench}.test.ts`)),
+      "the documented command must have hermetic tests",
+    ).toBe(true);
+  });
+});
