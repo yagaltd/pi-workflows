@@ -3,7 +3,7 @@
   "generated_by": "bash scripts/docs-lint.sh --write-baseline",
   "sections": {
     "markdownlint-cli2": {
-      "total": 337,
+      "total": 343,
       "files": {
         "AGENTS.md": 11,
         "README.md": 44,
@@ -34,6 +34,7 @@
         "skills/brainstorm/SKILL.md": 1,
         "skills/brainstorm/references/resume-protocol.md": 1,
         "skills/challenge/SKILL.md": 1,
+        "skills/design-matrix/SKILL.md": 1,
         "skills/docs-check/SKILL.md": 3,
         "skills/docs/SKILL.md": 4,
         "skills/explore/SKILL.md": 5,
@@ -49,6 +50,7 @@
         "templates/AGENTS.md": 3,
         "templates/CONTEXT-FORMAT.md": 1,
         "templates/CONTRACT-FORMAT.md": 2,
+        "templates/DESIGN-MATRIX-FORMAT.md": 5,
         "templates/DOCS-POLICY.md": 4,
         "templates/FOLLOW-UP-TABLE.md": 7,
         "templates/THINKING-TOOLS.md": 4
@@ -59,7 +61,7 @@
       "files": {}
     },
     "harper-cli": {
-      "total": 1105,
+      "total": 1151,
       "files": {
         "ADR-FORMAT.md": 9,
         "ADR.md": 1,
@@ -67,12 +69,13 @@
         "CONTEXT-FORMAT.md": 4,
         "CONTRACT-FORMAT.md": 19,
         "DECISION.md": 1,
+        "DESIGN-MATRIX-FORMAT.md": 24,
         "DOCS-POLICY.md": 34,
         "FOLLOW-UP-TABLE.md": 24,
         "PROPOSAL-FORMAT.md": 3,
         "README.md": 47,
         "REVIEW_GUIDELINES.md": 1,
-        "SKILL.md": 381,
+        "SKILL.md": 403,
         "STATUS-VOCABULARY.md": 7,
         "THINKING-TOOLS.md": 9,
         "abort.md": 9,

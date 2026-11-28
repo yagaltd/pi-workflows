@@ -9,6 +9,8 @@ Interview the user relentlessly about every aspect of their plan until reaching
 shared understanding. Walk down each branch of the design tree, resolving
 dependencies between decisions one-by-one.
 
+Optional advisory: `/design-matrix` maps coupling before grilling.
+
 ## Phase 1: READ EXISTING CONTEXT
 
 Before asking questions, gather existing knowledge:

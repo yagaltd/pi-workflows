@@ -10,6 +10,8 @@ argument-hint: "<idea description, repo paths, URLs, or constraints>"
 Productize an idea into an execution plan: evidence → decisions → plan →
 contracts. Do not implement.
 
+Optional advisory: `/design-matrix` maps coupling before grilling.
+
 ## Sieve Gate
 
 Before evidence, decisions, or planning, answer four forced questions from

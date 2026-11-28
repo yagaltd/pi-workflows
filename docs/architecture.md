@@ -37,6 +37,13 @@ restart, `/restart` rebuilds state from the repo-resolved resume digest (the
 repo you stand in — `bash scripts/resume-digest.sh` or the installed package
 copy) before anything dispatches.
 
+## Design Matrix (Advisory)
+
+`/design-matrix` is optional analysis for `/idea`, `/plan`, `/refactor`,
+and `/challenge`: coupling maps land in `.workflows/docs/design-matrix/`.
+Gate: `tests/prompt-doctrine.test.ts` — advisory only, never a gate,
+verdict, or status change.
+
 ## Output Format Policy
 
 The deterministic `decideOutputPolicy` (`scripts/output-policy.mjs`) is the
