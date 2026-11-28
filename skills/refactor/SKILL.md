@@ -10,6 +10,8 @@ argument-hint: "<scope or area to refactor>"
 Change code structure WITHOUT changing behavior. Same outputs, better shape.
 Verify with agent-spec that behavior is preserved.
 
+Optional advisory: `/design-matrix` maps coupling before restructuring.
+
 ## Phase 1: ASSESS
 
 Understand what needs to change and why.

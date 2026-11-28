@@ -72,6 +72,9 @@ One command per prompt file — descriptions from each prompt's frontmatter
 | `/verify` | Verify — run agent-spec guard on all contracts + full project checks |
 <!-- generated:commands:end -->
 
+`/design-matrix` is optional advisory analysis: it maps FR/DP coupling,
+never a gate, verdict, or plan change.
+
 ## The loop
 
 ```sh
@@ -247,7 +250,9 @@ A golden eval set lives in `.workflows/evals/golden/` — one JSON case per file
 
 ## Contributing
 
-PRs are welcome — before opening one, run `bun test` (suite green) and `bash scripts/check-drift.sh` (CLEAN), and respect the contract boundaries in [AGENTS.md](AGENTS.md).
+PRs are welcome — before opening one, run `bun test` (suite green) and
+`bash scripts/check-drift.sh` (CLEAN), and respect the contract boundaries
+in [AGENTS.md](AGENTS.md).
 
 ## License
 

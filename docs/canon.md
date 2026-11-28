@@ -64,3 +64,5 @@ agent-spec). It governs every Markdown file a human or agent reads in this repo.
    `bash scripts/docs-lint.sh --write-baseline`, never by hand (gate:
    `scripts/docs-lint.sh`, `scripts/profile-lint.sh`,
    `tests/prompt-doctrine.test.ts`, `tests/init-extract.test.ts`).
+11. `/design-matrix` maps coupling under `.workflows/docs/design-matrix/`
+   as advisory text, not a gate or verdict (`tests/prompt-doctrine.test.ts`).

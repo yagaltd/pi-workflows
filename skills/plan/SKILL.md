@@ -11,6 +11,8 @@ Decompose work into atomic tasks with verifiable contracts. Each worker task
 gets a `.spec` file upfront that defines Intent, Decisions, Boundaries, and
 Completion Criteria.
 
+Optional advisory: `/design-matrix` maps coupling before decomposition.
+
 ## Sieve Gate
 
 Before evidence, decisions, or planning, answer four forced questions from

@@ -59,6 +59,11 @@ lowered budgets (`bash scripts/docs-lint.sh --write-baseline`) — budgets
 that stay high after the debt is paid hide the next regression. Raising
 a budget requires the plan's explicit justification.
 
+## Advisory Matrix Artifacts
+
+`/design-matrix` writes advisory coupling maps under
+`.workflows/docs/design-matrix/`: never a gate, verdict, or status change.
+
 ## AGENTS.md (project) — binding rules + pointers, nothing else
 
 AGENTS.md is the most expensive real estate in the system: pi auto-loads
