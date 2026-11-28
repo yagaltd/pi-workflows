@@ -1890,12 +1890,15 @@ describe("prompt doctrine — Rust structural gate (TASK 1, plan 20261124-081)",
       "scripts/docs-lint.sh",
       ".deslop-please.allow",
     ];
+    // Plan 20261128-084 TASK 2 owns this new launcher task; every other
+    // .mise/tasks/ path stays forbidden for the older boundary pin.
+    const designMatrixTask = ".mise/tasks/design-matrix";
     expect(
       changed.filter(
         (p) =>
           forbidden.includes(p)
           || /\.allow$/.test(p)
-          || p.startsWith(".mise/tasks/"),
+          || (p.startsWith(".mise/tasks/") && p !== designMatrixTask),
       ),
     ).toEqual([]);
     // the boundary check is non-vacuous: the contracted wiring landed
