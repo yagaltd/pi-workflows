@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Check a design-matrix artifact deterministically (read-only)"
+# Usage: mise run design-matrix
+set -euo pipefail
+
+./scripts/wf.sh design-matrix "$@"

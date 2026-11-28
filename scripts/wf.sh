@@ -31,6 +31,7 @@ subcommands:
   wip              scripts/wip.mjs
   output-policy    scripts/output-policy-cli.mjs
   open-diagram-render scripts/open-diagram-render.mjs
+  design-matrix      scripts/design-matrix.mjs
 EOF
 }
 
@@ -65,5 +66,6 @@ case "$cmd" in
   wip)            exec node    "$root/scripts/wip.mjs"              "$@" ;;
   output-policy) exec node "$root/scripts/output-policy-cli.mjs" "$@" ;;
   open-diagram-render) exec node "$root/scripts/open-diagram-render.mjs" "$@" ;;
+  design-matrix) exec node "$root/scripts/design-matrix.mjs" "$@" ;;
   *) usage; exit 2 ;;
 esac
