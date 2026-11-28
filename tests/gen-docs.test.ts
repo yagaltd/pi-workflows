@@ -131,3 +131,35 @@ describe("gen-docs (plan 20261104-060 T2)", () => {
     }
   });
 });
+
+// Plan 20261128-084 TASK 3 — docs + optional integration.
+// Contract: .workflows/specs/task-3.spec
+// RED-first: TASK 1 landed the generated row; TASK 3 owns the prose pointer
+// that makes the command discoverable outside the generated table.
+describe("design-matrix docs — generated command table (plan 20261128-084 TASK 3)", () => {
+  test("test_commands_table_includes_design_matrix", () => {
+    const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+    const promptFile = path.join(ROOT, "prompts", "design-matrix.md");
+    expect(fs.existsSync(promptFile), "missing prompts/design-matrix.md").toBe(true);
+    const description = parseFrontmatter(fs.readFileSync(promptFile, "utf8")).description;
+    expect(typeof description, "design-matrix prompt needs a description").toBe("string");
+    expect((description as string).length, "description must be non-empty").toBeGreaterThan(0);
+
+    const expected = buildSection(readPrompts(path.join(ROOT, "prompts")));
+    const actual = readCommands(readme);
+    expect(actual, "README generated table markers are missing").not.toBeNull();
+    expect(actual, "generated table must be byte-stable against prompts/*.md").toBe(expected);
+    expect(main(["--root", ROOT, "--check"]), "gen-docs --check must stay clean").toBe(0);
+
+    const row = `| \`/design-matrix\` | ${description} |`;
+    expect(expected.split("\n"), "generated table lacks the /design-matrix row").toContain(row);
+    expect(actual!.split("\n"), "README table lacks the /design-matrix row").toContain(row);
+
+    // Outside the markers is hand-written prose (TASK 3), not generated output.
+    const prose = readme.replace(actual!, "");
+    expect(
+      /`\/design-matrix`/.test(prose),
+      "README prose outside the generated table must point to /design-matrix",
+    ).toBe(true);
+  });
+});
