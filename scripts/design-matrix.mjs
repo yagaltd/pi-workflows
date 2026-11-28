@@ -89,7 +89,7 @@ function table(lines) {
         .replace(/^\|/, "")
         .replace(/\|$/, "")
         .split("|")
-        .map((cell) => cell.trim()),
+        .map((cell) => cell.trim())
     )
     .filter((cells) => !cells.every((cell) => /^:?-{3,}:?$/.test(cell)));
 }
@@ -111,8 +111,8 @@ function analyze(text) {
   const [header, ...data] = rows;
   if (!header) findings.push("missing matrix table");
   else if (
-    header.length !== dpOrder.length + 1 ||
-    header.slice(1).join("|") !== dpOrder.join("|")
+    header.length !== dpOrder.length + 1
+    || header.slice(1).join("|") !== dpOrder.join("|")
   ) {
     findings.push("matrix columns do not match declared DP order");
   }

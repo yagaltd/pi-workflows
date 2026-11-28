@@ -127,7 +127,10 @@ describe("design matrix checker (plan 20261128-084 TASK 2)", () => {
       fs.mkdirSync(scriptsDir, { recursive: true });
       const copiedLauncher = path.join(scriptsDir, "wf.sh");
       fs.copyFileSync(LAUNCHER, copiedLauncher);
-      fs.writeFileSync(path.join(scriptsDir, "design-matrix.mjs"), "console.log(JSON.stringify(process.argv.slice(2)))\n");
+      fs.writeFileSync(
+        path.join(scriptsDir, "design-matrix.mjs"),
+        "console.log(JSON.stringify(process.argv.slice(2)))\n",
+      );
       const args = ["check", "two words.md"];
       const forwarded = spawnSync("bash", [copiedLauncher, "design-matrix", ...args], {
         cwd: sandbox,
