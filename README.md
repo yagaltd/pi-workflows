@@ -55,6 +55,7 @@ One command per prompt file — descriptions from each prompt's frontmatter
 | `/challenge` | Challenge — adversarial grill of your plan against domain model, sharpens terminology, updates .workflows/CONTEXT.md inline |
 | `/contract` | Show contract — display the agent-spec contract for a task |
 | `/debug` | Debug — hypothesis-driven investigation for complex bugs |
+| `/design-matrix` | Design matrix — advisory FR/DP coupling map; never a verdict, gate, or plan change |
 | `/docs` | Docs — generate/update project documentation |
 | `/explore` | Explore — parallel multi-angle research, kill/pivot/proceed with evidence |
 | `/fix` | Fix bug — feedback loop, hypotheses, regression test, verifies with agent-spec |
