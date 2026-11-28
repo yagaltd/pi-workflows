@@ -13,6 +13,7 @@ subcommands:
   judge-context    scripts/check-judge-context.mjs
   lessons          scripts/lessons.mjs
   bench            scripts/bench-intake-triage.ts
+  bench-workflow-loop scripts/bench-workflow-loop.ts
   archive-check    scripts/check-archive.sh
   proof-ledger     scripts/proof-ledger.mjs
   eval-golden      scripts/eval-golden.mjs
@@ -48,6 +49,7 @@ case "$cmd" in
   judge-context)  exec node    "$root/scripts/check-judge-context.mjs" "$@" ;;
   lessons)        exec node    "$root/scripts/lessons.mjs"            "$@" ;;
   bench)          exec bun     "$root/scripts/bench-intake-triage.ts" "$@" ;;
+  bench-workflow-loop) exec bun "$root/scripts/bench-workflow-loop.ts" "$@" ;;
   archive-check)  exec bash    "$root/scripts/check-archive.sh"       "$@" ;;
   proof-ledger)   exec node    "$root/scripts/proof-ledger.mjs"       "$@" ;;
   eval-golden)    exec node    "$root/scripts/eval-golden.mjs"        "$@" ;;
