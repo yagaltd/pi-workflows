@@ -75,6 +75,26 @@ One command per prompt file — descriptions from each prompt's frontmatter
 `/design-matrix` is optional advisory analysis: it maps FR/DP coupling,
 never a gate, verdict, or plan change.
 
+## Workflow Loop Benchmark (Opt-In)
+
+`mise run bench-workflow-loop` wraps `scripts/bench-workflow-loop.ts`; it is
+a local measurement, not a CI gate. Replay is the default and needs no
+model call, key, or network:
+
+```sh
+mise run bench-workflow-loop -- replay \
+  --jsonl fixtures/workflow-loop/recorded-replay.json \
+  --out out/after.json --repeat N
+```
+
+`--record` is owner-only: it requires local Pi auth, pins the model and
+thinking, and isolates each repeat in fresh session/agent directories.
+Record a baseline with `mise run bench-workflow-loop -- --record
+--baseline out/before.json`; compare two files with
+`mise run bench-workflow-loop -- report --before out/before.json --after
+out/after.json`. The report prints median and spread for cost, rounds, and
+precision; it adds no pass/fail verdict.
+
 ## The loop
 
 ```sh

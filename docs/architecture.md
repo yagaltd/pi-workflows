@@ -1,7 +1,7 @@
 ---
 generated_by: pi-workflows plan lifecycle
 generated_at: 2026-10-29
-stale_after: 2026-11-28
+stale_after: 2026-12-31
 ---
 
 # Architecture
@@ -43,6 +43,22 @@ copy) before anything dispatches.
 and `/challenge`: coupling maps land in `.workflows/docs/design-matrix/`.
 Gate: `tests/prompt-doctrine.test.ts` — advisory only, never a gate,
 verdict, or status change.
+
+## Workflow Loop Benchmark (Opt-In)
+
+`mise run bench-workflow-loop` wraps `scripts/bench-workflow-loop.ts`.
+The pipeline is fixed fixture → hidden checker → Pi runner → `JSONL`
+transcript → parser → metrics JSON → before/after report. The fixture
+(`fixtures/workflow-loop/`) holds one repair task, seeded defects, a hidden
+checker, and a recorded replay transcript. The runner reads that replay by
+default: parsing timestamped `JSONL` needs no model call, network, or key;
+`--record` is an owner-run path with local Pi auth and a pinned model and
+thinking. The parser turns assistant usage, tool events, reviewer, and fix
+rounds into metrics rows; repeated runs are stable only when outcomes agree.
+`report --before <file> --after <file>` compares two metrics files by
+median and spread for cost, rounds, and precision. The report is
+descriptive; there is no CI gate, and tests use recorded replay only
+(gate: `tests/bench-workflow-loop.test.ts`).
 
 ## Output Format Policy
 

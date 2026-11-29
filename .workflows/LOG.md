@@ -419,3 +419,5 @@ All 6 checks PASS. No FAILs, no SKIPs. Archive-state note (check 1, transparent)
 20261128 EXECUTE 20261128-084 approved by owner — add advisory /design-matrix command and checker; wave 1 TDD testers dispatched.
 
 20261128 SHIP 20261128-084 design-matrix — advisory FR/DP analysis and deterministic checker.
+
+20261128 EXECUTE 20261128-085 approved by owner — workflow-loop benchmark harness; wave 1 TDD testers dispatched.

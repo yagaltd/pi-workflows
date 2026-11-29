@@ -1,7 +1,7 @@
 ---
 generated_by: pi-workflows plan lifecycle
 generated_at: 2026-10-29
-stale_after: 2026-11-28
+stale_after: 2026-12-31
 ---
 
 # Docs canon
@@ -66,3 +66,8 @@ agent-spec). It governs every Markdown file a human or agent reads in this repo.
    `tests/prompt-doctrine.test.ts`, `tests/init-extract.test.ts`).
 11. `/design-matrix` maps coupling under `.workflows/docs/design-matrix/`
    as advisory text, not a gate or verdict (`tests/prompt-doctrine.test.ts`).
+12. `mise run bench-workflow-loop` is an opt-in local measurement, not a
+   gate: it wraps `scripts/bench-workflow-loop.ts` and reads
+   `fixtures/workflow-loop/`; replay needs no model call, `--record` is
+   owner-run, and the report compares two files descriptively (gate:
+   `tests/bench-workflow-loop.test.ts`).

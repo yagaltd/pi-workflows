@@ -133,9 +133,13 @@ describe("workflow-loop fixture — hidden correctness (plan 20261128-085 TASK 1
       (file) => SOURCE_RE.test(file) && METADATA_RE.test(path.basename(file)),
     );
     for (const file of [metadataFile, ...checkerFiles]) {
-      expect(lowerPrompt.includes(path.basename(file).toLowerCase()), `checker identifier ${path.basename(file)} leaked into the prompt`).toBe(false);
+      expect(
+        lowerPrompt.includes(path.basename(file).toLowerCase()),
+        `checker identifier ${path.basename(file)} leaked into the prompt`,
+      ).toBe(false);
     }
-    expect(/\bchecker\b|\bseeded\b|\bprecision\b|escapeddefects/i.test(prompt), "prompt must not name checker concepts").toBe(false);
+    expect(/\bchecker\b|\bseeded\b|\bprecision\b|escapeddefects/i.test(prompt), "prompt must not name checker concepts")
+      .toBe(false);
   });
 
   test("test_metrics_schema_complete", async () => {
@@ -147,7 +151,9 @@ describe("workflow-loop fixture — hidden correctness (plan 20261128-085 TASK 1
     } else {
       expect(SOURCE_RE.test(schemaFile!), "metrics schema must be JSON or an importable module").toBe(true);
       const mod = await import(pathToFileURL(schemaFile!).href) as JsonObject;
-      const exported = Object.entries(mod).find(([name, value]) => /SCHEMA/i.test(name) && value && typeof value === "object")?.[1];
+      const exported = Object.entries(mod).find(([name, value]) =>
+        /SCHEMA/i.test(name) && value && typeof value === "object"
+      )?.[1];
       expect(exported, "metrics schema module must export a schema object").toBeDefined();
       schema = exported as JsonObject;
     }
@@ -176,17 +182,28 @@ describe("workflow-loop fixture — hidden correctness (plan 20261128-085 TASK 1
       expect(required.includes(field), `metrics schema must require ${field}`).toBe(true);
       const declared = typeof props[field] === "string" ? props[field] : props[field]?.type;
       const ok = Array.isArray(expected) ? expected.includes(declared) : declared === expected;
-      expect(ok, `${field} must be declared as ${Array.isArray(expected) ? expected.join(" or ") : expected}, got ${declared}`).toBe(true);
+      expect(
+        ok,
+        `${field} must be declared as ${Array.isArray(expected) ? expected.join(" or ") : expected}, got ${declared}`,
+      ).toBe(true);
     }
 
     const tokenProps: JsonObject = props.tokens?.properties ?? props.tokens;
     for (const tokenField of ["input", "output", "total"]) {
-      const declared = typeof tokenProps[tokenField] === "string" ? tokenProps[tokenField] : tokenProps[tokenField]?.type;
-      expect(["number", "integer"].includes(declared), `tokens.${tokenField} must be numeric, got ${declared}`).toBe(true);
+      const declared = typeof tokenProps[tokenField] === "string"
+        ? tokenProps[tokenField]
+        : tokenProps[tokenField]?.type;
+      expect(["number", "integer"].includes(declared), `tokens.${tokenField} must be numeric, got ${declared}`).toBe(
+        true,
+      );
     }
 
-    expect(schema.additionalProperties ?? props.additionalProperties, "schema must reject extra top-level metrics with additionalProperties:false").toBe(false);
-    expect(tokenProps.additionalProperties, "schema must reject extra token fields with additionalProperties:false").toBe(false);
+    expect(
+      schema.additionalProperties ?? props.additionalProperties,
+      "schema must reject extra top-level metrics with additionalProperties:false",
+    ).toBe(false);
+    expect(tokenProps.additionalProperties, "schema must reject extra token fields with additionalProperties:false")
+      .toBe(false);
   });
 
   test("test_replay_no_model_network", async () => {
@@ -198,7 +215,8 @@ describe("workflow-loop fixture — hidden correctness (plan 20261128-085 TASK 1
     const artifact = JSON.parse(replayText) as JsonObject;
 
     const NETWORK_RE = /\bfetch\s*\(|\b(?:https?|net)\.request\b|node:https|node:net|new WebSocket\b/i;
-    const KEY_RE = /\b(?:ANTHROPIC_API_KEY|OPENAI_API_KEY|GOOGLE_API_KEY|API_KEY|ACCESS_TOKEN|CLIENT_SECRET)\b|\bsk-[A-Za-z0-9]{8,}\b|\bBearer\s+[A-Za-z0-9]/;
+    const KEY_RE =
+      /\b(?:ANTHROPIC_API_KEY|OPENAI_API_KEY|GOOGLE_API_KEY|API_KEY|ACCESS_TOKEN|CLIENT_SECRET)\b|\bsk-[A-Za-z0-9]{8,}\b|\bBearer\s+[A-Za-z0-9]/;
     for (const file of fixtureFiles().filter((f) => TEXT_RE.test(f))) {
       const source = fs.readFileSync(file, "utf8");
       expect(NETWORK_RE.test(source), `${path.basename(file)} must not make network calls`).toBe(false);
@@ -207,7 +225,10 @@ describe("workflow-loop fixture — hidden correctness (plan 20261128-085 TASK 1
     expect(/https?:\/\//.test(replayText), "recorded replay must not contain network endpoints").toBe(false);
 
     const replay = await exportedFunction(/^replay|^runreplay|^replayfixture/i);
-    expect(replay, "fixture must export a deterministic replay function (e.g. replayFixture(artifact)) under fixtures/workflow-loop/**").toBeDefined();
+    expect(
+      replay,
+      "fixture must export a deterministic replay function (e.g. replayFixture(artifact)) under fixtures/workflow-loop/**",
+    ).toBeDefined();
 
     const originalFetch = globalThis.fetch;
     let fetchCalls = 0;
@@ -245,17 +266,23 @@ describe("workflow-loop fixture — hidden correctness (plan 20261128-085 TASK 1
     expect(recorded.length, "fixture truth must include at least one escaped defect").toBeLessThan(ids.length);
 
     const checker = await exportedFunction(/^check|^score|^evaluate/i);
-    expect(checker, "fixture must export a hidden checker function (e.g. checkFixture(findings, truth)) under fixtures/workflow-loop/**").toBeDefined();
+    expect(
+      checker,
+      "fixture must export a hidden checker function (e.g. checkFixture(findings, truth)) under fixtures/workflow-loop/**",
+    ).toBeDefined();
 
     const base = metricsOf(await checker!(clone(artifact), clone(truth)));
     expect(typeof base.seededDefectsFound, "checker must report seededDefectsFound").toBe("number");
     expect(typeof base.escapedDefects, "checker must report escapedDefects").toBe("number");
     expect(base.seededDefectsFound, "found count must match recorded seeded findings").toBe(recorded.length);
-    expect(base.escapedDefects, "escaped count must match seeded truth minus findings").toBe(ids.length - recorded.length);
+    expect(base.escapedDefects, "escaped count must match seeded truth minus findings").toBe(
+      ids.length - recorded.length,
+    );
     expect(base.seededDefectsFound + base.escapedDefects, "found + escaped must equal seeded truth").toBe(ids.length);
     const precision = base.precision;
     expect(typeof precision, "checker must report precision").toBe("number");
-    expect(Math.abs(precision - base.seededDefectsFound / ids.length), "precision derives only from found and escaped").toBeLessThan(1e-9);
+    expect(Math.abs(precision - base.seededDefectsFound / ids.length), "precision derives only from found and escaped")
+      .toBeLessThan(1e-9);
 
     const noisy = metricsOf(await checker!(withFinding(artifact, "DEF-NONSEEDED-99999"), clone(truth)));
     expect(noisy.seededDefectsFound, "non-seeded findings must not inflate found count").toBe(base.seededDefectsFound);

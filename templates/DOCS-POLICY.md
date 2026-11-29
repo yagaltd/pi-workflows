@@ -64,6 +64,16 @@ a budget requires the plan's explicit justification.
 `/design-matrix` writes advisory coupling maps under
 `.workflows/docs/design-matrix/`: never a gate, verdict, or status change.
 
+## Generated Command Wiring
+
+The README command table is generated from `prompts/*.md` front matter by
+`scripts/gen-docs.mjs` (marker-delimited; do not hand-edit the table).
+File tasks in `.mise/tasks` carry the script-side command inventory.
+README prose points to `bench-workflow-loop` as an opt-in local
+measurement: replay needs no model call, `--record` is owner-run, and a
+report of two files is descriptive. No CI gate runs it. Gate:
+`tests/gen-docs.test.ts`, `tests/mise-tasks.test.ts`.
+
 ## AGENTS.md (project) — binding rules + pointers, nothing else
 
 AGENTS.md is the most expensive real estate in the system: pi auto-loads

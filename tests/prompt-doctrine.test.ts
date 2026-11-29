@@ -1923,17 +1923,26 @@ describe("prompt doctrine — Rust structural gate (TASK 1, plan 20261124-081)",
       "scripts/docs-lint.sh",
       ".deslop-please.allow",
     ];
-    // Plan 20261128-084 TASK 2 owns this new launcher task; every other
-    // .mise/tasks/ path stays forbidden for the older boundary pin.
-    const designMatrixTask = ".mise/tasks/design-matrix";
+    // Later plans own these launcher tasks: 084 TASK 2 added design-matrix,
+    // 085 TASK 2 added bench-workflow-loop. Every other .mise/tasks/ path
+    // stays forbidden for the older boundary pin.
+    const newerTasks = new Set([
+      ".mise/tasks/design-matrix",
+      ".mise/tasks/bench-workflow-loop",
+    ]);
     expect(
       changed.filter(
         (p) =>
           forbidden.includes(p)
           || /\.allow$/.test(p)
-          || (p.startsWith(".mise/tasks/") && p !== designMatrixTask),
+          || (p.startsWith(".mise/tasks/") && !newerTasks.has(p)),
       ),
     ).toEqual([]);
+    for (const task of newerTasks) {
+      expect(fs.existsSync(task), `shipped launcher task missing: ${task}`).toBe(
+        true,
+      );
+    }
     // the boundary check is non-vacuous: the contracted wiring landed
     expect(changed).toContain(TEST_FILE_081);
     expect(changed).toContain("extensions/index.ts");

@@ -161,6 +161,8 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
     const allowed = new Set([
       "README.md",
       "extensions/index.ts",
+      // Plan 20261128-085 TASK 3 owns this docs-policy surface.
+      "templates/DOCS-POLICY.md",
       "skills/init/SKILL.md",
       "package.json",
       "mise.toml",
@@ -354,6 +356,11 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "docs/architecture.md",
       "docs/canon.md",
       "package.json",
+      // Plan 20261128-085 declared surfaces (benchmark fixture + harness).
+      ".mise/tasks/bench-workflow-loop",
+      "scripts/bench-workflow-loop.ts",
+      "tests/bench-workflow-loop.test.ts",
+      "tests/workflow-loop-fixture.test.ts",
     ]);
     // Orchestrator bookkeeping (.workflows/ LOG, reviews, live plan) is not
     // shipped behavior; the content pins above still bind release surfaces.
@@ -361,6 +368,7 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       (p) =>
         !allowed.has(p)
         && !p.startsWith(".workflows/")
+        && !p.startsWith("fixtures/workflow-loop/")
         && !p.startsWith("tests/fixtures/design-matrix/"),
     );
     expect(outside, "no task-5 forbidden path may change").toEqual([]);
