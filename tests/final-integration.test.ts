@@ -361,6 +361,7 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "scripts/bench-workflow-loop.ts",
       "tests/bench-workflow-loop.test.ts",
       "tests/workflow-loop-fixture.test.ts",
+      "tests/workflow-loop-final-fixes.test.ts",
     ]);
     // Orchestrator bookkeeping (.workflows/ LOG, reviews, live plan) is not
     // shipped behavior; the content pins above still bind release surfaces.

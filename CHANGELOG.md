@@ -1,3 +1,9 @@
+## 2026-11-29 — v0.15.26: Workflow loop benchmark — plan 20261128-085 complete (four tasks)
+
+- plan 20261128-085: `mise run bench-workflow-loop` adds an opt-in benchmark with hermetic replay, recorded Pi-session parsing, and before/after median/spread reporting.
+- A hidden-checker fixture scores seeded defects and gate outcome; record mode stages an isolated workspace and pins model/thinking without becoming a CI gate.
+- Documentation and generated wiring tests pin replay vs owner-run record usage; no model call or network is required in the test suite.
+
 ## 2026-11-28 — v0.15.25: Advisory design matrix — plan 20261128-084 complete (three tasks)
 
 - plan 20261128-084: `/design-matrix` produces an advisory FR × DP coupling map at `.workflows/docs/design-matrix/<slug>.md`.

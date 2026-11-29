@@ -2,7 +2,7 @@
 
 > Plan ID: 20261128-085
 > Created: 2026-11-28
-> Status: IN PROGRESS
+> Status: DONE
 
 ## Lifecycle
 - Plan ID is assigned once at bootstrap: NNN = (entries in `.workflows/archive/done` + `.workflows/archive/superseded`) + 1, zero-padded to 3. Never reuse a Plan ID.
@@ -150,7 +150,7 @@ Docs impact:
 - **tdd**: true
 - **What**: Fix the seven final-review findings: real Pi JSONL vocabulary, record workspace staging, hidden-checker scoring during record, README replay fixture, baseline shorthand, temp credential cleanup, and fixture replay schema completeness.
 - **Verify**: `bun test tests/workflow-loop-final-fixes.test.ts && bash scripts/wf.sh bench-workflow-loop --help && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
 
 ## Contracts (generated after approval)
 
