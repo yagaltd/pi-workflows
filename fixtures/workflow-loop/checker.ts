@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 type JsonObject = Record<string, any>;
 
 const FINDING_KEYS = [
@@ -100,4 +103,32 @@ export function checkFixture(
     escapedDefects,
     precision: seeded.length === 0 ? 0 : seededDefectsFound / seeded.length,
   };
+}
+
+function sourceFiles(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return sourceFiles(full);
+    return /\.(?:ts|js|mjs|md|txt)$/i.test(entry.name) ? [full] : [];
+  });
+}
+
+/**
+ * @cc [label:workflow-loop-fixture] marker-cleared-finding
+ * A seeded defect counts as found only when its inline marker is absent from
+ * the staged workspace; remaining markers are scored as escaped defects.
+ */
+export function scoreWorkspace(workspace: string, truth: JsonObject): JsonObject {
+  const text = sourceFiles(workspace).map((file) => fs.readFileSync(file, "utf8")).join("\n");
+  const seeded: unknown[] = Array.isArray(truth?.seededDefects) ? truth.seededDefects : [];
+  const findings: JsonObject[] = [];
+  for (const row of seeded) {
+    if (!row || typeof row !== "object") continue;
+    const defect = row as JsonObject;
+    const id = String(defect.id ?? defect.defectId ?? "");
+    if (!id) continue;
+    const marker = String(defect.marker ?? id);
+    if (!text.includes(marker)) findings.push({ id, marker, verified: true });
+  }
+  return checkFixture({ findings }, truth);
 }

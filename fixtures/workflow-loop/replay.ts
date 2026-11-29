@@ -16,10 +16,19 @@ const TRUTH = JSON.parse(
  * Replay derives every metric from the recorded artifact and hidden fixture
  * metadata alone: no clock, environment lookup, remote call, or credential.
  */
+/**
+ * @cc [label:workflow-loop-fixture] replay-schema-completeness
+ * Replay preserves every schema-required metric field, including the recorded
+ * finalGatePass and stability values.
+ */
 export function replayFixture(
   artifact: JsonObject,
   _options: { mode?: string } = {},
 ): JsonObject {
   const { precision: _precision, ...metrics } = checkFixture(artifact, TRUTH);
-  return metrics;
+  return {
+    ...metrics,
+    finalGatePass: artifact.finalGatePass ?? false,
+    stability: artifact.stability ?? "stable",
+  };
 }

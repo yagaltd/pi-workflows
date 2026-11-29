@@ -241,6 +241,17 @@ At SHIP the close-out renders in chat — Shipped · Deviations · Discoveries �
 
 A golden eval set lives in `.workflows/evals/golden/` — one JSON case per file, harvested from shipped evidence: dispatcher selection, gate verdict replays, degradation honesty, archive preconditions, docs stamp expiry. Every case runs twice; only stable outcomes count. The SHIP gate runs `node scripts/eval-golden.mjs --baseline .workflows/evals/baseline.jsonl`: a case that passed at baseline and now stably fails is a FLIP and blocks SHIP unless the owner annotates it. Add a golden case whenever a gate, the dispatcher, or the flow of commands changes.
 
+### Replay a recorded session
+
+The benchmark's recorded session can be replayed without Pi auth, a model,
+or network access:
+
+```sh
+mise run bench-workflow-loop -- replay \
+  --jsonl fixtures/workflow-loop/recorded-session.jsonl \
+  --out out/replay-metrics.json
+```
+
 ## Pointers
 
 - [AGENTS.md](AGENTS.md) — binding rules for every agent session (the charter)

@@ -19,11 +19,16 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { scoreWorkspace } from "../fixtures/workflow-loop/checker.ts";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 const PINNED_MODEL = "anthropic/claude-sonnet-4-5";
 const PINNED_THINKING = "medium";
-const DEFAULT_PROMPT = path.join(ROOT, "fixtures", "workflow-loop", "prompt.md");
+const FIXTURE_DIR = path.join(ROOT, "fixtures", "workflow-loop");
+const DEFAULT_PROMPT = path.join(FIXTURE_DIR, "prompt.md");
+const WORKSPACE_FIXTURE = path.join(FIXTURE_DIR, "workspace");
+const CHECKER_TRUTH = path.join(FIXTURE_DIR, "hidden-checker-metadata.json");
+const TEMP_ROOT = process.env.TMPDIR || os.tmpdir();
 const AUTH_FILE = path.join(os.homedir(), ".pi", "agent", "auth.json");
 
 const USAGE = `bench-workflow-loop — workflow-loop benchmark (replay is the keyless default)
@@ -70,8 +75,9 @@ function numeric(value: unknown): number {
   return typeof value === "number" && Number.isFinite(value) ? value : 0;
 }
 
-/** Parse timestamped session JSONL into the fixed metrics vocabulary. Usage
- *  comes only from assistant rows; tool_result rows are never tool calls. */
+/** Parse timestamped session JSONL into the fixed metrics vocabulary. Both
+ *  the recorded synthetic vocabulary and real Pi `message`/`message_update`
+ *  rows are accepted; tool result rows are never tool calls. */
 function parseSessionJsonl(text: string): SessionStats {
   const stats: SessionStats = {
     wallMs: 0,
@@ -85,8 +91,9 @@ function parseSessionJsonl(text: string): SessionStats {
   };
   let first: number | null = null;
   let last: number | null = null;
+  const seenToolCalls = new Set<string>();
 
-  for (const line of text.split("\n")) {
+  for (const [index, line] of text.split("\n").entries()) {
     if (!line.trim()) continue;
     let row: any;
     try {
@@ -101,15 +108,28 @@ function parseSessionJsonl(text: string): SessionStats {
       first = first === null ? timestamp : Math.min(first, timestamp);
       last = last === null ? timestamp : Math.max(last, timestamp);
     }
-    if (row.type === "assistant") {
-      const usage = row.message?.usage;
+    const message = row.message ?? row;
+    const role = typeof message?.role === "string" ? message.role : undefined;
+    if (role === undefined || role === "assistant") {
+      const usage = message?.usage;
       if (usage && typeof usage === "object") {
         stats.tokens.input += numeric(usage.input);
         stats.tokens.output += numeric(usage.output);
-        stats.tokens.total += numeric(usage.total ?? numeric(usage.input) + numeric(usage.output));
+        stats.tokens.total += numeric(
+          usage.totalTokens ?? usage.total ?? numeric(usage.input) + numeric(usage.output),
+        );
       }
-    } else if (row.type === "tool") {
+    }
+    if (row.type === "tool") {
       stats.toolCalls++;
+    } else if (Array.isArray(message?.content)) {
+      for (const [blockIndex, block] of message.content.entries()) {
+        if (block?.type !== "toolCall") continue;
+        const id = typeof block.id === "string" && block.id ? block.id : `${index}:${blockIndex}`;
+        if (seenToolCalls.has(id)) continue;
+        seenToolCalls.add(id);
+        stats.toolCalls++;
+      }
     }
     if (row.type === "event") {
       const name = String(row.event ?? row.name ?? "");
@@ -221,6 +241,20 @@ function hasLocalPiAuth(): boolean {
   });
 }
 
+function tempDir(prefix: string): string {
+  return fs.mkdtempSync(path.join(TEMP_ROOT, prefix));
+}
+
+function copyTree(source: string, target: string): void {
+  fs.mkdirSync(target, { recursive: true });
+  for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+    const from = path.join(source, entry.name);
+    const to = path.join(target, entry.name);
+    if (entry.isDirectory()) copyTree(from, to);
+    else fs.copyFileSync(from, to);
+  }
+}
+
 /** --record is owner-only: refuse before touching the CLI when no auth is
  *  available, so a denied run cannot spawn a model or write metrics. */
 function cmdRecord(flags: Flags, repeat: number): number {
@@ -230,43 +264,57 @@ function cmdRecord(flags: Flags, repeat: number): number {
     );
     return 2;
   }
-  const jsonl = path.resolve(requireFlag(flags, "--jsonl"));
   const out = requireFlag(flags, "--out", "--baseline");
+  // --baseline supplies its own output file, so --jsonl is optional shorthand.
+  const jsonl = flags["--jsonl"]
+    ? path.resolve(flags["--jsonl"])
+    : path.resolve(out.replace(/\.json$/i, ".jsonl"));
   const promptFile = path.resolve(flags["--prompt"] ?? DEFAULT_PROMPT);
   const prompt = fs.readFileSync(promptFile, "utf8").trim();
   if (!prompt) throw new Error(`fixture prompt is empty: ${promptFile}`);
+  const truth = JSON.parse(fs.readFileSync(CHECKER_TRUTH, "utf8"));
 
   const rows: Metric[] = [];
   for (let i = 1; i <= repeat; i++) {
-    const sessionDir = fs.mkdtempSync(path.join(os.tmpdir(), "bench-wf-session-"));
-    const agentDir = fs.mkdtempSync(path.join(os.tmpdir(), "bench-wf-agent-"));
-    if (fs.existsSync(AUTH_FILE)) fs.copyFileSync(AUTH_FILE, path.join(agentDir, "auth.json"));
-    const run = Bun.spawnSync(
-      [
-        "pi",
-        "--print",
-        "--mode",
-        "json",
-        "--model",
-        PINNED_MODEL,
-        "--thinking",
-        PINNED_THINKING,
-        "--session-dir",
-        sessionDir,
-        "--agent-dir",
-        agentDir,
-        "--",
-        prompt,
-      ],
-      { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
-    );
-    if (run.exitCode !== 0) {
-      throw new Error(`pi exited ${run.exitCode} on repeat ${i}: ${String(run.stderr).trim()}`);
+    const dirs = [tempDir("bench-wf-session-"), tempDir("bench-wf-agent-"), tempDir("bench-wf-workspace-")];
+    const [sessionDir, agentDir, workspaceDir] = dirs;
+    try {
+      copyTree(WORKSPACE_FIXTURE, workspaceDir);
+      if (fs.existsSync(AUTH_FILE)) fs.copyFileSync(AUTH_FILE, path.join(agentDir, "auth.json"));
+      const run = Bun.spawnSync(
+        [
+          "pi",
+          "--print",
+          "--mode",
+          "json",
+          "--model",
+          PINNED_MODEL,
+          "--thinking",
+          PINNED_THINKING,
+          "--session-dir",
+          sessionDir,
+          "--agent-dir",
+          agentDir,
+          "--",
+          prompt,
+        ],
+        { cwd: workspaceDir, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
+      );
+      if (run.exitCode !== 0) {
+        throw new Error(`pi exited ${run.exitCode} on repeat ${i}: ${String(run.stderr).trim()}`);
+      }
+      const transcript = String(run.stdout ?? "");
+      const stats = parseSessionJsonl(transcript);
+      const scored = scoreWorkspace(workspaceDir, truth);
+      stats.seededDefectsFound = numeric(scored.seededDefectsFound);
+      stats.escapedDefects = numeric(scored.escapedDefects);
+      stats.finalGatePass = stats.escapedDefects === 0;
+      const sessionPath = repeat === 1 ? jsonl : jsonl.replace(/\.jsonl$/, `.${i}.jsonl`);
+      fs.writeFileSync(sessionPath, transcript);
+      rows.push(metricRow(stats, `recorded-${i}`, i));
+    } finally {
+      for (const dir of dirs) fs.rmSync(dir, { recursive: true, force: true });
     }
-    const transcript = String(run.stdout ?? "");
-    const sessionPath = repeat === 1 ? jsonl : jsonl.replace(/\.jsonl$/, `.${i}.jsonl`);
-    fs.writeFileSync(sessionPath, transcript);
-    rows.push(metricRow(parseSessionJsonl(transcript), `recorded-${i}`, i));
   }
   const stable = withStability(rows);
   writeMetrics(out, stable);
