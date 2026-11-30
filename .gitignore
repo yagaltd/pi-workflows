@@ -21,6 +21,7 @@ node_modules/
 !.workflows/profile.json
 !.workflows/evals/
 .bug-hunter
+.blotter.jsonl
 package-lock.json
 .seecode/
 .ephyra/
