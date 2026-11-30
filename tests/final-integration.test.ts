@@ -363,6 +363,10 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "tests/bench-workflow-loop.test.ts",
       "tests/workflow-loop-fixture.test.ts",
       "tests/workflow-loop-final-fixes.test.ts",
+      // Plan 20261130-087 declared surfaces (Blotter pen block + docs tests).
+      "AGENTS.md",
+      "tests/blotter-pen.test.ts",
+      "tests/blotter-docs.test.ts",
       // Plan 20261130-086 declared surfaces (optional Ephyra checker).
       ".gitignore",
       "agents/reviewer.md",

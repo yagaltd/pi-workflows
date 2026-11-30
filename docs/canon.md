@@ -76,8 +76,8 @@ agent-spec). It governs every Markdown file a human or agent reads in this repo.
    optional tool/file surface, not a package dependency; an absent checker is
    a loud SKIP (gate: `.workflows/decisions/DEC-009.md`,
    `tests/ephyra-optional-checker.test.ts`).
-14. Blotter is advisory capture, not a gate: the pen block appends cuts to
-   the private root ledger `.blotter.jsonl`, review commands are read-only,
-   and no CI, SHIP or verdict gate depends on it (gate:
-   `tests/blotter-docs.test.ts`); `promote` requires explicit approval
-   (gate: `.workflows/decisions/DEC-010.md`).
+14. Blotter is an advisory friction ledger, not a gate: the pen block
+   appends cuts to the private root ledger `.blotter.jsonl`, review
+   commands are read-only, and no CI, SHIP, or verdict gate depends on it
+   (gate: `tests/blotter-docs.test.ts`); `promote` requires explicit
+   approval (gate: `.workflows/decisions/DEC-010.md`).

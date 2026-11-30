@@ -24,8 +24,7 @@ const NO_GATE = /\b(?:no|not|never)\b[^.\n]{0,120}\bgates?\b/i;
 // The decision record words the same boundary as a dependency ("no CI, SHIP
 // or verdict dependency"); accept gate or dependency wording, never both
 // required.
-const NO_GATE_OR_DEPENDENCY =
-  /\b(?:no|not|never)\b[^.\n]{0,120}\b(?:gates?|dependenc)/i;
+const NO_GATE_OR_DEPENDENCY = /\b(?:no|not|never)\b[^.\n]{0,120}\b(?:gates?|dependenc)/i;
 
 function sectionContaining(text: string, pattern: RegExp): string {
   const at = text.search(pattern);
@@ -70,9 +69,8 @@ describe("blotter docs + decision record — contract scenarios (plan 20261130-0
 
   test("test_architecture_defines_blottor_boundary", () => {
     const architecture = read("docs/architecture.md");
-    const section =
-      sectionContaining(architecture, /advisory capture/i) ||
-      sectionContaining(architecture, /\bblotter\b/i);
+    const section = sectionContaining(architecture, /advisory capture/i)
+      || sectionContaining(architecture, /\bblotter\b/i);
     expect(section).not.toBe("");
 
     // The advisory-capture surface names the pen block and the private root
