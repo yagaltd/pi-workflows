@@ -162,6 +162,17 @@ hint to `stderr` and the chain continues; findings from an installed tool exit 1
 four-skill Rust family: `rust-review`, `rust-best-practices`, `rust-port`,
 `rust-crate-architecture` (gate: `agents/reviewer.md`).
 
+### Optional External Checkers
+
+Two checkers sit beside the structural gate; the flow neither installs nor
+requires them. `bombadil` stays the web-UI property layer (DEC-008). `Ephyra`
+covers Rust/domain logic and stateful property tests with `ephyra check` or
+`ephyra test` when installed; it is not a package dependency and the flow
+never installs it (gate: `package.json`, `.workflows/decisions/DEC-009.md`).
+An absent checker is a loud SKIP, never a PASS (gate:
+`tests/ephyra-docs.test.ts`); no CI or SHIP gate depends on its output (gate:
+`tests/ephyra-optional-checker.test.ts`).
+
 ## Three hard rails
 
 | Rail | What it enforces | How |

@@ -71,3 +71,8 @@ agent-spec). It governs every Markdown file a human or agent reads in this repo.
    `fixtures/workflow-loop/`; replay needs no model call, `--record` is
    owner-run, and the report compares two files descriptively (gate:
    `tests/bench-workflow-loop.test.ts`).
+13. Optional external checkers are informational `package.json` metadata, not
+   installs: `Ephyra` is the Rust/domain and stateful property checker in the
+   optional tool/file surface, not a package dependency; an absent checker is
+   a loud SKIP (gate: `.workflows/decisions/DEC-009.md`,
+   `tests/ephyra-optional-checker.test.ts`).
