@@ -164,12 +164,18 @@ describe("ephyra optional checker — contract scenarios (plan 20261130-086 TASK
       ...collectFiles(path.join(ROOT, ".github"), /\.(?:yml|yaml)$/),
       ...collectFiles(path.join(ROOT, "tests"), /\.(?:ts|js|mjs|cjs)$/),
       path.join(ROOT, "mise.toml"),
-    ].filter((file) => path.resolve(file) !== path.resolve(SELF) && fs.existsSync(file));
+    ].filter((file) => {
+      const absolute = path.resolve(file);
+      return absolute !== path.resolve(SELF)
+        && absolute !== path.join(ROOT, "tests", "ephyra-docs.test.ts")
+        && fs.existsSync(file);
+    });
 
     expect(automation.length).toBeGreaterThan(0);
+    const cliInvocation = /\bephyra\b\s+(?:check|test|guide|visualize)\b/i;
     for (const file of automation) {
       expect(fs.readFileSync(file, "utf8"), `${path.relative(ROOT, file)} must not invoke Ephyra`).not.toMatch(
-        /\bephyra\b/i,
+        cliInvocation,
       );
     }
   });

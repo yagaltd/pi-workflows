@@ -101,7 +101,7 @@ describe("tree manifest and pinned selectors (plan 20261127-083 TASK 1)", () => 
       "tests",
       "tooling",
     ]);
-    expect(manifest.ignore).toEqual([".pi", ".seecode", ".workflows", "node_modules"]);
+    expect(manifest.ignore).toEqual([".pi", ".seecode", ".workflows", "node_modules", "out"]);
 
     const selectorsByFile: Record<string, string[]> = {
       "tests/mise-tasks.test.ts": [

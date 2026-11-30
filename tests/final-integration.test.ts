@@ -167,6 +167,7 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
       "package.json",
       "mise.toml",
       "dprint.json",
+      ".gitignore",
       "scripts/docs-lint-baseline.json",
       ".workflows/tree.json",
       ".workflows/specs/task-4.spec",
@@ -362,6 +363,13 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "tests/bench-workflow-loop.test.ts",
       "tests/workflow-loop-fixture.test.ts",
       "tests/workflow-loop-final-fixes.test.ts",
+      // Plan 20261130-086 declared surfaces (optional Ephyra checker).
+      ".gitignore",
+      "agents/reviewer.md",
+      "skills/add-feature/SKILL.md",
+      "tests/ephyra-docs.test.ts",
+      "tests/ephyra-optional-checker.test.ts",
+      "tests/tree-check.test.ts",
     ]);
     // Orchestrator bookkeeping (.workflows/ LOG, reviews, live plan) is not
     // shipped behavior; the content pins above still bind release surfaces.

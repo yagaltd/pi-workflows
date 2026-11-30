@@ -1,3 +1,9 @@
+## 2026-11-30 — v0.15.27: Ephyra optional external checker — plan 20261130-086 complete (two tasks)
+
+- plan 20261130-086: Ephyra is declared as an optional external property checker using the bombadil pattern, with loud SKIP when absent and no install step.
+- `/plan` and `/add-feature` scope Ephyra to Rust/domain logic and stateful property tests; web UI remains bombadil.
+- README, architecture, canon, and DEC-009 record the no-dependency/no-CI/no-gate boundary.
+
 ## 2026-11-29 — v0.15.26: Workflow loop benchmark — plan 20261128-085 complete (four tasks)
 
 - plan 20261128-085: `mise run bench-workflow-loop` adds an opt-in benchmark with hermetic replay, recorded Pi-session parsing, and before/after median/spread reporting.
