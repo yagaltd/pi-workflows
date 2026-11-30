@@ -238,10 +238,10 @@ Assign a testing strategy per task based on code type:
 | Code type | Strategy | When to use |
 | --- | --- | --- |
 | API endpoint / CLI command | example-based (agent-spec BDD) | Most tasks |
-| Domain logic (math, parsing, transformation) | property-based (fast-check, proptest) | Pure functions |
+| Domain logic (Rust, math, parsing, transformation) | property-based (fast-check, proptest; `Ephyra when installed`) | Pure functions |
 | External input handler | fuzz + example-based | Parsing user data |
 | Web UI | example-based + browser-automation subagent (quick) / bombadil property-based (if installed) | Browser tasks |
-| State machine | stateful property tests | Complex state transitions |
+| State machine | Stateful property tests (`Ephyra if installed`) | Complex |
 | Simple CRUD | example-based only | Boilerplate tasks |
 
 ### Domain Memory Rules

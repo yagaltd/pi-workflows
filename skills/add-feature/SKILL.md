@@ -205,6 +205,12 @@ If the feature has a UI component:
   review findings
 - **Skip**: If no UI or UI is trivial
 
+### Optional: Property Check
+
+For Rust/domain logic and stateful tests, `Ephyra when installed` allows bounded
+`ephyra check` or `ephyra test <selector>` verification. When absent, report a
+loud SKIP, never a PASS. Never installed or invoked by automation.
+
 **Verification checklist**:
 
 - [ ] agent-spec lifecycle passes (all scenarios pass)
