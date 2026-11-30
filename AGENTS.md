@@ -32,3 +32,9 @@ Only speak to me in English. No Exceptions.
 - One live plan: .workflows/plan.md; SHIP archives it, /abort supersedes it — never overwrite a live plan (gate: `scripts/check-archive.sh` + the archive bundle).
 - Bookkeeping is LOG-only: execution notes go to .workflows/LOG.md; subagents never write plan, spec, or review state (gate: `agents/registry.md` roles + verdict files).
 - Contract Boundaries derive from the documented tree — an Allowed Changes path outside it is a scope error, reported not fixed.
+
+## Blotter
+
+- Record friction: `blotter add "observation" --tag AREA` with impact low|material|blocking.
+- Park findings with `blotter dogear`; `blotter schema` defines the contract.
+- No secrets or environment dumps; review commands are read-only.
