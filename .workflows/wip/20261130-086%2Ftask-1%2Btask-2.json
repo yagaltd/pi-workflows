@@ -1,0 +1,49 @@
+{
+  "id": "20261130-086/task-1+task-2",
+  "kind": "ship",
+  "scope": [
+    ".workflows",
+    "README.md",
+    "CHANGELOG.md",
+    "package.json",
+    "docs",
+    "agents",
+    "skills",
+    "tests",
+    ".gitignore"
+  ],
+  "root_cause": "plan 20261130-086 complete with final review pass",
+  "verdict": ".workflows/reviews/plan-final-20261130-086.md",
+  "status": "shipped",
+  "created_at": "2026-11-30T09:11:39.535Z",
+  "task_ids": [
+    "task-1",
+    "task-2"
+  ],
+  "verified_files": [
+    "agents/reviewer.md",
+    "CHANGELOG.md",
+    "docs/architecture.md",
+    "docs/canon.md",
+    ".gitignore",
+    "package.json",
+    "README.md",
+    "skills/add-feature/SKILL.md",
+    "skills/plan/SKILL.md",
+    "tests/ephyra-docs.test.ts",
+    "tests/ephyra-optional-checker.test.ts",
+    "tests/final-integration.test.ts",
+    "tests/tree-check.test.ts",
+    ".workflows/decisions/DEC-009.md",
+    ".workflows/decisions/INDEX.md",
+    ".workflows/LOG.md",
+    ".workflows/plan.md",
+    ".workflows/reviews/judge-20261130-086.md",
+    ".workflows/reviews/plan-final-20261130-086.md",
+    ".workflows/reviews/task-1.md",
+    ".workflows/reviews/task-2.md",
+    ".workflows/specs/task-1.spec",
+    ".workflows/specs/task-2.spec",
+    ".workflows/tree.json"
+  ]
+}

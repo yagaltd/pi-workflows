@@ -425,3 +425,5 @@ All 6 checks PASS. No FAILs, no SKIPs. Archive-state note (check 1, transparent)
 20261129 SHIP 20261128-085 workflow-loop benchmark — opt-in harness, hidden-checker fixture, replay/record/report.
 
 20261130 EXECUTE 20261130-086 approved by owner — Ephyra optional external checker; TASK 1 TDD tester dispatched.
+
+20261130 SHIP 20261130-086 ephyra optional checker — informational optional tool, loud SKIP, no gate.
