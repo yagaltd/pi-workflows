@@ -105,12 +105,8 @@ describe("ephyra optional checker — contract scenarios (plan 20261130-086 TASK
     expect(norm(webRows[0]!)).toMatch(/bombadil/i);
     expect(norm(webRows[0]!)).not.toMatch(/ephyra/i);
 
-    const rustDomain = rows.filter((row) =>
-      /rust|domain logic/i.test(`${cell(row, 1)} ${cell(row, 2)}`),
-    );
-    const stateful = rows.filter((row) =>
-      /state machine|stateful/i.test(`${cell(row, 1)} ${cell(row, 2)}`),
-    );
+    const rustDomain = rows.filter((row) => /rust|domain logic/i.test(`${cell(row, 1)} ${cell(row, 2)}`));
+    const stateful = rows.filter((row) => /state machine|stateful/i.test(`${cell(row, 1)} ${cell(row, 2)}`));
     const qualifies = (row: string): boolean => INSTALLED.test(norm(row));
 
     expect(
@@ -135,12 +131,9 @@ describe("ephyra optional checker — contract scenarios (plan 20261130-086 TASK
     const mentions = [...skill.matchAll(/ephyra/gi)];
     expect(mentions.length).toBeGreaterThan(0);
 
-    const windows = mentions.map((match) =>
-      norm(skill.slice(Math.max(0, match.index - 160), match.index + 260)),
-    );
+    const windows = mentions.map((match) => norm(skill.slice(Math.max(0, match.index - 160), match.index + 260)));
     const bounded = windows.find(
-      (window) =>
-        /ephyra\s+(?:check|test)\b/i.test(window) && INSTALLED.test(window),
+      (window) => /ephyra\s+(?:check|test)\b/i.test(window) && INSTALLED.test(window),
     );
     expect(bounded).toBeDefined();
 

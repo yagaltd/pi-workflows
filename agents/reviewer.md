@@ -58,8 +58,8 @@ never a silent pass:
   adaptation). Read scoped `format-check` output as evidence: never re-derive,
   widen, or repair; never run `fmt` (gate: `tests/prompt-doctrine.test.ts`).
 - Contracts syntax: `cc-check` (format only — the reviewer never judges contract
-  prose). Property tests: `bombadil` — not installed, DEC-008 accepted gap;
-  report the skip when the diff touches a web UI.
+  prose). Property tests: `bombadil` absent (DEC-008) → loud SKIP on UI;
+  `Ephyra: optional external checker; absent = loud SKIP, never a PASS.`
 - Docs/tree/version gates: check-drift, docs-lint, gen-docs byte-sync, tree
   conformance, version-string sync (the CLI version derives from the package
   manifest).
