@@ -17,7 +17,7 @@ pi install git:github.com/yagaltd/pi-workflows
 
 Restart pi. All commands appear in `/` autocomplete.
 
-Requires [pi](https://github.com/badlogic/pi-mono) ≥ 0.60 · [@arhen/pi-core-subagent](https://www.npmjs.com/package/@arhen/pi-core-subagent) (in-process subagents) · [agent-spec](https://github.com/ZhangHanDong/agent-spec) (contract verification). Optional tools (bombadil, `cc-check` via `npm:@spolu/cc-check`, and `Ephyra`, an external property checker for Rust/domain and stateful tests) degrade gracefully with a note when absent — the machinery is described in [docs/architecture.md](docs/architecture.md).
+Requires [pi](https://github.com/badlogic/pi-mono) ≥ 0.60 · [@arhen/pi-core-subagent](https://www.npmjs.com/package/@arhen/pi-core-subagent) (in-process subagents) · [agent-spec](https://github.com/ZhangHanDong/agent-spec) (contract verification). Optional tools (bombadil, `cc-check` via `npm:@spolu/cc-check`, `Ephyra`, an external property checker for Rust/domain and stateful tests, and `Blotter`, an advisory friction ledger) degrade gracefully with a note when absent — the machinery is described in [docs/architecture.md](docs/architecture.md).
 
 ## Quick Start
 

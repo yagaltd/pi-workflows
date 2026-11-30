@@ -173,6 +173,17 @@ An absent checker is a loud SKIP, never a PASS (gate:
 `tests/ephyra-docs.test.ts`); no CI or SHIP gate depends on its output (gate:
 `tests/ephyra-optional-checker.test.ts`).
 
+### Advisory Capture
+
+Blotter is an advisory friction ledger rather than a checker: the pen block
+in `AGENTS.md` records cuts and dogears in the private root ledger
+`.blotter.jsonl`, and the review commands (`blotter digest`, `blotter
+triage`) are read-only. No CI, SHIP or verdict gate depends on its output
+(gate: `tests/blotter-docs.test.ts`), and `promote` requires explicit
+approval before a cut becomes a durable artifact (gate:
+`.workflows/decisions/DEC-010.md`). An absent binary degrades with a note
+instead of a broken install (gate: `tests/blotter-pen.test.ts`).
+
 ## Three hard rails
 
 | Rail | What it enforces | How |
