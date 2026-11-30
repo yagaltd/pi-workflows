@@ -130,5 +130,7 @@ Docs impact:
 
 - Adjudication TASK 1: tests/tree-check.test.ts added to Allowed + Verify — tree.json ignore change breaks its pinned manifest array.
   context: no durable concept change; pen block follows the adoption pattern.
+- Judge Tier-1 content-fact table: SKIP (loud) — the plan-087 judge artifact is an artifact-form ask, not scenario rows; reviewers deep-read directly, per plan 084/085 precedent.
+  context: no durable concept change; advisory capture follows the optional-tool pattern.
 ## Execution Notes
 - No execution yet.
