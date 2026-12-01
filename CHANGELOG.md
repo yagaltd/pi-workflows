@@ -1,3 +1,8 @@
+## 2026-12-01 — v0.15.29: Blotter friction ledger — plan 20261130-087 complete (two tasks)
+
+- plan 20261130-087: a `## Blotter` pen block in `AGENTS.md` lets agents record friction (`blotter add`), findings (`blotter dogear`) and consult `blotter schema` during work.
+- The ledger `.blotter.jsonl` stays private (gitignored + tree-ignored) and advisory: README/architecture/canon and DEC-010 pin read-only review, no CI/SHIP/verdict gate, and `promote` only with explicit approval.
+
 ## 2026-11-30 — v0.15.28: Auto-gate timeout honesty — ETIMEDOUT no longer misreported as "not found on PATH"
 
 - `runGate` default budget 10s → 60s (`GATE_TIMEOUT_MS`): measured `agent-spec guard` at 7–11s and `lifecycle` ≈10s per staged spec on a loaded box, so the old budget timed out real runs and every gated write fell through to a false PATH advisory.

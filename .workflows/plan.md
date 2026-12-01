@@ -2,7 +2,7 @@
 
 > Plan ID: 20261130-087
 > Created: 2026-11-30
-> Status: IN PROGRESS
+> Status: DONE
 > adr: DEC-010 blotter friction ledger is advisory capture
 
 ## Lifecycle
@@ -99,7 +99,7 @@ Docs impact:
 - **tdd**: true
 - **What**: Add a short `## Blotter` section to `AGENTS.md` (pen block: `blotter add`, `blotter dogear`, `blotter schema`, no secrets, read-only review) within the 60-line budget; add `.blotter.jsonl` to `.gitignore` and to `.workflows/tree.json` `ignore`. Tests pin the block content, budget, ignores, and absence of CI/script invocation.
 - **Verify**: `bun test tests/blotter-pen.test.ts tests/tree-check.test.ts && bash scripts/agents-lint.sh AGENTS.md && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
 
 ### TASK 2 (Tier B ⚪ STANDARD): Docs + DEC-010
 - **Agent**: worker
@@ -114,7 +114,7 @@ Docs impact:
 - **tdd**: true
 - **What**: Document Blotter beside the existing optional-tool surfaces (README sentence, architecture subsection, canon rule 14); record DEC-010 with `node scripts/decisions.mjs record` and regenerate INDEX; baseline changes only through the gate.
 - **Verify**: `bun test tests/blotter-docs.test.ts && mise exec -- bash scripts/docs-lint.sh && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
 
 ## Contracts (generated after approval)
 
