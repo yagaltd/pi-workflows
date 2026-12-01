@@ -141,7 +141,8 @@ Docs impact:
 - **tdd**: true
 - **What**: registry derives the allowed set from archived/live plan `**Allowed**` lines + spec `### Allowed Changes` + SHIP_OWNED, memoized (<1s); final-integration's guards replace the six hardcoded blocks; negative test proves an undeclared path still fails; strictly derived (no hand list beyond the ship-owned constant).
 - **Verify**: `bun test tests/declared-surfaces.test.ts tests/final-integration.test.ts && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
+  context: allowlist blocks retired — allowed set now derived from plan/spec declarations (cold parse 17.6ms); detection proven by negative test.
 
 ### TASK 5 (Tier B 🟡 RISKY): prompt-doctrine move-only split (re-homed)
 - **Agent**: worker
