@@ -1,3 +1,9 @@
+## 2026-12-01 — v0.15.31: Mechanical-first review loop — plan 20261201-089 complete (three tasks)
+
+- plan 20261201-089: ship-only gates skip loudly in the default suite (473s → ~102s measured) and run once via `mise run ship-check`; reviewer dispatches carry recorded gate outputs and rerun only fast checks; `/review` Stage 1 invokes the judge content-fact pass with a loud mechanical-only fallback when the tool fails.
+- Auto-gate spec-authoring exemption (batched, foreign session): `.workflows/specs/*.spec` writes are inert like `plan.md` — Phase 5 adjudicates them via `agent-spec lifecycle` + `spec-selectors`, and the unmatched-file probe previously deadlocked the spec fan-out (no task claims spec paths, so every probe rejected once any spec existed).
+- `wip start` rejects unexpected positionals (`repeat --scope once per path`): a bare path after `--scope` used to be silently dropped, shipping a near-empty WIP-Scope (batched, foreign session; regression test in wip.test.ts).
+
 ## 2026-12-01 — v0.15.30: Path-hygiene gate + portable paths — plan 20261201-088 complete (two tasks)
 
 - plan 20261201-088: scripts resolve personal paths via `$HOME`/env (`OPEN_DIAGRAM_CLI` override, `LAYERFS_CHECKOUT` default) and every tracked file is scrubbed of absolute and slashless home-path literals.
