@@ -1,7 +1,7 @@
 # Review — TASK 4 (plan 20261030-046) — doc-gate guidance
 
 - Reviewer: pw46-t4-reviewer-2 (run_mvv95wsz_pgmkil/task_2, bash-enabled re-run; first attempt run_mvv8w624_8b1x7m/task_2 VOIDed — orchestrator dispatch bug, tools override missing from the tasks-array entry)
-- Worker: pw46-t4-worker (branch subagents/run_mvv8plig_bjcs3p/task_3 @ e8ba123)
+- Worker: pw46-t4-worker (branch subagents/run_mvv8plig_bjcs3p/task_3 @ cc52dc4)
 - Contract: .workflows/specs/task-4.spec
 
 ## Reviewer findings (executed itself, no borrowed evidence)

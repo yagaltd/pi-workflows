@@ -65,7 +65,7 @@ contradicted its own Boundaries, and the docs-lint ratchet froze the stock of
 - **Agent**: worker · **Wave**: 2 (after T2 merges) · **Depends On**: task-2
 - **Contract**: .workflows/specs/task-1.spec
 - **Status**: ✅ DONE (fix-round-067 task-1 section: fence P1 fixed + honest baseline; merged)
-- **context: merged 94a7c3d — mdl 1011→335, harper 1121→1060, lychee 2→0, README fences valid, currency in architecture/canon**
+- **context: merged 56071a2 — mdl 1011→335, harper 1121→1060, lychee 2→0, README fences valid, currency in architecture/canon**
 - **Problem**: ~1009 mdl / ~1115 harper findings; budgets freeze the stock.
 - **Allowed**: docs/**, templates/**, agents/**, skills/**, prompts/**,
   scripts/docs-lint-baseline.json, README.md

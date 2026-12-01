@@ -2,7 +2,7 @@
 
 - Reviewer: pw55-plan051-rev (run_mw08ubkt_6wu8rm, bash-enabled) — initial verdict **ok:false**, 2×P1
 - Workers: pw55-model-scanner (T1, run_mw084c6s_o3ocye/task_1) + pw55-init-model-policy (T2, task_2)
-- Merges: T1 d5f72e4 (fixture + resolver, 10 pins), T2 4e36165 (init step 7 + registry order + 5 pins)
+- Merges: T1 0f588e4 (fixture + resolver, 10 pins), T2 c2d6d15 (init step 7 + registry order + 5 pins)
 
 ## Reviewer findings (executed itself, no borrowed evidence)
 - L2: T1 = 2 files (fixture 3535 lines credential-free + models-scan +398) ✓; T2 = 3 files ✓. Combined delta = 4015 insertions + **7 deletions** — NOT purely additive: agents/registry.md's old Model-resolution paragraph rewritten into the 3-step catalog-first order (intentional, semantics superseded by design). THE REVIEW BRIEF'S "additive-only" CLAIM WAS WRONG — corrected here: plan-051 is additive + one intentional registry.md paragraph rewrite.

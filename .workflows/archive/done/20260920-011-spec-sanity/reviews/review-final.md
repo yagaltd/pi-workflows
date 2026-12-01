@@ -1,6 +1,6 @@
 # Whole-plan quality gate — plan 20260920-011 (spec-sanity pre-pass)
 
-- Gate: /review tier-2, whole-plan (d5f25bc..dad0c9a)
+- Gate: /review tier-2, whole-plan (23cdf44..658be37)
 - Reviewer: tqr3 child (zai/glm-5.3)
 - Date: 2026-09-20
 

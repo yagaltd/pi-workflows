@@ -38,7 +38,7 @@
 - **Contract**: .workflows/specs/task-1.spec
 - **What**: Per Decision 1 — behavior tests run on fixture/synthetic state; live-consistency tests skip loud (named reason to stderr) when `.workflows/` live state is absent. No test weakened: every skip names what it would check.
 - **Verify**: fresh-worktree probe: `git worktree add` tracked-only → `bun test` → 0 fail; on the live checkout → 225/0 unchanged
-- **Status**: ✅ DONE (verdict ok:true, reviews/task-1.md; merged d67e072 + cbc9c6f; no-weakening scan pass)
+- **Status**: ✅ DONE (verdict ok:true, reviews/task-1.md; merged 9ff7b2f + 2a67f7e; no-weakening scan pass)
 - context: tests read fixtures/loud-skips via requireLiveState instead of gitignored live state — fresh worktrees green (214/11-skip/0 fail)
 - context: tests read fixtures/loud-skips instead of gitignored live state — see state-helpers.ts
 - [PARALLEL-GROUP: A]
@@ -51,7 +51,7 @@
 - **Contract**: .workflows/specs/task-2.spec
 - **What**: Probe cc-check comment tolerance; relocate the Scope prose so `cc-check format` exits 0 with all directives intact.
 - **Verify**: `cc-check format` exit 0
-- **Status**: ✅ DONE (verdict ok:true after literal fix, reviews/task-2.md; merged 1b6c85d + 0f45eae)
+- **Status**: ✅ DONE (verdict ok:true after literal fix, reviews/task-2.md; merged e440682 + c51311b)
 - context: updated — CONTRACTS starts with @cc directives; Scope rule relocated to docs/architecture.md Durable rules
 - [PARALLEL-GROUP: A]
 
@@ -63,7 +63,7 @@
 - **Contract**: .workflows/specs/task-3.spec
 - **What**: Replace multi-spec guard invocations with per-spec scoping (probe `agent-spec guard --help` for the single-spec form); kill the absolute/relative boundary false-positive from plan 046's T4 review.
 - **Verify**: multi-spec repo state → guard output shows zero in-scope false violations; flow-gates contract gate still fails real boundary violations (negative probe)
-- **Status**: ✅ DONE (verdict ok:true, reviews/task-3.md; merged 3a525f8; test-file grant logged)
+- **Status**: ✅ DONE (verdict ok:true, reviews/task-3.md; merged e131f2f; test-file grant logged)
 - context: updated — guard per-spec scoping at flow-gates + verify.md; flows-gates assertion follows
 
 ### TASK 4 (Tier B, ⚪): Authoring + reporting standards
@@ -74,7 +74,7 @@
 - **Contract**: .workflows/specs/task-4.spec
 - **What**: (a) CONTRACT-FORMAT writing rules: content-fact scenarios carry repo-truth cross-checks (origin: plan 046 fabricated-recipes). (b) review SKILL: reviewer briefs specify repo-faithful layouts for runtime probes. (c) NEW standard template `templates/FOLLOW-UP-TABLE.md` — the follow-up/issue table: columns `# / Item / Problem (plain words) / Impact if unfixed / Risk (P0–P3) / Effort (S/M/L) / Fix shape`; mandatory in /review Stage 2 findings, /idea backlog output, and plan `## Risks` sections; ≤7 columns, one line per cell, plain words.
 - **Verify**: `bash scripts/check-drift.sh` CLEAN; greps for the new rules and the template; demo table rendered for the plan 047 queue itself
-- **Status**: ✅ DONE (verdict ok:true after literal fix, reviews/task-4.md; merged 4c847ec + 0f45eae)
+- **Status**: ✅ DONE (verdict ok:true after literal fix, reviews/task-4.md; merged 296e914 + c51311b)
 - [PARALLEL-GROUP: SOLO]
 
 ### TASK 5 (Tier B, ⚪): tdd-gate disposition

@@ -103,6 +103,6 @@
 - Follow-ups filed (from all 4 tasks): agent-spec path normalization false positive; grep-style Test: selectors unbound in lifecycle; tdd-guard bun:test detection; dispatch-shapes cwd note.
 
 ### /review round (2026-08-21)
-- Stage 1 Layer 4 round 1: ok:false — docs-drift watchdog + AGENTS.md rules shipped undocumented (the watchdog violated its own policy); fixed in b1c7642.
-- Stage 2 round 2: ok:false — bug-hunter confirmed 5 (drift gate no-op BH-001 critical, roleBody note leak BH-002, next.md dialect triplication BH-003, numbering, false CHANGELOG claims) + quality P1-P4; fixed in 313b40f; round 3 ok:true.
+- Stage 1 Layer 4 round 1: ok:false — docs-drift watchdog + AGENTS.md rules shipped undocumented (the watchdog violated its own policy); fixed in 15cfdd1.
+- Stage 2 round 2: ok:false — bug-hunter confirmed 5 (drift gate no-op BH-001 critical, roleBody note leak BH-002, next.md dialect triplication BH-003, numbering, false CHANGELOG claims) + quality P1-P4; fixed in 2e10b15; round 3 ok:true.
 - SHIP 2026-08-21 after human approval — branch merged to master, CI runs the now-real drift gate.

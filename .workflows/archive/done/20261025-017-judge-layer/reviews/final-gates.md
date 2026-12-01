@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261025-017 (executor run, full raw output — NO-JUDGE mode throughout)
-- Executed: 2026-10-25T14:21:02Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: 4fb8f67a6b187d9a215c96b65308a50d4178f865
+- Executed: 2026-10-25T14:21:02Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: bd71a5c910ced0a82a2d7c307407bc9562d5a2cd
 
 ## NO-JUDGE end-to-end proof (the tested default path)
 JUDGE SKIPPED (missing TYPEDLLM_API_KEY)

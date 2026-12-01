@@ -4,7 +4,7 @@
 - P0: exact-name coverage 2/3 missing ("preserves given-when-then step text" untitled; "hard errors when the agent-spec binary is missing" had extra "the"). Evidence: grep over test/spec.test.ts.
 - Boundary context: 6 files, all src/** + test/** — clean.
 
-## Fix round 1 (orchestrator-inline, Tier A — title-only renames, precedent 75daa43)
+## Fix round 1 (orchestrator-inline, Tier A — title-only renames, precedent 92009ca)
 - test/spec.test.ts: two titles renamed to exact contract strings.
 
 ## Round 2 — ok: TRUE (reviewer pw13-t1-reviewer-r2)

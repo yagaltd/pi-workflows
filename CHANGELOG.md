@@ -1152,9 +1152,9 @@ doctrine said waves "share one worktree"; our patch + both upstream findings un-
   Artifacts + upstream issue draft (both findings, 006/008 evidence chain):
   `.workflows/patches/pi-core-subagent-1.3.30/` (NOT submitted — user's call).
 - **T5 live-fire PASS** (fresh herdr process, disk 1.3.30): a real write worker ran in a REAL
-  worktree, extension auto-committed (`5f2dda5`), branch+diffstat reported, GUARD passed
+  worktree, extension auto-committed (`fbf2d6e`), branch+diffstat reported, GUARD passed
   in-worktree, branch-aware tripwire passed rc0 on its FIRST real branch, `merge --no-ff` landed
-  the line (`2cbc7b3`), cleanup clean. Evidence: `.workflows/scout/009-live-verify.md`.
+  the line (`be1f69f`), cleanup clean. Evidence: `.workflows/scout/009-live-verify.md`.
 - Pipeline round-4 dogfood: the adversarial self-pass caught the rule-maker's own disjoint
   violation (T1/T2 both claimed dispatch-shapes.md); THIRD subagent failure class recorded
   (recurring token-level write corruption — spec rewritten inline; taxonomy: length-death,

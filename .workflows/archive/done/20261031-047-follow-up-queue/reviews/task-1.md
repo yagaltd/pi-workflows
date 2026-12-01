@@ -1,7 +1,7 @@
 # Review — TASK 1 (plan 20261031-047) — suite state-hardening (composed fix round)
 
 - Reviewer: pw47-t1-reviewer (run_mvw0ne3n_6wj8ri, bash-enabled)
-- Worker: pw47-t1-worker (run_mvvzdynw_fbyvku/task_1 @ c8fe504 — hardening) + pw47-t1-fixer (run_mvvzzc8f_kihchu/task_1 — integration fix: flows-gates.test.ts fixture + chdir)
+- Worker: pw47-t1-worker (run_mvvzdynw_fbyvku/task_1 @ efe5e37 — hardening) + pw47-t1-fixer (run_mvvzzc8f_kihchu/task_1 — integration fix: flows-gates.test.ts fixture + chdir)
 - Contract: .workflows/specs/task-1.spec (inline)
 
 ## Reviewer findings (executed itself, no borrowed evidence)

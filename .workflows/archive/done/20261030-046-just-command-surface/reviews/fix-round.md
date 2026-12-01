@@ -8,7 +8,7 @@
 
 ## Consolidated fix round
 
-- Worker: pw46-fixround (run_mvvt0cg9_js6j0c); Reviewer: pw46-fixround-reviewer (run_mvvtgp4v_f8k7pj, bash-enabled), branch subagents/run_mvvt0cg9_js6j0c/task_1, merged 869324b.
+- Worker: pw46-fixround (run_mvvt0cg9_js6j0c); Reviewer: pw46-fixround-reviewer (run_mvvtgp4v_f8k7pj, bash-enabled), branch subagents/run_mvvt0cg9_js6j0c/task_1, merged 1f48560.
 - Fixes: justfile +`ci-lite` (8 public recipes); ci.yml run step → `just ci-lite` (BUG-1/2 closed — CI runs state-free gates); hook fallback `../../scripts/` + runtime proof with just absent (A:0 stub echo, B:1 blocking; original 127 reproduced as control) (BUG-3 closed); flow-validate CLI main + node-prefixed flow recipe, flow-run CLI confirmed alive via dry-run (BUG-4 closed); CHANGELOG amended.
 
 ## Fix-round verdict (reviewer-executed)

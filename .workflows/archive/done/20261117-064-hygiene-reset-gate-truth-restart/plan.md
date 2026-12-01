@@ -291,7 +291,7 @@ parallel. Out-of-repo tracks (not dispatchable from this repo) live in `## Out-o
   `> Plan ID:` + backticked `## Docs impact`, plus its review verdict byte-identical), DEC-006
   indexed, 8/8 `check-archive.sh` exit 0, drift CLEAN, 383/9/0 suite in the worktree, merged
   `--no-ff`. Round 1 was rejected at the root cause recorded above; the fix (gitignore
-  whitelist, commit 4c13428) is what made the ledger committable at all.
+  whitelist, commit 9eee6e8) is what made the ledger committable at all.
 
 - TASK 3 — ✅ reviewer verdict ok:true (round 3).
   context: `check-drift.sh` gained sections 11

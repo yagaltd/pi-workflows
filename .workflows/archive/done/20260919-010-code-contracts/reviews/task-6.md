@@ -3,12 +3,12 @@
 - Plan: 20260919-010
 - Reviewer: t6r2 child (fresh re-verification, zai/glm-5.3)
 - Date: 2026-09-19
-- Branch: subagents/run_mu9mzoqg_zw721s/t6w → merged --no-ff as 57b71a8
+- Branch: subagents/run_mu9mzoqg_zw721s/t6w → merged --no-ff as 17d92ab
 
 ## Verification: PASS
 
 ### Layer 1b: boundary
-- diff --name-only 1ad5d2df..t6w = exactly [CONTRACTS, extensions/index.ts] — PASS
+- diff --name-only 54b280de..t6w = exactly [CONTRACTS, extensions/index.ts] — PASS
 
 ### Layer 3: project (this task's core)
 - cc-check format rc 0 — PASS

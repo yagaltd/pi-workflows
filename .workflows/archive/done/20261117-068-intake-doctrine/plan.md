@@ -62,7 +62,7 @@ per-spec and progress-gating is the honest generalization.
 - **Agent**: worker · **Wave**: 1 · **Depends On**: none
 - **Contract**: .workflows/specs/task-1.spec
 - **Status**: ✅ DONE (fix-round-068: R1 in-scope finding resolved; merged)
-- **context: merged 1219712 — the doctrine enforced itself on its own worker; 7 pins green**
+- **context: merged 4d9a323 — the doctrine enforced itself on its own worker; 7 pins green**
 - **Problem**: no intake triage; in-scope findings queue instead of fixing;
   no boundary-generosity guidance; no progress-gated round extension; doc-task
   selectors bind nothing.

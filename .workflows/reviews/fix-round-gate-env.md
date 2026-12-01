@@ -1,7 +1,7 @@
 # Review — fix round (owner-directed, backlog #1/#2/#3) — spawnSync env pin
 
 - Reviewer: pw50-reviewer (run_mvza2ldx_ewhy06, bash-enabled)
-- Worker: pw50-gate-fix (run_mvz9nt85_ma088n; branch subagents/run_mvz9nt85_ma088n/task_1, fix commit 80325e0)
+- Worker: pw50-gate-fix (run_mvz9nt85_ma088n; branch subagents/run_mvz9nt85_ma088n/task_1, fix commit c072ed0)
 - Context: no plan/spec — owner-directed toolchain repair (agent-spec swap + suite red), logged 20261102 in LOG.md
 
 ## Reviewer findings (executed itself, no borrowed evidence)

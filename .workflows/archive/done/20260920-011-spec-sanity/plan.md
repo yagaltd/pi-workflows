@@ -2,7 +2,7 @@
 
 > Plan ID: 20260920-011
 > Created: 2026-09-20
-> Status: DONE (SHIPPED 2026-09-20 → v0.6.1, commit dad0c9a; T3 dropped per T2 NO-GO)
+> Status: DONE (SHIPPED 2026-09-20 → v0.6.1, commit 658be37; T3 dropped per T2 NO-GO)
 
 ## Lifecycle
 - NNN = max archived (20260919-010) + 1 = 011.
@@ -42,7 +42,7 @@ NO-GO path: T3 dropped; Layer A ships alone (mechanical value independent); Jev 
 - **What**: `scripts/check-spec-selectors.sh` — for every `.workflows/specs/*.spec` (+ spec paths given as args): extract `Test:` lines; `bash -n` each shell selector (parse-only, never execute); sanity-check grep-family flags (`-A/-B/-C/-c` numeric, pattern non-empty, referenced path non-empty). Exit 1 with file:line findings, 0 clean. Bun test against a fixture spec (valid + invalid selectors). Wire into `skills/plan/SKILL.md` Phase 5 (run after agent-spec parse; findings fix-or-justify before approval gate).
 context: skills/plan/SKILL.md Phase 5; scripts/ conventions; tests/fixtures/
 - **Verify**: bash scripts/check-spec-selectors.sh tests/fixtures/bad-selectors.spec (rc 1) && bash scripts/check-spec-selectors.sh tests/fixtures/good-selectors.spec (rc 0) && bun test tests/
-- **Status**: ✅ DONE (2026-09-20, verdict ok:true — reviews/task-1.md; merged --no-ff 6b13827; suite 59/0)
+- **Status**: ✅ DONE (2026-09-20, verdict ok:true — reviews/task-1.md; merged --no-ff 2bc37ae; suite 59/0)
 
 ### TASK 2: Trust extension — spec-sanity replay (prototype)
 - **Agent**: worker (prototype; serial)
@@ -71,7 +71,7 @@ context: skills/plan/SKILL.md; prompts/idea.md; execution-doctrine Jev pre-pass 
 - **What**: README plan/Phase-5 mention (one line, both layers, degradation); CHANGELOG entry at SHIP (orchestrator-written).
 context: README How-It-Works/Planning sections
 - **Verify**: grep -q 'spec-sanity\|selector' README.md
-- **Status**: ✅ DONE (2026-09-20, orchestrator-inline Tier A — commit dad0c9a; README Phase-5 paragraph incl. honest NO-GO note; CHANGELOG v0.6.1; no-args selector lint verified CLEAN on live specs)
+- **Status**: ✅ DONE (2026-09-20, orchestrator-inline Tier A — commit 658be37; README Phase-5 paragraph incl. honest NO-GO note; CHANGELOG v0.6.1; no-args selector lint verified CLEAN on live specs)
 context: README Planning section; DOCS-POLICY SHIP steps
 
 ## Contracts (generated after approval)

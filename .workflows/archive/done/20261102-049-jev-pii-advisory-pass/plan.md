@@ -37,7 +37,7 @@
 - **Contract**: .workflows/specs/task-1.spec
 - **What**: (a) state builder: for each changed data/doc file — extract headers/column names/structure ONLY (never values; enforced by a test asserting no fixture value string appears in any built state). (b) question fan-out: ≤64 typed questions per call, chunked per file, speculative set per Decision 2. (c) one judge call per file via judge.mjs `ask()`; findings = answers ≠ clean. (d) disagreement-first report: judge-flagged vs gitleaks-findings vs agreed. (e) ruler append: idempotent to `.workflows/pii/reviewed_v1.jsonl`. (f) degradation per Decision 5, every skip naming its reason.
 - **Verify**: `bun test tests/pii-scan.test.ts` all pass incl. the values-never-extract guardrail test + triad of fixture scans (clean file / PII-schema file / binary file); `JUDGE SKIPPED` path tested with key unset
-- **Status**: ✅ DONE (verdict ok:true, reviews/task-1.md; merged 7eb45e7; fix round aa122fa, reviews/fix-round-049.md)
+- **Status**: ✅ DONE (verdict ok:true, reviews/task-1.md; merged 2daaf99; fix round 53e59e4, reviews/fix-round-049.md)
 - context: pii-scan state = inventory only; sanitizeName (redact-then-truncate) guards value+header+heading+key-name positions; guardrail test pins all four
 - [PARALLEL-GROUP: SOLO]
 
@@ -49,7 +49,7 @@
 - **Contract**: .workflows/specs/task-2.spec
 - **What**: one Stage 2 line: optional judge PII advisory pass — `node scripts/pii-scan.mjs --plan <id>` on changed data/doc files; findings → close-out Watch section; `JUDGE SKIPPED` = documented gap, findings route to the human. No gate semantics.
 - **Verify**: `bash scripts/check-drift.sh` CLEAN; greps for the pass line + pii-scan reference
-- **Status**: ✅ DONE (orchestrator-inline Tier A, reviews/task-2.md; merged e0f7160)
+- **Status**: ✅ DONE (orchestrator-inline Tier A, reviews/task-2.md; merged 69e287a)
 - context: one advisory-pass line in /review Stage 2; findings → Watch; JUDGE SKIPPED = documented gap; values never sent (sanitizer named)
 
 (No verify/quality tasks in plan: `/next` verdict-gates every task automatically; `/review` is the final gate at SHIP.)

@@ -1,6 +1,6 @@
 # Review — plan 20261104-062 (dispatcher colon-placement tolerance + grammar pin)
 
-- Verdict: **ok: true** (orchestrator-inline, Tier A — worker TDD RED→GREEN, merged e911177)
+- Verdict: **ok: true** (orchestrator-inline, Tier A — worker TDD RED→GREEN, merged 55a5260)
 - Worker: pw64-colon-tolerance (run_mw3dqcxq_aggf4r/task_1); surgical +19/−10
 - Verified on main post-merge: suite **385 pass / 0 fail** (3 dispatch-parse tests + 4 T12 pins added); drift CLEAN; docs-lint 12 gates CLEAN (README untouched — gen-docs in sync)
 - T1: parseTaskBullets seam (regex accepts colon inside OR outside bold), parsePlan consumes it; canonical-form golden regression identical; bare-text bullets stay unparsed; CONTRACT-FORMAT.md gains the plan TASK bullet grammar section (first plan.md-side pin); plan SKILL references it

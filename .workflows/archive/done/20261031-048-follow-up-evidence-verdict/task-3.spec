@@ -13,7 +13,7 @@ Fix round for the 4 bug-hunter-confirmed defects in the evidence-verdict port (p
 
 - GATE_NAMES += "evidence"; gate-step optional `taskId` (non-empty string when present); flow-run passes `s.taskId` into `runGate("evidence", { taskId, planId: flow-<slug> })`; unknown gate names still rejected.
 - `evidenceGate(taskId, { ledger, planId })` filters rows by `planId` AND `taskId` — cross-plan rows never leak.
-- `verifyLast` restores the recorded-exit comparison (0e58ecc semantics): replayable-confirmed requires re-run exit === recorded exit AND hash match; exit mismatch → `replayable-drifted`.
+- `verifyLast` restores the recorded-exit comparison (09b5f02 semantics): replayable-confirmed requires re-run exit === recorded exit AND hash match; exit mismatch → `replayable-drifted`.
 - `record --kind` validates ∈ {replayable, not_replayable}; anything else → usage error exit 2, NO row written (fail-closed).
 - TDD: tests first (5 new tests, confirmed red pre-fix), then implement. In-scope tweak: flow-run's probe script path made absolute (cwd-independent) for fixture-ledger tests.
 

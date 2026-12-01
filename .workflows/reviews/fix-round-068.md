@@ -27,7 +27,7 @@
 - Remedy applied (orchestrator hygiene, reviewer-prescribed): ids backticked,
   wrap joined, the over-80 line the backticks created rewrapped; gates green
   (bun 425/0 on the branch, then 434/0 on merged master; drift CLEAN;
-  docs-lint CLEAN; baseline byte-identical sha256 match). Amended tip 1219712,
+  docs-lint CLEAN; baseline byte-identical sha256 match). Amended tip 4d9a323,
   merged.
 - The queue row is dropped per the reviewer's fix direction; this file is the
   deletion record the triage rule requires.

@@ -86,7 +86,7 @@ archive_coverage() {
 }
 
 # ── 12. Durable knowledge — whitelisted .workflows paths must be tracked ─────
-# .gitignore never whitelisted .workflows/decisions/ until commit 4c13428, so
+# .gitignore never whitelisted .workflows/decisions/ until commit 9eee6e8, so
 # the ADR ledger (DEC-001..005 + INDEX) was untracked and a fresh clone would
 # have lost it. The whitelist is the audit list: every `!.workflows/<path>`
 # entry needs >= 1 git-tracked file, and the ledger itself must parse.

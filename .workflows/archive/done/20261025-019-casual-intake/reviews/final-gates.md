@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261025-019 (executor run, full raw output)
-- Executed: 2026-10-25T16:12:13Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: 63de93d463db640015f7a231434ec0e823304568
+- Executed: 2026-10-25T16:12:13Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: 9b1a7cdfce8f4e7b335ad62aa0bda6565677034b
 
 ## T2 contract greps
 changelog-title OK

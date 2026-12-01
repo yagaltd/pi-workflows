@@ -2,7 +2,7 @@
 
 - Reviewer: pw46-t2-reviewer-2 (run_mvva5g0b_qnp3d1, bash-enabled, quiet-machine re-run per the prior reviewer's own fix direction)
 - Prior attempt: pw46-t2-reviewer (run_mvv8ygws_txvsah) — ok:false, P1 environmental: Layer 1 fully green (S1–S4 pass, verify-line run 1 = 225/0), then 3 consecutive verify-line failures under machine load ~40 (models-scan/golden-set network timeouts). Finding: not a code defect; fix direction: re-run on quiet machine. Owner paused the load source (syncthing); load 37–47 → 1.8; suite 28–54s → ~4s. Causality demonstrated.
-- Worker: pw46-t2-worker (branch subagents/run_mvv8plig_bjcs3p/task_1 @ 985cda8)
+- Worker: pw46-t2-worker (branch subagents/run_mvv8plig_bjcs3p/task_1 @ ea2e2f1)
 - Contract: .workflows/specs/task-2.spec
 
 ## Reviewer findings (executed itself, no borrowed evidence)

@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261026-039 (executor run, full raw output)
-- Executed: 2026-10-29T06:15:39Z · HEAD: c9700999649067ce41eb80bcada22e7d5acd1376
+- Executed: 2026-10-29T06:15:39Z · HEAD: 3c93d02de2e9a1f9b745c6ab45c65549b7782e68
 
 ## T1 artifacts
 criterion rule OK

@@ -5,7 +5,7 @@ Task: Docs + DEC-010 · Contract: .workflows/specs/task-2.spec
 **ok: false** — P1 guard red on a worktree that predated the committed fix-round; P1 judge Tier-1 table absent; P2 full-suite red on foreign `extensions/index.ts`.
 
 ## Round 2 — 2026-12-01 · orchestrator adjudication
-- Plan-087 work committed (`43f8984`, `2ca0744`) so reviewers see a consistent tree.
+- Plan-087 work committed (`83588b1`, `2f02508`) so reviewers see a consistent tree.
 - Judge Tier-1 skip recorded loudly in plan Execution Notes (artifact-form ask; precedent 084/085).
 - Foreign auto-gate files remain uncommitted and out of plan scope.
 

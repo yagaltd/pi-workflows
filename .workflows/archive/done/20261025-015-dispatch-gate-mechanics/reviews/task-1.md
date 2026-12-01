@@ -7,7 +7,7 @@
 Authoritative name list = the spec's 5 Test names. Round 2 dispatched with the corrected list.
 
 ## Round 2 — FINAL — ok: TRUE (reviewer pw15-t1-reviewer-r2)
-- Layer 1: bun test 79/79 (350 expect()s, extracted via git archive 93fd8e7); all 5 exact names pass; parse exit 0; lint zero ERROR; lifecycle 0 failed / 5 skipped = accepted env limitation (backlog item 11).
+- Layer 1: bun test 79/79 (350 expect()s, extracted via git archive a235810); all 5 exact names pass; parse exit 0; lint zero ERROR; lifecycle 0 failed / 5 skipped = accepted env limitation (backlog item 11).
 - Layer 1b: per-task-scoped guard — zero violations; accepted sub-signal only. Diff = exactly the 4 allowed files.
 - Layer 2: tdd-gate not installed — documented skip.
 - Layer 3: check-drift CLEAN; prompts frontmatter valid (description only).

@@ -53,6 +53,6 @@ Scenario: Plan skill Phase 5 line
 
 Scenario: Negative — no second boundary authority
   Test: bash -c '[ "$(grep -c "### Allowed Changes" templates/CONTRACT-FORMAT.md)" = "2" ]'
-  Given the template's structure (base 1ad5d2df carries TWO occurrences: template body + worked example — verified pre-existing)
+  Given the template's structure (base 54b280de carries TWO occurrences: template body + worked example — verified pre-existing)
   When the edit lands
   Then the count stays exactly 2 — Applicable contracts grew no boundary-like list of its own; drift above 2 is the regression signal

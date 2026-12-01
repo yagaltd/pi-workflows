@@ -3,7 +3,7 @@
 - Plan: 20260920-011
 - Reviewer: orchestrator (Tier A grep-only tier) + tqr3 whole-plan gate (ok:true, zero findings)
 - Date: 2026-09-20
-- Commit: dad0c9a
+- Commit: 658be37
 
 ## Verification: PASS
 

@@ -240,9 +240,9 @@ TASK 7 → `/review`. No separate verify or review tasks.
 
 | Item | Disposition | Note |
 |------|-------------|------|
-| Stale live plan 076 | `done(commit ba56bc5)` | archived as DONE |
-| Persona files | `done(commit 9485def)` | owner-authored persona restored |
-| justfile removal | `done(commit 75161c8)` | mise tasks are current surface |
+| Stale live plan 076 | `done(commit 27a2adb)` | archived as DONE |
+| Persona files | `done(commit 75529ae)` | owner-authored persona restored |
+| justfile removal | `done(commit 0ac66d6)` | mise tasks are current surface |
 | Archive-count id rule | `deferred(trigger: separate bookkeeping plan)` | unrelated to WIP |
 | ADR lint/allocator | `deferred(trigger: separate plan)` | owner scope |
 | Untriaged ideas | `deferred(trigger: owner triage at approval gate)` | none dropped |

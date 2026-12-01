@@ -3,7 +3,7 @@
 - Plan: 20260919-010
 - Reviewer: t10r child (zai/glm-5.3)
 - Date: 2026-09-19
-- Commit: 7a98998 (direct — branch-commit plumbing failed; reviewer-sanctioned path)
+- Commit: 3a941cc (direct — branch-commit plumbing failed; reviewer-sanctioned path)
 
 ## Verification: PASS
 
@@ -20,7 +20,7 @@
 - Section at :237 inside "## How It Works" (156-414), after "### Contracts" (:226), before "### Planning" (:245); +8 lines (≤20) — PASS
 
 ### Plumbing note (not a worker defect)
-- Branch sat at base 088a3c2, worktree pruned before auto-commit; deliverable existed only as uncommitted M README.md in main → committed directly at merge time per reviewer instruction. Third main-checkout touch this plan (self-managed all three); absolute-path doctrine candidate stands.
+- Branch sat at base f501a5e, worktree pruned before auto-commit; deliverable existed only as uncommitted M README.md in main → committed directly at merge time per reviewer instruction. Third main-checkout touch this plan (self-managed all three); absolute-path doctrine candidate stands.
 
 ## Verdict
 

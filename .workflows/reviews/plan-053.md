@@ -2,7 +2,7 @@
 
 - Reviewer: pw57-plan053-rev (run_mw0o5r8h_sb1gqk, bash-enabled)
 - Workers: pw57-init-mise (T1, run_mw0nxoro_wzneww/task_1) + pw57-self-pin (T2, task_2)
-- Merges: T1 89bb886 (SKILL +23/−3 + prompt-doctrine +86/−3), T2 fcd7daa (mise.toml +4 + mise-pin.test.ts +18)
+- Merges: T1 9721ac6 (SKILL +23/−3 + prompt-doctrine +86/−3), T2 70454fa (mise.toml +4 + mise-pin.test.ts +18)
 
 ## Reviewer findings (executed itself, no borrowed evidence)
 - L2: both merges audited; SKILL.md −3 and prompt-doctrine −3 are renumber-only removals; additive-only holds. T2 = mise.toml NEW +4 + mise-pin.test.ts NEW +18.

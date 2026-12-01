@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261026-043 (executor run, FULL unfiltered raw output)
-- Executed: 2026-10-29T11:23:28Z · HEAD: 98bc7c5f568f2f3b8cefde1ddc898cfa4a3af3a1
+- Executed: 2026-10-29T11:23:28Z · HEAD: 070d324c544e450828d5f137ac16f5f3316be0aa
 
 == ALL GATE OUTPUT (no filtering — plan-040 lesson) ==
 

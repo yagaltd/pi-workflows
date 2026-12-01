@@ -119,7 +119,7 @@
   fence lines 14,16,24,37,76,83 — opens/closes alternate, even count.
 - Baseline regenerated via the repo's own --write-baseline so README rows carry
   TRUE counts: README.md 52→44 (was dishonestly 40). Totals remain strictly
-  below base f786d9f. Amended tip 94a7c3d, then merged.
+  below base 4e9841e. Amended tip 56071a2, then merged.
 - P3 correction stands: currency edits live in docs/architecture.md (JS/TS
   gate doctrine, verdict-trail/ledger paragraph), README carries the /restart
   note. The report lines feeding this ledger are hereby corrected.

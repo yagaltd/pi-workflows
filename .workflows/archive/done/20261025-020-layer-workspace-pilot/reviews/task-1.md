@@ -2,9 +2,9 @@
 
 ## Round 1 — FINAL — ok: TRUE (reviewer pw20-t1-reviewer; all layers green, no findings)
 
-- GUARD: review-1 worktree under <repo>/.git/subagents/, worker HEAD 80e03aa verified in-tree.
+- GUARD: review-1 worktree under <repo>/.git/subagents/, worker HEAD d5d1a59 verified in-tree.
 - Layer 1 (contract): agent-spec lint exit 0 (0 ERROR); lifecycle 0 failed / 5 skipped = command-form-selector KNOWN-ACCEPTANCE (recorded plan-017; verbatim execution authoritative). All 5 contract Test: commands exit 0, including --cleanup-only (exit 0, zero bench residue in git worktree list).
-- Layer 1b (boundary): guard --spec single-file mode — zero boundary violations; changed paths via git diff --name-status 8e910cd..80e03aa = {scripts/bench-worktree-backend.sh (A), .workflows/reviews/layerfs-bench.md (A)} ⊆ allowed (results file counted in).
+- Layer 1b (boundary): guard --spec single-file mode — zero boundary violations; changed paths via git diff --name-status 80d8358..d5d1a59 = {scripts/bench-worktree-backend.sh (A), .workflows/reviews/layerfs-bench.md (A)} ⊆ allowed (results file counted in).
 - Layer 2: n/a (bash + evidence markdown).
 - Layer 3 (coherence, full benchmark NOT re-run — the worker's results file is the evidence): layerfs-bench.md git p50/p95 setup 25.0/25.5 ms ≤ 500 ms ceiling; teardown 12.0/13.1 ms; disk before/after 32344.6 MB; build state "build ok" + toolchain (cargo 1.85.1 pinned, CARGO_BUILD_JOBS=2, cold 1m38s / warm 194.6 ms); load average recorded; LayerFS runtime "n/a" with documented NO-GO-environment + doc citation. Script greps confirm mechanics (date +%s%N, 5 GB guard → exit-0 ABORTED, --cleanup-only).
 

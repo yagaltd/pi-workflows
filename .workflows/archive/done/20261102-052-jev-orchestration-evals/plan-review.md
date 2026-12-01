@@ -2,7 +2,7 @@
 
 - Reviewer: pw56-plan052-rev (run_mw0hbpcq_gzboc6, bash-enabled)
 - Workers: pw56-eval-core (T1, run_mw0grc6a_srla35/task_1) + pw56-eval-wiring (T2, task_2)
-- Merges: T1 828117c (eval-orchestration.mjs 315 ln + fixtures/evals/ 8 files + 24 tests + .gitignore line), T2 12d8748 (eval recipe + doctrine + 4 pins)
+- Merges: T1 ebe3206 (eval-orchestration.mjs 315 ln + fixtures/evals/ 8 files + 24 tests + .gitignore line), T2 38d26e7 (eval recipe + doctrine + 4 pins)
 
 ## Reviewer findings (executed itself, no borrowed evidence)
 - L2: T2 = 4 files ✓; T1 = 4 path groups ✓; combined 8 unique source paths; .gitignore net = exactly one whitelist line (!.workflows/evals/) ✓.

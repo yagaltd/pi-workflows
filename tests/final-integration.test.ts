@@ -261,7 +261,7 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
  * The re-entry env guard keeps the nested `bun test` from recursing into
  * this gate while still checking the full suite. */
 const GATE_REENTRY_083 = "PI_WORKFLOWS_TASK5_GATE_REENTRY";
-const TASK4_BASE_083 = "005a799";
+const TASK4_BASE_083 = "38c0d85";
 
 function changedPaths083(): string[] {
   const git = (args: string[]): string[] =>

@@ -46,7 +46,7 @@ overwritten plan file and its spec dir.
 # Review — plan 20261104-058 (Ultimate surfaces: editable chat + dragology board)
 
 - Verdict: **ok: true** (orchestrator-inline, Tier A — workers verified via strict tsc against the live clone SDK + mock-functional tests; orchestrator merged and placed all extensions in the running server's project root)
-- Workers: pw61-editchat + pw61-piwboard (run_mw1ydxk5_0s8loa); piwboard merged 87c5c43; editchat authored in-place (main checkout) per live-discovery requirement
+- Workers: pw61-editchat + pw61-piwboard (run_mw1ydxk5_0s8loa); piwboard merged 0badd9f; editchat authored in-place (main checkout) per live-discovery requirement
 - Transport: .ultimate/extensions/{piw,piwboard,editchat}/ + settings.json — 13 files; vite compiles all three (tsconfig detection + full-reload in server log)
 - editchat: hover ✎ on stored messages → LCS diff preview → Send-as-correction (harness().conversation().submit, followUp-queued) + Fork-with-edit (tx.forkConversation — SUPPORTED, proven from side-chat/lineage); mock-host tests green (fork user/assistant, no-harness fallback, 5 validation errors)
 - piwboard: vendored dragology (320KB self-contained ESM, MIT-noted, react peers external); getBoard parses real plan-diagram output; sendBoardDiff structured JSON diff (move/relabel/add/remove + edge ops) all green in isolation

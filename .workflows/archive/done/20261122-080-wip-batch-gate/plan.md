@@ -142,9 +142,9 @@ Docs impact:
 
 | Item | Disposition | Note |
 |------|-------------|------|
-| Stale live plan 076 | done(commit ba56bc5) | archived as DONE |
-| Persona files | done(commit 9485def) | owner-authored |
-| justfile removal | done(commit 75161c8) | mise is current surface |
+| Stale live plan 076 | done(commit 27a2adb) | archived as DONE |
+| Persona files | done(commit 75529ae) | owner-authored |
+| justfile removal | done(commit 0ac66d6) | mise is current surface |
 | Archive-count id rule | deferred(trigger: separate bookkeeping plan) | unrelated |
 | ADR lint/allocator | deferred(trigger: separate plan) | owner scope |
 

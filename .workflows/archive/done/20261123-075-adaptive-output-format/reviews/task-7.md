@@ -35,7 +35,7 @@ No additional worker fix round is authorized (max-rounds 2 exhausted); this is a
 
 Evidence:
 - lifecycle PASS 4/4; full `bun test` 816 pass / 9 skip / 0 fail; docs-lint CLEAN; check-drift CLEAN.
-- Diff `2bee978..b881b24`: README.md, docs/architecture.md, package.json, scripts/docs-lint-baseline.json, tests/gen-docs.test.ts — all authorized (gen-docs exception recorded).
+- Diff `a9afa33..5b0e73c`: README.md, docs/architecture.md, package.json, scripts/docs-lint-baseline.json, tests/gen-docs.test.ts — all authorized (gen-docs exception recorded).
 - Round-2 findings fixed in repo truth: README plain-word status names, baseline budgets at or below pre-task7 reference, package.json 0.15.20 matches CHANGELOG.
 - Tripwire OK [S1]/[S2].
 

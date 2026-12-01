@@ -11,7 +11,7 @@
 
 ## Round 4 — ok: false
 - Adjudicated gate executed: parse/lint quality exit 0; lifecycle 3/3 Skip accepted; guard per-task scoping → ZERO boundary violations, only sub-signal "verification not passing: 0 failed, 3 skipped" (accepted); tdd-guard verify PASS (all 3 selectors found); bun test 64/0 with all 3 selectors passing via -t; cc-check format pass.
-- NEW P1: tdd-guard lint — 22 no-assertionless-tests hits in tests/extension.test.ts, ALL parser false positives (v0.1.0: destructuring-from-call, template interpolation, nested literals, unicode consts). Minimal repro isolated. PRE-EXISTING at base 4b16f58 (25 violations → 22 after worker; improved). Every flagged test contains real expect(); runner-green.
+- NEW P1: tdd-guard lint — 22 no-assertionless-tests hits in tests/extension.test.ts, ALL parser false positives (v0.1.0: destructuring-from-call, template interpolation, nested literals, unicode consts). Minimal repro isolated. PRE-EXISTING at base a8b5097 (25 violations → 22 after worker; improved). Every flagged test contains real expect(); runner-green.
 
 ## Orchestrator adjudication (Layer 2 lint, gate policy)
 - ACCEPTED LIMITATION: rule `no-assertionless-tests` from tdd-guard v0.1.0 carries a documented parser defect on this repo's test style (repro-isolated by reviewer r4). Layer 2 lint gate = violation DELTA vs base: worker must not increase violations (base 25 → worker 22: PASS). Any OTHER tdd-guard rule failing = FAIL.

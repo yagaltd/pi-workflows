@@ -1,9 +1,9 @@
 # Review — TASK 5 (plan 20261030-046) — release pre-work (fix round)
 
 - Reviewer: pw46-t5-reviewer (run_mvvberee_znf3as, bash-enabled)
-- Worker: pw46-t5-fixer (branch subagents/run_mvvaiu0k_zhf2y0/task_1 @ f8471f8)
-- Pre-review history: the FIRST T5 diff (run_mvvafuxk_941n34/task_1 @ cd8a568) was rejected by the orchestrator's mechanical pre-flight — its CHANGELOG entry fabricated recipes (build/lint/check/clean; real set: ci drift docs agents test flow docs-if-touched). Transport dropped; fix round dispatched with rejection evidence + a scoped repo-truth cross-check.
-- Provenance correction by reviewer: the review brief misnamed the branch (worker's rejected branch); the corrected diff is f8471f8 on run_mvvaiu0k_zhf2y0/task_1, byte-identical to the main checkout's transported state. Gate merged the fix-round branch per the reviewer's instruction.
+- Worker: pw46-t5-fixer (branch subagents/run_mvvaiu0k_zhf2y0/task_1 @ 4c64d32)
+- Pre-review history: the FIRST T5 diff (run_mvvafuxk_941n34/task_1 @ 7bdfc65) was rejected by the orchestrator's mechanical pre-flight — its CHANGELOG entry fabricated recipes (build/lint/check/clean; real set: ci drift docs agents test flow docs-if-touched). Transport dropped; fix round dispatched with rejection evidence + a scoped repo-truth cross-check.
+- Provenance correction by reviewer: the review brief misnamed the branch (worker's rejected branch); the corrected diff is 4c64d32 on run_mvvaiu0k_zhf2y0/task_1, byte-identical to the main checkout's transported state. Gate merged the fix-round branch per the reviewer's instruction.
 
 ## Reviewer findings (executed itself, no borrowed evidence)
 

@@ -3,12 +3,12 @@
 - Plan: 20260919-010
 - Reviewer: t3r2 child (fresh re-verification, zai/glm-5.3)
 - Date: 2026-09-19
-- Branch: subagents/run_mu9mzoqg_zw721s/t3w (commit 8fe5d44) → merged --no-ff as 3fd4ba9
+- Branch: subagents/run_mu9mzoqg_zw721s/t3w (commit 6db8724) → merged --no-ff as d59637b
 
 ## Verification: PASS
 
 ### Layer 1b: boundary
-- diff --name-only 1ad5d2df..t3w = agents/dispatch-shapes.md only (+6/-3) — PASS
+- diff --name-only 54b280de..t3w = agents/dispatch-shapes.md only (+6/-3) — PASS
 - Worker self-report said +5/-3; actual +6/-3 — informational count discrepancy, not a finding
 
 ### Layer 3: project

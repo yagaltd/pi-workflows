@@ -3,12 +3,12 @@
 - Plan: 20260919-010
 - Reviewer: t9r child (zai/glm-5.3, steered with attention points)
 - Date: 2026-09-19
-- Branch: subagents/run_mu9pj6wj_05wub9/t9w (24d54a4) → merged --no-ff as 088a3c2 (post-merge suite: 0 fail)
+- Branch: subagents/run_mu9pj6wj_05wub9/t9w (32dc983) → merged --no-ff as f501a5e (post-merge suite: 0 fail)
 
 ## Verification: PASS
 
 ### Layer 1b: boundary
-- diff 57b71a8..t9w = exactly extensions/index.ts + tests/extension.test.ts — PASS
+- diff 17d92ab..t9w = exactly extensions/index.ts + tests/extension.test.ts — PASS
 
 ### Layer 3: project
 - cc-check format rc 0 — PASS
@@ -27,7 +27,7 @@
 
 ### Process notes
 - Worker incident #2 (main-checkout edit, self-reverted, main verified clean) — absolute-path doctrine candidate logged
-- Worker declined self-commit; framework auto-committed 24d54a4
+- Worker declined self-commit; framework auto-committed 32dc983
 
 ## Verdict
 

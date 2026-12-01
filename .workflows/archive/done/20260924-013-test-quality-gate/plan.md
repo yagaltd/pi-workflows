@@ -7,7 +7,7 @@
 
 ## Context
 
-Proposal `.workflows/proposals/20261024-test-quality-cli.md` required one verdict: which CLI is the Layer 2 (test-quality) gate. Evidence: T7p trust test (Jev GO advisory-only: 43/43 agreement, 0 FP/FN, honest caveats — skew, circularity; thresholds noul 0.85 / choice 0.90 carried untested), post-v0.6.1 architecture proposal layer map (de-stacked), and superseded plan 012's design (salvaged here minus its cancelled halves: D6 @cc graduation rule and the `--contracts` input mode — see owner abort 2026-10-24, commit 4b16f58). Requirements home stays `.spec` only; `@cc` scope = code-local invariants only (CONTRACTS scope line).
+Proposal `.workflows/proposals/20261024-test-quality-cli.md` required one verdict: which CLI is the Layer 2 (test-quality) gate. Evidence: T7p trust test (Jev GO advisory-only: 43/43 agreement, 0 FP/FN, honest caveats — skew, circularity; thresholds noul 0.85 / choice 0.90 carried untested), post-v0.6.1 architecture proposal layer map (de-stacked), and superseded plan 012's design (salvaged here minus its cancelled halves: D6 @cc graduation rule and the `--contracts` input mode — see owner abort 2026-10-24, commit a8b5097). Requirements home stays `.spec` only; `@cc` scope = code-local invariants only (CONTRACTS scope line).
 
 ## Verdict
 

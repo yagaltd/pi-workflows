@@ -1010,13 +1010,13 @@ const readVocab = () => fs.readFileSync("templates/STATUS-VOCABULARY.md", "utf8"
 // 20261117-072 regenerated the budgets, so the leg stays stable after the
 // regen is committed (comparing against HEAD would compare the commit
 // against itself and structurally read 0).
-const BASE_REF = "5acf35e";
-// Plan 20261127-083 began at 64ad30c (its TASK 1/2 are landed). Plan
+const BASE_REF = "85be6fd";
+// Plan 20261127-083 began at 9f25142 (its TASK 1/2 are landed). Plan
 // 20261128-084 TASK 3 regenerated the budget through docs-lint after its
 // TASK 1/2 added doc surfaces; no commit carries that post-TASK-2 truth, so
-// the pin overlays the measured deltas on the 64ad30c snapshot. BASE_REF stays
+// the pin overlays the measured deltas on the 9f25142 snapshot. BASE_REF stays
 // the older corrected-budget reference for the lowered-budget leg.
-const PRE_TASK_REF = "64ad30c";
+const PRE_TASK_REF = "9f25142";
 const DM084_BASELINE_OVERRIDES: Record<
   string,
   { total: number; files: Record<string, number> }
@@ -1642,7 +1642,7 @@ function gitPaths081(args: string[]): string[] {
 // A formatter-owned path is exempt from this older boundary pin only while the
 // live bytes equal dprint's rendering of the plan-base bytes; a hand edit to
 // the same path still appears as forbidden drift.
-const FORMAT_BASE_081 = "2a938e0";
+const FORMAT_BASE_081 = "bbaa34d";
 const FORMAT_OWNED_081 = new Set(["scripts/flow-gates.mjs"]);
 function formatterOnlyDelta081(rel: string): boolean {
   if (!FORMAT_OWNED_081.has(rel)) return false;
@@ -1736,7 +1736,7 @@ function changedPaths081(): string[] {
     "log",
     "--format=",
     "--name-only",
-    "2a938e0..HEAD",
+    "bbaa34d..HEAD",
     "--",
   ]).filter(
     (p) =>
@@ -2630,7 +2630,7 @@ describe(
     });
 
     test("test_generated_docs_clean", async () => {
-      // Post-TASK-2 truth: the 64ad30c snapshot plus the doc surfaces its
+      // Post-TASK-2 truth: the 9f25142 snapshot plus the doc surfaces its
       // TASK 1/2 landed, measured by docs-lint --write-baseline in TASK 3.
       // A fix may lower a budget; a rise banks new debt and fails even if
       // the regenerated file is self-clean.

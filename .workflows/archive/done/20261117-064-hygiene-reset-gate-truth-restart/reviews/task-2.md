@@ -8,7 +8,7 @@
   `.gitignore:5:.workflows/*`; `git ls-files .workflows/decisions` = 0 in the worktree and
   the main checkout), so no DEC could ever be committed. Eight bundles and every gate
   passed (8/8 `check-archive.sh` exit 0, drift CLEAN, 389 tests / 380 pass / 9 skip / 0 fail).
-- Orchestrator action: whitelisted `!.workflows/decisions/` (commit 4c13428) and audited
+- Orchestrator action: whitelisted `!.workflows/decisions/` (commit 9eee6e8) and audited
   every durable path (decisions was the only zero-tracked one); the rule becomes a
   check-drift section in TASK 3. Fix round dispatched.
 

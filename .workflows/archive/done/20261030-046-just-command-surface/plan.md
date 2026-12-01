@@ -7,7 +7,7 @@
 **Intent:** one command entrypoint (`just`) wrapping the existing scripts; CI and pre-push reuse it; doc-touching task packs extend `verify` with the docs gate. No new logic; scripts stay canonical. agent-ci rejected (one-shell-job CI; Docker buys no fidelity).
 
 ## Context
-- context: plan 046 · just command surface + drift hook loop · owner-approved 20261030 · T1 merged d228de6 · wave 2 running
+- context: plan 046 · just command surface + drift hook loop · owner-approved 20261030 · T1 merged 5532f8e · wave 2 running
 - Owner decision 20261030: adopt `just`; recipes wrap `scripts/*`, scripts stay canonical; `flow-gates.mjs` stays hardcoded; judge stays out of recipes (doctrine: flags and routes, never gates).
 - Assumption (labeled, low-risk): worker verify hook is guidance-level, not a mechanical guard — revisit only if doc-drift recurs.
 - Judge-layering doc task dropped — already in `agents/execution-doctrine.md`.
@@ -34,7 +34,7 @@ See `.workflows/knowledge/evidence-20261030-just-command-surface.md` — baselin
 ## Tasks
 
 ### TASK 1 (Tier B, ⚪): Justfile adoption
-- context: merged d228de6 · justfile adoption · verdict ok:true (reviews/task-1.md)
+- context: merged 5532f8e · justfile adoption · verdict ok:true (reviews/task-1.md)
 - **Agent**: worker
 - **Depends On**: none
 - **Wave**: 1
@@ -43,7 +43,7 @@ See `.workflows/knowledge/evidence-20261030-just-command-surface.md` — baselin
 - **Contract**: .workflows/specs/task-1.spec
 - **What**: Root justfile; recipes ci/drift/docs/agents/test/flow/docs-if-touched; each wraps an existing script; no new logic; scripts stay canonical.
 - **Verify**: just --summary && just ci
-- **Status**: ✅ DONE (verdict ok:true, reviews/task-1.md; merged d228de6)
+- **Status**: ✅ DONE (verdict ok:true, reviews/task-1.md; merged 5532f8e)
 - [PARALLEL-GROUP: A]
 
 ### TASK 2 (Tier B, 🟠): CI parity
@@ -56,7 +56,7 @@ See `.workflows/knowledge/evidence-20261030-just-command-surface.md` — baselin
 - **Bottleneck**: 🟠 VERIFICATION_HEAVY
 - **What**: ci.yml installs just via taiki-e/install-action@v2; the job's run step becomes just ci; no Docker.
 - **Verify**: grep -q 'uses: taiki-e/install-action@v2' .github/workflows/ci.yml && grep -q 'run: just ci' .github/workflows/ci.yml && just ci
-- **Status**: ✅ DONE (verdict ok:true on quiet re-run, reviews/task-2.md; merged 004cb15)
+- **Status**: ✅ DONE (verdict ok:true on quiet re-run, reviews/task-2.md; merged 73eb788)
 - context: updated — ci.yml now the shared just ci entrypoint (was raw drift script)
 
 ### TASK 3 (Tier B, ⚪): Pre-push rewire
@@ -69,7 +69,7 @@ See `.workflows/knowledge/evidence-20261030-just-command-surface.md` — baselin
 - **Bottleneck**: ⚪ STANDARD
 - **What**: install-git-hooks.sh pre-push runs just ci; just absent → loud notice + docs-lint.sh fallback; failure still blocks the push.
 - **Verify**: bash -n scripts/install-git-hooks.sh && grep -q 'command -v just' scripts/install-git-hooks.sh && grep -q 'just ci' scripts/install-git-hooks.sh && grep -q 'docs-lint.sh' scripts/install-git-hooks.sh
-- **Status**: ✅ DONE (verdict ok:true, reviews/task-3.md; merged 1c5aa9e)
+- **Status**: ✅ DONE (verdict ok:true, reviews/task-3.md; merged 0f6bc21)
 - context: updated — pre-push = just ci with loud docs-lint fallback
 
 ### TASK 4 (Tier B, ⚪): Doc-gate guidance
@@ -82,7 +82,7 @@ See `.workflows/knowledge/evidence-20261030-just-command-surface.md` — baselin
 - **Bottleneck**: ⚪ STANDARD
 - **What**: flows SKILL documents the diff-scope rule (doc-surface tasks add just docs to verify); AGENTS.md gains a one-liner justfile pointer within the 60-line budget.
 - **Verify**: bash scripts/agents-lint.sh AGENTS.md && bash scripts/check-drift.sh && grep -q 'just docs' skills/flows/SKILL.md && grep -q 'justfile' AGENTS.md
-- **Status**: ✅ DONE (verdict ok:true, reviews/task-4.md; merged 046a17d)
+- **Status**: ✅ DONE (verdict ok:true, reviews/task-4.md; merged 67bb342)
 - context: updated — flows SKILL doc-gate rule + AGENTS.md justfile pointer
 
 ### TASK 5 (Tier B, ⚪): Release pre-work
@@ -96,7 +96,7 @@ See `.workflows/knowledge/evidence-20261030-just-command-surface.md` — baselin
 - **Contract**: .workflows/specs/t5-changelog-version-046.spec
 - **What**: CHANGELOG entry for plan 046 (names agent-ci rejection as origin note) + version bump to 0.14.0.
 - **Verify**: grep -q '"version": "0.14.0"' package.json && grep -q '046' CHANGELOG.md
-- **Status**: ✅ DONE (fix round; verdict ok:true, reviews/task-5.md; merged 9f9ceeb)
+- **Status**: ✅ DONE (fix round; verdict ok:true, reviews/task-5.md; merged ba1dfb2)
 - context: updated — CHANGELOG 046 entry + version 0.14.0 (fabricated-recipe first diff rejected pre-review)
 
 (No verify/quality tasks in plan: `/next` verdict-gates every task automatically; `/review` is the final gate at SHIP.)

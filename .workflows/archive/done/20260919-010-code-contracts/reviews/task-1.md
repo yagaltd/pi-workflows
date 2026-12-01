@@ -12,7 +12,7 @@
 - Pin present in README Optional section (`@spolu/cc-check@0.2.0`) → PASS
 
 ### Layer 1b: boundary
-- Single-file change: README.md only (commit 1ad5d2d) → PASS
+- Single-file change: README.md only (commit 54b280d) → PASS
 
 ### Layer 3: project
 - Pre-commit drift checker (scripts/check-drift.sh): CLEAN → PASS

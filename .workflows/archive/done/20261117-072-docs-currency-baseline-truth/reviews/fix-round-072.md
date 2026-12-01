@@ -13,14 +13,14 @@
 
 ## Fix round R1 remedy (orchestrator, reviewer-prescribed)
 
-- Truth-leg reference anchored: `BASE_REF = "5acf35e"` (the pre-regen
+- Truth-leg reference anchored: `BASE_REF = "85be6fd"` (the pre-regen
   snapshot) with the why-comment at the pin; all HEAD-based truth-leg reads
-  replaced. Commit 68d6c12 on the branch; 436/0 in the committed state.
+  replaced. Commit e622cb3 on the branch; 436/0 in the committed state.
 
 ## Round 2 — reviewer pw72-fixrev · ok: true
 
 - Round-1 failure condition CURED: 436/0 committed-state (throwaway repo from
-  `git archive 68d6c12` + update-ref — no checkout needed; method recorded).
+  `git archive e622cb3` + update-ref — no checkout needed; method recorded).
 - Round-1 steps 2-6 executed clean: README companion truthful and
   non-dependency; FILES-STAY-CLEAN zero violations; baseline 4 lowered /
   0 raised + determinism; DOCS-POLICY cross-ref + budgets-track-truth landed;

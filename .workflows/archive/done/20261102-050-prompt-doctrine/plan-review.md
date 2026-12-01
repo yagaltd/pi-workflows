@@ -2,7 +2,7 @@
 
 - Reviewer: pw53-plan050-rev (run_mvzdd3ue_o8jzge, bash-enabled)
 - Workers: pw53-role-doctrine (T1, run_mvzd6m9j_r56xfz/task_1) + pw53-dispatch-policy (T2, task_2)
-- Merges: T1 eb88188, T2 76b735f, resolution 8ba07fb (pin-file concatenation — both branches created tests/prompt-doctrine.test.ts in parallel; T2's read helper restored as readT2)
+- Merges: T1 dab2f0c, T2 56e1be5, resolution 3e190ca (pin-file concatenation — both branches created tests/prompt-doctrine.test.ts in parallel; T2's read helper restored as readT2)
 
 ## Reviewer findings (executed itself, no borrowed evidence)
 - L2: combined delta 7 files +107/−0, purely additive (0 removed lines on worker/reviewer/registry); branches fully merged (ancestors of master).

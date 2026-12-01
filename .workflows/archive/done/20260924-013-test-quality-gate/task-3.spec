@@ -12,7 +12,7 @@ Wire the tester two-phase flow (plan 013 D2) into the skills layer. `add-feature
 - add-feature: the Phase gate block (currently "Layer 2: Test quality (tdd-guard, if installed)") is replaced by the two-phase flow — tester Wave A per the `tdd task` shape, orchestrator coverage gate, Wave B worker + reviewer with tdd-gate gaming + drift; the completion checklist item tracks the tdd-gate gate instead of tdd-guard.
 - fix and refactor: tdd-guard text stays as-is (brownfield, deterministic, offline); no tdd-gate commands or requirements loop are introduced.
 - plan: a `tdd:` task flag is documented in the task-table format — build tasks flagged `tdd:` route to the tester shape at /next; the existing spec-drafter rule that scenarios carry explicit `Test:` selectors is restated unchanged.
-- No graduation reminders: `@cc` scope is code-local invariants only (CONTRACTS scope line, commit 4b16f58) — the superseded 012 graduation text is not revived here.
+- No graduation reminders: `@cc` scope is code-local invariants only (CONTRACTS scope line, commit a8b5097) — the superseded 012 graduation text is not revived here.
 
 ## Boundaries
 

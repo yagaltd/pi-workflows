@@ -37,7 +37,7 @@
 - **Contract**: .workflows/specs/task-1.spec
 - **What**: (a) `record` gains `--runner` → row field `runner`. (b) `verify` classifies: replayable-confirmed / replayable-drifted / not_replayable (command cannot re-run in a fresh cwd). (c) Pure exported `exampleVerdict(checks)` (kwant 1:1: passed/not_checked/failed) and `evidenceVerdict(owner, checks)` (independence rule: passed requires ≥1 independent replayable-confirmed check; only-owner → not_independent). (d) Port kwant's test `verdicts_never_count_unreplayable_checks_as_passed` plus independence cases — TDD: tests first, red, then implement.
 - **Verify**: `bun test tests/proof-verdict.test.ts tests/proof-ledger.test.ts` — all pass; kwant port cases 1:1
-- **Status**: ✅ DONE (verdict ok:true, reviews/task-1.md; merged b0b1bd8; kwant fidelity + purity + no-weakening pass)
+- **Status**: ✅ DONE (verdict ok:true, reviews/task-1.md; merged 60654d0; kwant fidelity + purity + no-weakening pass)
 - context: proof rows gain runner/replayable; exampleVerdict + evidenceVerdict ported 1:1 (origin: kwant missions/foundry)
 - [PARALLEL-GROUP: SOLO]
 
@@ -49,7 +49,7 @@
 - **Contract**: .workflows/specs/task-2.spec
 - **What**: (a) flow-gates gains an `evidence` gate: runs `proof-ledger verify --plan <id> --task <t>` per task → maps to verdict; not_independent → gate FAIL with "no independent replayable check". (b) prompts/verify.md Layer 1 gains: reviewer records each probe as `proof-ledger record --runner reviewer`. (c) review SKILL one line: evidence verdict is computed; reviewer probes must be recorded proofs. (d) Origin note in proof-ledger header (origin: kwant missions/foundry).
 - **Verify**: flow-gates evidence gate — independent replayable row → pass; only-owner rows → fail "not_independent"; not_replayable-only → fail "not_checked"; `just ci-lite` exit 0
-- **Status**: ✅ DONE (verdict ok:true, reviews/task-2.md; merged de3f62d; scenario-3 deviation named — not_checked reserved for zero-counted proofs)
+- **Status**: ✅ DONE (verdict ok:true, reviews/task-2.md; merged 43ee989; scenario-3 deviation named — not_checked reserved for zero-counted proofs)
 - context: evidence gate computed from recorded proofs; reviewer probes recorded via --runner reviewer. DEVIATION: origin note landed in flow-gates.mjs header (proof-ledger.mjs is TASK 1's boundary, not TASK 2's)
 
 (No verify/quality tasks in plan: `/next` verdict-gates every task automatically; `/review` is the final gate at SHIP.)
@@ -68,5 +68,5 @@ Rows 1–2 (guard skip-aware route, guard rollout docs) remain queued separately
 - **Allowed**: scripts/flow-schema.mjs, scripts/flow-validate.mjs, scripts/flow-run.mjs, scripts/flow-gates.mjs, scripts/proof-ledger.mjs, tests/proof-verdict.test.ts, tests/proof-ledger.test.ts, tests/flows-validate.test.ts, tests/flows-run.test.ts
 - **What**: BUG-1 GATE_NAMES += evidence + gate-step taskId field (flow-run passes it to runGate; flow-validate accepts); BUG-2 evidenceGate filters planId + taskId; BUG-3 verifyLast restores recorded-exit comparison (replay-confirmed requires exit match); BUG-4 --kind validates ∈ {replayable, not_replayable} else usage error exit 2 (fail-closed). bun tests for each.
 - **Verify**: `bun test tests/proof-verdict.test.ts tests/proof-ledger.test.ts tests/flows-validate.test.ts tests/flows-run.test.ts` all pass + bug-hunter probe cases 1:1 (cross-plan borrowing rejected; recorded-fail replay → not replayable-confirmed; typo kind → usage error)
-- **Status**: ✅ DONE (fix round run_mvz21ewb_co3bky; reviewer ok:true, reviews/task-3.md; merged 5dc360b)
+- **Status**: ✅ DONE (fix round run_mvz21ewb_co3bky; reviewer ok:true, reviews/task-3.md; merged e3a0db6)
 - context: BUG-1..4 fixed (gate reachable via flows, planId scoping, recorded-exit replay, --kind fail-closed); spec persisted post-hoc from inline prompt

@@ -1,7 +1,7 @@
 # Review — TASK 3 (plan 20261031-048) — evidence-gate completion fix round (BUG-1..4)
 
 - Reviewer: pw48-t3-reviewer (run_mvz2flzi_31fsj6, bash-enabled)
-- Worker: pw48-t3-fixer (run_mvz21ewb_co3bky; branch subagents/run_mvz21ewb_co3bky/task_1, merged 5dc360b)
+- Worker: pw48-t3-fixer (run_mvz21ewb_co3bky; branch subagents/run_mvz21ewb_co3bky/task_1, merged e3a0db6)
 - Contract: inline in the fix-round dispatch prompt (bug-hunter findings verbatim from run_mvz1lwhg_eawmvs). NOTE: .workflows/specs/task-3.spec was persisted post-hoc from the plan block for archive completeness — the worker ran from the inline contract.
 
 ## Reviewer findings (executed itself, no borrowed evidence)

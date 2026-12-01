@@ -7,7 +7,7 @@
   `templates/FOLLOW-UP-TABLE.md:42`, a historical worked-example row (pre-existing on base,
   outside the worker's Allowed Changes). Everything else green: spec 5/5, guard clean, full suite
   0 fail, drift CLEAN, DEC-003 amended with the accepted risk, pins load-bearing (6 of 10 fail
-  against base 38e1188).
+  against base bf304f8).
 - Orchestrator action: annotated the row retired, then re-reviewed standalone against the
   worker's worktree instead of merging first.
 
@@ -23,7 +23,7 @@
 ## Round 3 (re-review #2) — 20261117 · reviewer (max)
 
 - Verdict: **ok: true**
-- Landing verified: both worktrees at 37eb8df / tree 77d6b078.
+- Landing verified: both worktrees at 1a3aa09 / tree 77d6b078.
 - Boundary closed: `agent-spec lifecycle task-4.spec --change templates/FOLLOW-UP-TABLE.md` → exit 0,
   6/6 incl. `[boundaries] explicit change set respects declared paths`; negative control
   `--change README.md` → exit 1.
