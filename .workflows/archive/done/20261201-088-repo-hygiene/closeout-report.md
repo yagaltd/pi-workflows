@@ -10,7 +10,7 @@
 - none declared
 
 ### Deferred
-- none declared
+- Tier 2 history rewrite (backup mirror, uvx git-filter-repo callbacks + replace-text, SHA-citation remap, force-with-lease push) — owner-gated orchestrator operation after SHIP, not a worker task.
 
 ### Watch
 - open dispatches: none

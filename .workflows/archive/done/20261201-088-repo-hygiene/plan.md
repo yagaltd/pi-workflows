@@ -134,4 +134,5 @@ Docs impact:
   context: no durable concept change; doc counts follow the gate.
 - TASK 2 adjudications (round 2, record-only): `.workflows/reviews/task-1.md` persistence landed inside the task-2 squash commit (reviewer verdict files are orchestrator bookkeeping, not worker output — future verdict files commit separately); `tests/final-integration.test.ts` plan-083 guard allowlist entry for `scripts/check-drift.sh` + `tests/history-hygiene.test.ts` granted for TASK 2 (same pattern as TASK 1).
   context: no durable concept change; record-only adjudications.
+- DEFERRED: Tier 2 history rewrite (backup mirror, uvx git-filter-repo callbacks + replace-text, SHA-citation remap, force-with-lease push) — owner-gated orchestrator operation after SHIP, not a worker task.
 - Tier 2 starts only after this plan ships and the owner gives the explicit go.
