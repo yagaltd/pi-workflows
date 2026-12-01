@@ -122,7 +122,8 @@ Docs impact:
 - **tdd**: true
 - **What**: README Gates section documents `mise run ship-check` and the recorded-evidence review sentence; architecture repo-gate-chain paragraph gains the default-suite vs ship-check split; new test pins both mentions; baseline regenerated only through the gate if prose exceeds budget.
 - **Verify**: `bun test tests/ship-gates-docs.test.ts && mise exec -- bash scripts/docs-lint.sh && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
+  context: README/architecture document ship-check + recorded-evidence flow; harper debt fixed at source.
 
 ## Contracts (generated after approval)
 
