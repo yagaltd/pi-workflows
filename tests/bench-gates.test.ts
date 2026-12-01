@@ -112,7 +112,7 @@ function gitPorcelain(): string {
     encoding: "utf8",
     timeout: 30_000,
   });
-  expect(proc.status, "git status must run").toBe(0);
+  expect(proc.exitCode, "git status must run").toBe(0);
   return String(proc.stdout ?? "");
 }
 

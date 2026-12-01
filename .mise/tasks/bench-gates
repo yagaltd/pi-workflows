@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Time the mechanical gate chain into a schema-pinned JSON artifact"
+# Usage: mise run bench-gates -- [--out <file>] [--suite]
+set -euo pipefail
+
+bun scripts/bench-gates.ts "$@"
