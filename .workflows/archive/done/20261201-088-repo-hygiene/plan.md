@@ -67,7 +67,7 @@ Scout facts are in `.workflows/scout/20261201-088-repo-hygiene.md`; counts were 
 
 Docs impact:
 - `AGENTS.md` — record the squash-merge discipline, the single human identity, and the no-personal-path rule.
-- `scripts/check-drift.sh` — new section 14 path-hygiene gate (no `.md` path; gate itself is the documentation, pinned by its test).
+- `scripts/check-drift.sh` — new section 14 path-hygiene gate (gate output is its own documentation, pinned by its test).
 - CHANGELOG: v0.15.30 — portable paths, path-hygiene gate, and one-time history cleanup — plan 20261201-088 (gate-written at SHIP; outside worker Allowed Changes).
 
 ## Spec Map

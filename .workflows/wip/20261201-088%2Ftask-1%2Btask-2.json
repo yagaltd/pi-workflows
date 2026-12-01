@@ -14,7 +14,7 @@
   ],
   "root_cause": "plan 20261201-088 complete with final review pass",
   "verdict": ".workflows/reviews/plan-final-20261201-088.md",
-  "status": "ready-to-ship",
+  "status": "shipped",
   "created_at": "2026-12-01T07:51:00.449Z",
   "task_ids": [
     "task-1",
