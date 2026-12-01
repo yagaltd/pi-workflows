@@ -7,11 +7,11 @@
  * the entry file — no network.
  *
  * Pinned assumptions (documented per the task contract):
- * - Pre-split original = `git show master:tests/prompt-doctrine.test.ts`.
- *   ASSUMPTION: while the split hasn't landed, master IS the split's
- *   pre-split state — verified at authoring time (master == HEAD ==
- *   36b4304, worktree byte-identical to master). The spec's verify line
- *   runs this pin pre-merge, where the assumption holds.
+ * - Pre-split original = the first commit behind master whose entry file
+ *   is the monolith (not the barrel): derived at runtime by walking
+ *   `master~N` until the barrel marker disappears. Works pre- and
+ *   post-landing; no literal SHA (Tier-2 lesson: literal refs strand on
+ *   history rewrites).
  * - Entry-suite ceiling: measured baseline wall time 39.98s (single run at
  *   authoring, master 36b4304); 2x ceiling ≈ 80s, pinned generously at
  *   120s per the task contract.
@@ -33,7 +33,21 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dir, "..");
 const ENTRY_REL = "tests/prompt-doctrine.test.ts";
 const SPLIT_DIR = path.join(ROOT, "tests", "doctrine");
-const MASTER_REF = `master:${ENTRY_REL}`;
+const BARREL_MARKER = "thin entry barrel";
+function preSplitRef(): string {
+  for (let i = 0; i < 500; i++) {
+    const ref = i === 0 ? "master" : `master~${i}`;
+    const r = spawnSync("git", ["show", `${ref}:${ENTRY_REL}`], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    if (r.status === 0 && r.stdout !== null && !r.stdout.includes(BARREL_MARKER)) {
+      return ref;
+    }
+  }
+  throw new Error(`pre-split monolith not found within 500 commits behind master (${ENTRY_REL})`);
+}
+const MASTER_REF = `${preSplitRef()}:${ENTRY_REL}`;
 const ENTRY_SUITE_CEILING_MS = 120_000;
 
 function gitShow(refPath: string): string {
@@ -126,6 +140,16 @@ function stripModuleLines(src: string): string {
 }
 
 /**
+ * Adjudicated relocation rule (plan 20261201-091 TASK 5): a module that
+ * moved down one directory depth resolves repo-root paths through an extra
+ * ".." hop (module 18). Normalize the import.meta.dir depth chain on both
+ * sides before comparison — every other byte stays strict.
+ */
+function normalizePathDepth(src: string): string {
+  return src.replace(/path\.join\(import\.meta\.dir((?:,\s*"\.\.")+)/g, "path.join(import.meta.dir");
+}
+
+/**
  * Structural normalization: plumbing stripped, blank lines dropped (module
  * seams add newlines), trailing whitespace trimmed. Everything else must be
  * byte-identical.
@@ -182,8 +206,8 @@ describe("prompt-doctrine move-only split (TASK 5, plan 20261201-091)", () => {
       "tests/doctrine/ missing or empty — the move-only split has not landed",
     ).toBeGreaterThan(0);
 
-    const original = gitShow(MASTER_REF);
-    const modules = splitSources().join("\n");
+    const original = normalizePathDepth(gitShow(MASTER_REF));
+    const modules = normalizePathDepth(splitSources().join("\n"));
 
     // Spec clause 1: no assertion line lost or edited (readable failure
     // first, so a divergence names the missing pin instead of a diff).
