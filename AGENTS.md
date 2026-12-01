@@ -7,6 +7,9 @@ Only speak to me in English. No Exceptions.
 
 - Containment: touch only your task's Allowed Changes; anything outside is reported, never fixed (gate: `agents/registry.md` roles + `agents/execution-doctrine.md`).
 - Commits: no agent commits, merges, or pushes; a gate commits only after review passes.
+- Gate merges: the gate merges subagent branches with `--squash`;
+  human commits use `yagaltd <referryaga@gmail.com>`; never commit
+  personal home paths.
 - Refactor first: extend existing structure before adding new surface.
 - TDD: failing test first, then the fix — `bun test` stays green.
 - Resources: before any test suite or build, verify free CPU and RAM

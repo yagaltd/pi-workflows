@@ -95,7 +95,7 @@ Docs impact:
 - **tdd**: true
 - **What**: Make `OPEN_DIAGRAM_CLI` env-overridable with a `homedir()` fallback and assert behavior instead of a literal; give `LAYERFS_CHECKOUT` a `$HOME` default; replace personal home-path literals with `<HOME>` in the five eval packs, intake README, LOG, layerfs bench review and every archive file; new test pins zero personal home paths in tracked files plus both scripts' portable behavior.
 - **Verify**: `bun test tests/portable-paths.test.ts && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
 
 ### TASK 2 (Tier B 🔴 BLOCKING): Path-hygiene gate + policy
 - **Agent**: worker
@@ -128,4 +128,6 @@ Docs impact:
 ## Execution Notes
 - TASK 1 adjudications (recorded): `tests/final-integration.test.ts` granted for both plan-083 guard allowlists covering the declared fixtures scrub; spec Allowed widened with `.workflows/plan.md`, `.workflows/specs/`, `.workflows/reviews/judge-20261201-088.md` for orchestrator amendments (moved out of Forbidden); task-2 Allowed widened identically; DEC-011 references removed from the plan (decisions check CLEAN); test oracle strengthened to the non-trailing-slash form plus the bare `home/<user>` form.
   context: no durable concept change; portability + scrub only.
+- TASK 2 adjudications: reviewer P0 fixed by wrapping the new AGENTS.md policy line to <=80 chars (docs-lint back to 343); reviewer P1 is a combined-spec guard artifact — task-1.spec legitimately forbids `scripts/check-drift.sh` (task 1 never touched it), so a combined `agent-spec guard --change` across both specs flags task-1; the binding gates are per-spec (`gateCommands` run lifecycle per contract) and both pass. Owner process note: mechanical-first review (recorded outputs, no redundant full-suite re-runs) adopted mid-plan per owner direction.
+  context: no durable concept change; gate + policy line only.
 - Tier 2 starts only after this plan ships and the owner gives the explicit go.

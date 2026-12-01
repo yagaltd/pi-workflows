@@ -354,6 +354,28 @@ echo
 wip_gate
 echo
 
+# 14. path hygiene — no personal home paths in tracked files (plan 20261201-088)
+# A personal absolute path committed to a tracked file leaks the machine's
+# user and outlives later cleanup. `git grep` over the tracked tree is the
+# whole gate: fast, no recursive xargs, and it catches both the leading-slash
+# absolute form and the slashless form a maintainer might paste.
+echo "== 14. Path hygiene: no personal home paths in tracked files =="
+if ! git rev-parse --git-dir >/dev/null 2>&1; then
+  echo "skip: not a git checkout — path-hygiene gate greps tracked files; skipped (loud)"
+else
+  PATH_HITS=$(git grep -nE '/home/[A-Za-z0-9._-]+|(^|[^A-Za-z0-9._-])home/[A-Za-z0-9._-]+' 2>&1)
+  PATH_STATUS=$?
+  if [ "$PATH_STATUS" -eq 0 ]; then
+    echo "$PATH_HITS" | sed 's/^/DRIFT: personal home path: /' >&2
+    FAIL=1
+  elif [ "$PATH_STATUS" -eq 1 ]; then
+    ok "no personal home paths in tracked files"
+  else
+    err "path-hygiene gate could not scan tracked files (git grep exit $PATH_STATUS): $PATH_HITS"
+  fi
+fi
+echo
+
 if [ "$FAIL" -eq 0 ]; then
   echo "CLEAN — no drift."
 else
