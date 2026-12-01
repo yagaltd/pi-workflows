@@ -2,7 +2,8 @@
 
 > Plan ID: 20261201-090
 > Created: 2026-12-01
-> Status: IN PROGRESS
+> Aborted: 2026-12-01 — owner: mechanical checks must live as task-scoped tests inside each .spec with the agent choosing the most suitable subset; restructure first, resume content-identity work under the leaner flow
+> Status: SUPERSEDED
 
 ## Lifecycle
 - Plan id: archives done=82 + superseded=2 → formula 085; 080–089 used → first unused 090 (`.workflows/scout/20261201-090-content-identity.md:2`).

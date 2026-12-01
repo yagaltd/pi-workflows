@@ -437,3 +437,6 @@ All 6 checks PASS. No FAILs, no SKIPs. Archive-state note (check 1, transparent)
 20261201 EXECUTE 20261201-089 approved by owner — mechanical-first review loop; wave 1 TDD testers dispatched; push deferred to a batch.
 
 20261201 SHIP 20261201-089 mechanical-first review loop — ship-gate split (473s→102s), recorded-evidence dispatch, judge fallback.
+
+20261201 EXECUTE 20261201-090 approved by owner — content-identity batch; wave 1 TDD testers dispatched (T1+T2 parallel).
+20261201 ABORT 20261201-090 content-identity — owner: mechanical checks become per-task .spec tests (agent chooses subset); restructure the flow first
