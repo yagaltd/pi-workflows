@@ -45,18 +45,19 @@ execution-dependent layers VOID.
 The reviewer's old serial pipeline (lifecycle → guard → tdd-guard → toolchain,
 step by step) is deleted: every mechanical layer below is already scripted by a
 gate, the /verify leg, or a committed test, and `just ci` runs the mechanical
-pass in one command. Read the recorded proof or gate output for each family and
-report its verdict; a gate that did not run, or was skipped, is reported LOUDLY —
-never a silent pass:
+pass in one command. **Recorded gate outputs** ride the dispatch pack: read
+them and re-run only fast checks (exact Verify line, targeted greps, dprint);
+a gate that did not run or was skipped is reported LOUDLY — never a silent pass:
 
 - Contract + boundaries: `agent-spec lifecycle` (all scenarios) and
   `agent-spec guard` (Allowed/Forbidden) — from the dispatch pack's gate outputs.
 - Test quality: `tdd-guard` lint + spec coverage — SKIP-loud when not installed
   (a skipped layer is a degraded pipeline, never a silent pass).
 - Project toolchain: the spec's verify line (tests/lint/types/build) — run
-  once by the task gate; rerun only when no recorded output exists (note
-  adaptation). Read scoped `format-check` output as evidence: never re-derive,
-  widen, or repair; never run `fmt` (gate: `tests/prompt-doctrine.test.ts`).
+  once by the task gate; the full suite reruns only when the recorded output
+  is missing or stale (staleness noted in the verdict; note adaptation).
+  Read scoped `format-check` output as evidence: never re-derive, widen, or
+  repair; never run `fmt` (gate: `tests/prompt-doctrine.test.ts`).
 - Contracts syntax: `cc-check` (format only — the reviewer never judges contract
   prose). Property tests: `bombadil` absent (DEC-008) → loud SKIP on UI;
   `Ephyra: optional external checker; absent = loud SKIP, never a PASS.`

@@ -131,6 +131,11 @@ verdict for ✅** (doctrine #7 unchanged).
 | standard-tier | ordinary code tasks (default) | inherit parent | medium–high | standard mechanical pipeline |
 | high-risk-tier | security, concurrency, parsing, external input, crypto | `@model:strong` | xhigh | full mechanical pipeline + adversarial depth |
 
+**Reviewer re-runs scale by tier**: recorded gate outputs ride the dispatch
+pack — docs-tier re-runs are recorded evidence + fast checks + diff skim only;
+🔴/high-risk-tier may run the full pipeline (full suite only when a recorded
+output is missing or stale).
+
 **Quality-reviewer placement**: per-task only for 🔴/🟡/🟠 bottleneck tags,
 dispatched after mechanical `ok:true` — never per-wave. `/review` remains
 the whole-plan quality gate. Rule lives in `agents/execution-doctrine.md`
