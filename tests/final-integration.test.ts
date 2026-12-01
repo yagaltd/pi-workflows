@@ -363,6 +363,10 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "tests/bench-workflow-loop.test.ts",
       "tests/workflow-loop-fixture.test.ts",
       "tests/workflow-loop-final-fixes.test.ts",
+      // Out-of-plan orchestrator fix (disclosed, separate commit): auto-gate
+      // timeout 10s -> 60s + honest advisory; no README claim depends on it.
+      "extensions/index.ts",
+      "tests/extension.test.ts",
       // Plan 20261130-087 declared surfaces (Blotter pen block + docs tests).
       "AGENTS.md",
       "tests/blotter-pen.test.ts",

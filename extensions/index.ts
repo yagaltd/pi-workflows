@@ -1068,6 +1068,15 @@ export type GateRunResult = { code: number; stdout: string; stderr: string };
  *  timed out) — routes to the advisory path, never to a block (D5). */
 export type GateRunner = (cmd: string, args: string[]) => GateRunResult | null;
 
+/** Gate spawn budget. Measured 2026-11-30: `agent-spec guard` on a single
+ *  staged spec runs 7–11s and `agent-spec lifecycle` ≈10s on a loaded dev
+ *  box (parallel scenario workers; user time ≫ real time). The old 10s
+ *  default timed out those runs, spawnSync returned `r.error`, and every
+ *  gated write fell through to the misleading "not found on PATH" advisory.
+ *  60s covers ~5× the observed worst case; a genuinely hung gate still
+ *  releases the write after it. */
+export const GATE_TIMEOUT_MS = 60_000;
+
 /** No-shell gate runner — runCapture's sibling (argument arrays, filenames are
  *  data, never interpolated shell syntax). Returns exit code + both streams,
  *  or null when the binary could not run (missing toolchain, timeout) — null
@@ -1083,7 +1092,7 @@ export function runGate(
   cmd: string,
   args: string[],
   cwd: string,
-  timeoutMs = 10000,
+  timeoutMs = GATE_TIMEOUT_MS,
 ): GateRunResult | null {
   try {
     const r = spawnSync(cmd, args, {
@@ -1388,7 +1397,7 @@ export function autoGate(input: AutoGateInput): AutoGateDecision {
 function advisoryToolchain(file: string): AutoGateDecision {
   return gateAdvisory(
     file,
-    `[pi-workflows auto-gate] agent-spec not found on PATH (or its output was unreadable) — write-time gate skipped for ${file} (advisory only); run the Layer 1/2 gate chain manually before merging.`,
+    `[pi-workflows auto-gate] agent-spec could not run for ${file} (not on PATH, exceeded ${GATE_TIMEOUT_MS}ms, or output unreadable) — write-time gate skipped (advisory only); run the Layer 1/2 gate chain manually before merging.`,
   );
 }
 

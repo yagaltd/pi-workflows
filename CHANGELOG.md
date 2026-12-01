@@ -1,3 +1,9 @@
+## 2026-11-30 — v0.15.28: Auto-gate timeout honesty — ETIMEDOUT no longer misreported as "not found on PATH"
+
+- `runGate` default budget 10s → 60s (`GATE_TIMEOUT_MS`): measured `agent-spec guard` at 7–11s and `lifecycle` ≈10s per staged spec on a loaded box, so the old budget timed out real runs and every gated write fell through to a false PATH advisory.
+- The toolchain advisory now names all three null causes (not on PATH / exceeded budget / unreadable output) instead of only PATH.
+- Regression tests pin timeout → null behavior and the ≥60s budget.
+
 ## 2026-11-30 — v0.15.27: Ephyra optional external checker — plan 20261130-086 complete (two tasks)
 
 - plan 20261130-086: Ephyra is declared as an optional external property checker using the bombadil pattern, with loud SKIP when absent and no install step.

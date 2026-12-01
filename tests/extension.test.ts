@@ -18,6 +18,7 @@ import {
   extractDecisionsSection,
   fallbackNote,
   firstFindingsLine,
+  GATE_TIMEOUT_MS,
   gateCommandsFor,
   type GateRunner,
   isDocsExempt,
@@ -1135,6 +1136,18 @@ describe("runGate", () => {
     expect(ok!.stdout).toBe("out");
     expect(ok!.stderr).toBe("err");
     expect(runGate("definitely-not-a-real-gate-binary-xyz", [], ".")).toBeNull();
+  });
+
+  test("returns null (advisory path) when the command exceeds the budget", () => {
+    // Regression: a 10s default timed out real `agent-spec guard` runs
+    // (7–11s measured), surfacing as the false "not found on PATH" advisory.
+    const t0 = Date.now();
+    expect(runGate("sh", ["-c", "sleep 5"], ".", 100)).toBeNull();
+    expect(Date.now() - t0).toBeLessThan(3_000);
+  });
+
+  test("default budget covers measured agent-spec guard/lifecycle runtime", () => {
+    expect(GATE_TIMEOUT_MS).toBeGreaterThanOrEqual(60_000);
   });
 });
 
