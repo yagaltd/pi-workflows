@@ -433,6 +433,8 @@ chain (gate: `scripts/docs-lint.sh`). `mise run format-check` sits beside those
 gates as a read-only source check; staged checks use index bytes and honor
 excludes (gate: `.mise/tasks/format-check`, `.githooks/pre-commit`,
 `tests/mise-tasks.test.ts`, `tests/init-extract.test.ts`).
+The default suite skips ship-only gates (`PI_WORKFLOWS_SHIP_GATES`);
+`mise run ship-check` runs them.
 
 ## Bottleneck tags
 

@@ -46,7 +46,7 @@ The reviewer's old serial pipeline (lifecycle → guard → tdd-guard → toolch
 step by step) is deleted: every mechanical layer below is already scripted by a
 gate, the /verify leg, or a committed test, and `just ci` runs the mechanical
 pass in one command. **Recorded gate outputs** ride the dispatch pack: read
-them and re-run only fast checks (exact Verify line, targeted greps, dprint);
+them and rerun only fast checks (exact Verify line, targeted greps, `dprint`);
 a gate that did not run or was skipped is reported LOUDLY — never a silent pass:
 
 - Contract + boundaries: `agent-spec lifecycle` (all scenarios) and

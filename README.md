@@ -144,6 +144,10 @@ exit 1 on drift:
 | 12 | Durable knowledge | whitelisted `.workflows` paths are tracked |
 | 13 | WIP batch | verdict + scope proof before SHIP |
 
+`mise run ship-check` runs the full ship chain: format check, ship-only
+suite, docs-lint, check-drift. Reviewer dispatches carry the recorded gate
+outputs, so review reads evidence rather than claims.
+
 ### Format Gate
 
 `mise run format-check` runs `dprint check --list-different` read-only over
