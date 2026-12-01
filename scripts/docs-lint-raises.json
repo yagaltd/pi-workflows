@@ -1,0 +1,10 @@
+{
+  "$comment": "Justified budget raises: DOCS-POLICY allows a raise only with explicit plan justification. Each entry pins the budget, the justifying plan, and the reason; monotone reads this ledger instead of typed test constants (content-identity, plan 20261201-091).",
+  "harper-cli": {
+    "SKILL.md": {
+      "budget": 403,
+      "plan": "20261128-084",
+      "justification": "Plan-084 design-matrix doc surfaces added skill prose; the SKILL.md harper bucket is shared by every skills/*/SKILL.md and rose to the measured 403, banked through the gate with plan-084's explicit raise record (formerly DM084_BASELINE_OVERRIDES)."
+    }
+  }
+}

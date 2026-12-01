@@ -1166,16 +1166,23 @@ describe("prompt doctrine — status vocabulary + scoreboard + clean files (TASK
     const cur = JSON.parse(
       fs.readFileSync("scripts/docs-lint-baseline.json", "utf8"),
     ) as { sections: Record<string, { files?: Record<string, number> }> };
+    // Justified raises live in the ledger, not in typed test constants: a
+    // budget pinned by scripts/docs-lint-raises.json (budget + plan +
+    // justification) may sit above the pre-task snapshot — content-identity.
+    const raises = JSON.parse(
+      fs.readFileSync("scripts/docs-lint-raises.json", "utf8"),
+    ) as Record<string, Record<string, { budget: number }>>;
     for (const section of Object.keys(head.sections)) {
       const before = head.sections[section]?.files ?? {};
       const after = cur.sections[section]?.files ?? {};
       for (const [file, n] of Object.entries(after)) {
         const was = before[file];
         if (was === undefined) continue; // new tracked file: addition, not a rise
+        const justified = raises[section]?.[file]?.budget ?? 0;
         expect(
           n,
           `${section} budget for ${file} rose ${was} -> ${n} — new doc debt`,
-        ).toBeLessThanOrEqual(was);
+        ).toBeLessThanOrEqual(Math.max(was, justified));
       }
     }
   });

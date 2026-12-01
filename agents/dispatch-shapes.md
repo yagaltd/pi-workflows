@@ -47,7 +47,7 @@ silently lost.
 The default dispatch is ONE worker per `tasks[]` call. Reviewers are
 never batched with workers: a batched reviewer's worktree predates the
 worker's merge and verdicts stale state (loop-diet rule, plan
-20261201-091). After the worker's branch merges, dispatch the reviewer
+`20261201-091`). After the worker's branch merges, dispatch the reviewer
 in a SEPARATE call with the recorded evidence in its pack. Independent
 workers may share one call:
 
@@ -187,8 +187,8 @@ Notes:
 - Hard limits: ≤16 tasks per call, concurrency ≤8.
 - **Context packs apply per wave task too**: every worker task text carries
   its own compact `## Context pack` + `Verify:` line (the single-worker
-  shape's slot) — in a parallel wave the cold-start cost multiplies by the
-  wave size, so the pack is MORE valuable there, not less.
+  shape's slot) — in a parallel wave the cold-start cost multiplies by wave
+  size, so the pack is MORE valuable there, not less.
 - **ADR slices ride the pack**: the pack carries `cc-check list` output for
   each Allowed-Changes file with contracts (source of truth for
   ADR-governed seams). Hand-written one-line ADR slices are FALLBACK ONLY —
@@ -215,15 +215,15 @@ Notes:
 ## TDD task shape (tester wave: RED/RISKY tiers, then coverage gate)
 
 Build tasks whose spec scenarios carry `Test:` selectors run in TWO waves
-when tdd-guard is installed. **The tester wave applies to RED/RISKY tiers**
-(🔴 BLOCKING / 🟡 RISKY): Wave A writes the failing tests, the
-orchestrator gates coverage mechanically, and only then does the code
-worker implement to GREEN — it inherits a red suite as its acceptance
-criteria, so "done" is mechanically checkable.
+when tdd-guard is installed. **The tester wave covers RED/RISKY
+tiers** (🔴 BLOCKING / 🟡 RISKY): Wave A writes the failing tests. The
+orchestrator gates coverage mechanically; only then does the code worker
+implement to GREEN — it inherits a red suite as its acceptance criteria,
+so "done" is mechanically checkable.
 
 **⚪ STANDARD path (no tester wave)**: the tester subagent is skipped —
 the worker writes the spec's exact `Test:` selectors red-first, then
-implements until GREEN (tdd-guard coverage still gates: same red-first
+implements until GREEN (the coverage gate still applies: same red-first
 contract, one fewer dispatch).
 
 **Wave A — tester** (RED/RISKY tiers only, single task, write worktree):
@@ -283,8 +283,8 @@ suite is GREEN. Never weaken, skip, or rename existing tests.` },
 
 **Reviewer dispatch rule**: the reviewer runs post-merge, never
 pre-merge — in a separate call after the worker branch merges — and
-never re-run recorded outputs (recorded gate outputs ride the pack;
-agents/reviewer.md Tier 0 reads them).
+never rerun recorded outputs (recorded gate outputs ride the pack;
+the reviewer's Tier 0 reads them).
 
 After the worker settles, merge it (`git merge --no-ff
 subagents/<run>/<task>`), then dispatch the reviewer in its own call —

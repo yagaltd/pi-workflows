@@ -3,7 +3,7 @@
   "generated_by": "bash scripts/docs-lint.sh --write-baseline",
   "sections": {
     "markdownlint-cli2": {
-      "total": 344,
+      "total": 343,
       "files": {
         "AGENTS.md": 11,
         "README.md": 45,
@@ -17,7 +17,7 @@
         "agents/spec-drafter.md": 6,
         "agents/tester.md": 3,
         "agents/worker.md": 15,
-        "docs/architecture.md": 29,
+        "docs/architecture.md": 28,
         "prompts/abort.md": 5,
         "prompts/add.md": 2,
         "prompts/audit.md": 2,
@@ -61,7 +61,7 @@
       "files": {}
     },
     "harper-cli": {
-      "total": 1157,
+      "total": 1152,
       "files": {
         "ADR-FORMAT.md": 9,
         "ADR.md": 1,
@@ -89,7 +89,7 @@
         "challenge.md": 1,
         "contract.md": 8,
         "debug.md": 3,
-        "dispatch-shapes.md": 49,
+        "dispatch-shapes.md": 44,
         "docs.md": 1,
         "execution-doctrine.md": 129,
         "explore.md": 6,

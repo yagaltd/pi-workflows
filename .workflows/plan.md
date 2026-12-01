@@ -178,5 +178,7 @@ Docs impact:
   context: no durable concept change; doctrine consistency.
 - Adjudication TASK 4: tests/ship-gates.test.ts granted (snapshot re-pin only) — its embedded byte-snapshot pinned the six allowlist lines this task deletes; swap-only, assertions untouched; disclosed as the plan-089 pin class retirement.
   context: no durable concept change; pin supersession.
+- Adjudication TASK 3: scripts/docs-lint-raises.json granted (new ledger file) — T3's own bare-constant rule deleted the plan-084 justified-raise record (DM084_BASELINE_OVERRIDES); the raise now lives as content (budget+plan+justification) outside test code; monotone reads it as max(ref, ledger). Also disclosed: orchestrator micro-fixes at source for dispatch-shapes harper debt (49->44) after the fix subagent timed out.
+  context: no durable concept change; raise-justification record restored as data.
 ## Execution Notes
 - No execution yet. Success metrics at review: rounds per task ≤ 1 fix round (measured from review files); zero stale-worktree false FAILs (reviewers dispatched post-merge only); adjudication rounds for path allowlists → 0 after TASK 4; hardcoded numeric budget constants in the three files → 0 after TASK 3; /review invoked once, at integration level.

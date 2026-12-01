@@ -20,6 +20,7 @@ Reuse the surviving red tests from the aborted plan 090 (branch subagents/run_mx
 ## Boundaries
 
 ### Allowed Changes
+- scripts/docs-lint-raises.json (adjudicated: justified-raise ledger; budget + plan + justification, no typed test constants)
 - tests/final-integration.test.ts
 - tests/prompt-doctrine.test.ts
 - tests/mise-tasks.test.ts
