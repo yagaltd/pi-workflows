@@ -1,0 +1,46 @@
+{
+  "id": "20261130-087/task-1+task-2",
+  "kind": "ship",
+  "scope": [
+    ".workflows",
+    "AGENTS.md",
+    ".gitignore",
+    "README.md",
+    "docs",
+    "tests",
+    "CHANGELOG.md",
+    "package.json"
+  ],
+  "root_cause": "plan 20261130-087 complete with final review pass",
+  "verdict": ".workflows/reviews/plan-final-20261130-087.md",
+  "status": "shipped",
+  "created_at": "2026-12-01T01:07:32.663Z",
+  "task_ids": [
+    "task-1",
+    "task-2"
+  ],
+  "verified_files": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "docs/architecture.md",
+    "docs/canon.md",
+    ".gitignore",
+    "package.json",
+    "README.md",
+    "tests/blotter-docs.test.ts",
+    "tests/blotter-pen.test.ts",
+    "tests/final-integration.test.ts",
+    "tests/tree-check.test.ts",
+    ".workflows/decisions/DEC-010.md",
+    ".workflows/decisions/INDEX.md",
+    ".workflows/LOG.md",
+    ".workflows/plan.md",
+    ".workflows/reviews/judge-20261130-087.md",
+    ".workflows/reviews/plan-final-20261130-087.md",
+    ".workflows/reviews/task-1.md",
+    ".workflows/reviews/task-2.md",
+    ".workflows/specs/task-1.spec",
+    ".workflows/specs/task-2.spec",
+    ".workflows/tree.json"
+  ]
+}

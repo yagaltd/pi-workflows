@@ -429,3 +429,5 @@ All 6 checks PASS. No FAILs, no SKIPs. Archive-state note (check 1, transparent)
 20261130 SHIP 20261130-086 ephyra optional checker — informational optional tool, loud SKIP, no gate.
 
 20261130 EXECUTE 20261130-087 approved by owner — Blotter friction ledger adoption; wave 1 TDD testers dispatched in parallel.
+
+20261130 SHIP 20261130-087 blotter friction ledger — pen block, private advisory ledger, DEC-010.
