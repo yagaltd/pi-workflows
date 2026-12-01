@@ -419,7 +419,7 @@ The extension is the dispatch authority: without it, `dispatch_next` does not
 exist and the thin `/next` trigger has nothing to call — prompts stay lean
 because the enforcement is mechanical (gate: `bun test`, 225 tests).
 
-**Repo gate chain**: `scripts/check-drift.sh` runs ten drift sections on
+**Repo gate chain**: `scripts/check-drift.sh` runs fourteen drift sections on
 every commit (`.githooks/pre-commit`) and push (CI) — sections 8/9/10 wire
 the doctrine lints: `scripts/agents-lint.sh` (AGENTS.md core + pointers +
 budget), `scripts/profile-lint.sh` (profile schema + repo facts), and

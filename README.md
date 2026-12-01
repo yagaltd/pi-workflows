@@ -124,7 +124,7 @@ grows only through triage, never through prose.
 
 ## Gates
 
-`bash scripts/check-drift.sh` runs thirteen drift sections on every commit
+`bash scripts/check-drift.sh` runs fourteen drift sections on every commit
 (`.githooks/pre-commit`) and push (CI) — views must agree with sources;
 exit 1 on drift:
 

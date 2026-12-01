@@ -2,7 +2,7 @@
 
 > Plan ID: 20261201-088
 > Created: 2026-12-01
-> Status: IN PROGRESS
+> Status: DONE
 
 ## Lifecycle
 - Plan id: archives done=80 + superseded=2 → formula 083; 083–087 used → first unused 088 (`.workflows/scout/20261201-088-repo-hygiene.md:2`).
@@ -130,4 +130,8 @@ Docs impact:
   context: no durable concept change; portability + scrub only.
 - TASK 2 adjudications: reviewer P0 fixed by wrapping the new AGENTS.md policy line to <=80 chars (docs-lint back to 343); reviewer P1 is a combined-spec guard artifact — task-1.spec legitimately forbids `scripts/check-drift.sh` (task 1 never touched it), so a combined `agent-spec guard --change` across both specs flags task-1; the binding gates are per-spec (`gateCommands` run lifecycle per contract) and both pass. Owner process note: mechanical-first review (recorded outputs, no redundant full-suite re-runs) adopted mid-plan per owner direction.
   context: no durable concept change; gate + policy line only.
+- Docs-impact extension (same-task sweep): README.md:127 and docs/architecture.md:422 section counts updated thirteen/ten → fourteen (they enumerate check-drift sections that TASK 2 changed).
+  context: no durable concept change; doc counts follow the gate.
+- TASK 2 adjudications (round 2, record-only): `.workflows/reviews/task-1.md` persistence landed inside the task-2 squash commit (reviewer verdict files are orchestrator bookkeeping, not worker output — future verdict files commit separately); `tests/final-integration.test.ts` plan-083 guard allowlist entry for `scripts/check-drift.sh` + `tests/history-hygiene.test.ts` granted for TASK 2 (same pattern as TASK 1).
+  context: no durable concept change; record-only adjudications.
 - Tier 2 starts only after this plan ships and the owner gives the explicit go.

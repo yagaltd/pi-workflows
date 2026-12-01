@@ -1,3 +1,8 @@
+## 2026-12-01 — v0.15.30: Path-hygiene gate + portable paths — plan 20261201-088 complete (two tasks)
+
+- plan 20261201-088: scripts resolve personal paths via `$HOME`/env (`OPEN_DIAGRAM_CLI` override, `LAYERFS_CHECKOUT` default) and every tracked file is scrubbed of absolute and slashless home-path literals.
+- `check-drift` section 14 rejects personal home paths (both forms) with file:line evidence; `AGENTS.md` pins the squash-merge, single-identity, no-personal-path rules.
+
 ## 2026-12-01 — v0.15.29: Blotter friction ledger — plan 20261130-087 complete (two tasks)
 
 - plan 20261130-087: a `## Blotter` pen block in `AGENTS.md` lets agents record friction (`blotter add`), findings (`blotter dogear`) and consult `blotter schema` during work.
