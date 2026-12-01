@@ -385,6 +385,8 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "tests/intake/README.md",
       "tests/open-diagram-render.test.ts",
       "tests/portable-paths.test.ts",
+      "scripts/check-drift.sh",
+      "tests/history-hygiene.test.ts",
       // Plan 20261130-087 declared surfaces (Blotter pen block + docs tests).
       "AGENTS.md",
       "tests/blotter-pen.test.ts",
