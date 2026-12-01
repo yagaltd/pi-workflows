@@ -156,7 +156,8 @@ Docs impact:
 - **tdd**: true
 - **What**: split the 3,200-line file into era modules under tests/doctrine/ (move-only: bodies byte-identical, barrel keeps the original entry); pins: test count, selectors exactly once, structural body identity; any content conflict → stop and report, never edit pin text.
 - **Verify**: `bun test tests/doctrine-split.test.ts && bun test tests/prompt-doctrine.test.ts && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
+  context: 3,109-line monolith split into 25 era modules byte-identically; barrel self-read pins preserved; entry suite 129/129 in ~53s.
 
 ## Contracts (generated after approval)
 
