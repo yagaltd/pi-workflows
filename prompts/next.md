@@ -18,7 +18,7 @@ check (>1 entry = parallel-eligible wave). `ok: false` → Exceptions.
 
 ## 2. Dispatch per agents/dispatch-shapes.md
 
-Sequential worker→reviewer by default; the parallel wave shape when
+Single worker dispatch by default; the parallel wave shape when
 the human confirms parallel. Worker task text = `pack` verbatim;
 reviewer per the verification tier from the task's spec. Role prompts
 stay `@role:worker` / `@role:reviewer` (the extension substitutes them).

@@ -176,6 +176,9 @@ Notes:
 - **`needs` replaces wave bookkeeping**: the reviewer starts only when all
   workers settle; a failed worker auto-aborts it (a broken upstream must
   not be reviewed) — that abort is your signal the task failed.
+- **Reviewer runs post-merge, not in this call**: the wave's reviewer is
+  dispatched in a separate call after the wave's branches merge (never
+  batched here — same loop-diet rule as the single-worker shape).
 - **Worktree contract**: write-capable children run in
   `<repo>/.git/subagents/<run>/<task>` worktrees on branch
   `subagents/<run>/<task>`; the extension tells each child its branch
@@ -183,7 +186,7 @@ Notes:
   extension auto-commits each child's changes at completion.
 - Hard limits: ≤16 tasks per call, concurrency ≤8.
 - **Context packs apply per wave task too**: every worker task text carries
-  its own compact `## Context pack` + `Verify:` line (the sequential
+  its own compact `## Context pack` + `Verify:` line (the single-worker
   shape's slot) — in a parallel wave the cold-start cost multiplies by the
   wave size, so the pack is MORE valuable there, not less.
 - **ADR slices ride the pack**: the pack carries `cc-check list` output for
@@ -311,8 +314,8 @@ block.` },
 ```
 
 **Degradation**: tdd-guard not installed ⇒ agent-spec reports SKIP for the
-tdd-guard layer (never PASS) ⇒ the legacy single-worker shape (sequential
-worker→reviewer above) with the skip stated LOUDLY in the dispatch text —
+tdd-guard layer (never PASS) ⇒ the legacy single-worker shape (single
+worker dispatch above) with the skip stated LOUDLY in the dispatch text —
 never a silent pass (agents/execution-doctrine.md).
 
 ## Scout dispatch shape

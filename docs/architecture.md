@@ -429,7 +429,8 @@ tools skip gracefully). `bash scripts/scaffold.sh <kind> <name>` renders
 profile-declared artifacts (ADR entries first; kinds validated by
 profile-lint; gate: `scripts/profile-lint.sh`).
 `bash scripts/docs-lint.sh` stays the sole Markdown authority in the same
-chain (gate: `scripts/docs-lint.sh`). `mise run format-check` sits beside those
+chain (gate: `scripts/docs-lint.sh`). Budget and line pins derive from
+committed content at runtime; task checks are task-scoped to their spec. `mise run format-check` sits beside those
 gates as a read-only source check; staged checks use index bytes and honor
 excludes (gate: `.mise/tasks/format-check`, `.githooks/pre-commit`,
 `tests/mise-tasks.test.ts`, `tests/init-extract.test.ts`).

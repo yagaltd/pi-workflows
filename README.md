@@ -148,6 +148,11 @@ exit 1 on drift:
 suite, docs-lint, check-drift. Reviewer dispatches carry the recorded gate
 outputs, so review reads evidence rather than claims.
 
+- `mise run bench-gates` — times the gate chain (dprint, docs-lint, drift; `--suite` for the full suite) into schema-pinned JSON.
+
+The closeout settle judge defaults to deterministic mechanical findings;
+the model ask sits behind `--model-settle`.
+
 ### Format Gate
 
 `mise run format-check` runs `dprint check --list-different` read-only over
