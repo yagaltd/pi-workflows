@@ -126,7 +126,8 @@ Docs impact:
 - **tdd**: true
 - **What**: reuse the 090-T3 red tests (branch subagents/run_mx4smjo1_1vbvlx/task_1, 3/4 red, documented budget-shaped-literal pattern): replace hardcoded budget/line-count/ceiling constants with runtime reads from the committed baseline and file contents; byte-identity check; literal base-SHA pins become runtime git lookups; detection power preserved (seeded rise still fails).
 - **Verify**: `bun test tests/derived-pins.test.ts tests/final-integration.test.ts tests/mise-tasks.test.ts && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
+  context: 149 hardcoded literals replaced by runtime reads; detection power preserved by byte-identity + seeded-rise guards.
 
 ### TASK 4 (Tier B 🔴 BLOCKING): Declaration registry (re-homed)
 - **Agent**: worker
