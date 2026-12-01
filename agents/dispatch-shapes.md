@@ -42,12 +42,14 @@ raised to 6 h by `/subagents auto-limit off` (never removed). Long waves set
 `maxRuntimeMs` per task; a killed child's partial output is salvaged, never
 silently lost.
 
-## Sequential worker→reviewer (one call, graph mode)
+## Single worker dispatch (one call, graph mode)
 
-The default dispatch: worker and reviewer in ONE `tasks[]` array — the
-reviewer's `needs:` edge fires it mechanically when the worker settles
-(no orchestrator turn between) and prepends the worker's output to its
-prompt:
+The default dispatch is ONE worker per `tasks[]` call. Reviewers are
+never batched with workers: a batched reviewer's worktree predates the
+worker's merge and verdicts stale state (loop-diet rule, plan
+20261201-091). After the worker's branch merges, dispatch the reviewer
+in a SEPARATE call with the recorded evidence in its pack. Independent
+workers may share one call:
 
 ```text
 subagent({
@@ -69,11 +71,22 @@ TASK <N> of .workflows/plan.md (plan <id>): <goal>. Contract: .workflows/specs/<
 Verify: <the literal command line that proves this task in THIS repo>
 
 Implement per contract. First read .workflows/specs/<task-id>.spec
-(the workflow is in your role prompt — follow it; the context pack above
+(the workflow is your role prompt — follow it; the context pack above
 replaces discovery, not the spec).` },
+  ],
+})
+```
+
+After the worker's branch merges, dispatch the reviewer in its own call
+(recorded evidence prepended; no `needs`, no shared worktree):
+
+```text
+subagent({
+  autoAwait: true,
+  cwd: "<absolute repo path>",
+  tasks: [
     { id: "review-<task-id>", agent: "review-<task-id>", prompt: "@role:reviewer",
       tools: ["read","grep","find","ls","bash"], thinking: "high",   // xhigh when tag is 🔴
-      needs: ["worker-<task-id>"],
       task: `Repo: <absolute repo path> (GUARD: verify pwd + git toplevel — toplevel = repo root OR a <repo>/.git/subagents/** worktree).
 
 Mechanical verification for TASK <N>: <goal>.
@@ -98,9 +111,9 @@ End with the Verdict block (ok: true|false + findings with evidence).` },
 
 Notes:
 
-- A failed worker auto-aborts the reviewer (broken upstream must not be
-  reviewed) — the abort is your signal the task failed.
-- With `autoAwait: true`, the call returns when the whole graph settles.
+- A failed worker never merges — no reviewer is dispatched; the failure
+  is the verdict (fix rounds stay follow-up dispatches).
+- With `autoAwait: true`, the call returns when the call settles.
 - **Worktree contract**: a write-capable child runs in
   `<repo>/.git/subagents/<run>/<task>` on branch `subagents/<run>/<task>`;
   the extension tells the child its branch before work, the child runs NO

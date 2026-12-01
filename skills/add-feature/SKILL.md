@@ -145,11 +145,12 @@ re-verify.
 ### Layer 2: Test quality (two-phase tdd flow — tdd-guard, if installed)
 
 Build tasks on this feature run through the TDD task shape from
-`agents/dispatch-shapes.md` ("TDD task shape: tester wave → coverage gate →
-worker wave"):
+`agents/dispatch-shapes.md` ("TDD task shape (tester wave: RED/RISKY tiers,
+then coverage gate)"):
 
-1. **Wave A — tester**: dispatch the tester (write worktree, `@role:tester`)
-   to write ONLY the failing test files named by the contract's exact
+1. **Wave A — tester (RED/RISKY tiers only)**: dispatch the tester (write
+   worktree, `@role:tester`) to write ONLY the failing test files named by
+   the contract's exact
    `Test:` selectors. RED-for-new-selectors is the success signal — the
    tester never writes production code.
 2. **Orchestrator coverage gate** (you run it, not a subagent):
