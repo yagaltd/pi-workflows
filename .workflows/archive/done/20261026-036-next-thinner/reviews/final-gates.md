@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261026-036 (executor run, full raw output)
-- Executed: 2026-10-28T18:54:28Z · cwd: /home/aurel/Documents/github/pi-workflows · toplevel: /home/aurel/Documents/github/pi-workflows · HEAD: b008839b47b1543df5d2e480897e8aa2ba0f77d2
+- Executed: 2026-10-28T18:54:28Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: b008839b47b1543df5d2e480897e8aa2ba0f77d2
 
 ## T4 + T3 contract greps
 dispatch_next in both prompts OK

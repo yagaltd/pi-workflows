@@ -102,7 +102,7 @@ index 0000000..dae6e9b
 +## Live-data validation and chip proof
 +
 +The live `.workflows` is read-only. `bun prototype/poc/cli.ts --sources
-+/home/aurel/Documents/github/pi-workflows/.workflows` renders plan 076: an
++<HOME>/Documents/github/pi-workflows/.workflows` renders plan 076: an
 +inline blockquote `Status: APPROVED`, zero `### TASK` blocks, three evidence-backed
 +phase bullets from the plan + LOG, the post-phase-1 human gate and its owner
 +answer. `proofs.jsonl` has no Kani rows, so no Kani layer is rendered.
@@ -171,9 +171,9 @@ index 0000000..b66b5bc
 + */
 +import {
 +  createPalette, decorate, VOCABULARY, type ThemeLike,
-+} from "/home/aurel/.pi/agent/git/github.com/johnlindquist/pi-emphasis/index.ts";
++} from "<HOME>/.pi/agent/git/github.com/johnlindquist/pi-emphasis/index.ts";
 +
-+export const REAL_SOURCES = "/home/aurel/Documents/github/pi-workflows/.workflows";
++export const REAL_SOURCES = "<HOME>/Documents/github/pi-workflows/.workflows";
 +
 +/** The exact ThemeLike fixture shape used by pi-emphasis/test/emphasis.test.ts. */
 +export const fakeTheme = {
@@ -1337,7 +1337,7 @@ index 0000000..9044931
 +import { extractPlan, type PlanSources } from "./extract.ts";
 +import { renderDetail, renderTree, resolveNode } from "./render.ts";
 +
-+const REAL = "/home/aurel/Documents/github/pi-workflows/.workflows";
++const REAL = "<HOME>/Documents/github/pi-workflows/.workflows";
 +const read = (name: string) => readFileSync(join(REAL, name), "utf8");
 +
 +function realSources(): PlanSources {

@@ -5,7 +5,7 @@ tags: []
 
 ## Intent
 
-Port the Node.js lifecycle verifier into the agent-spec fork (release/1.4.0 line): `lifecycle` on bun/TypeScript repositories currently reports every scenario as Skip ("no verifier covered this step") because the fork has no verifier for `*.test.ts` repos. Upstream main (@b2462a5, local clone `/home/aurel/Documents/github/agent-spec`) already contains `src/spec_verify/node_test_verifier.rs` (`NodeTestVerifier`) and `tdd_guard_verifier.rs` — port the design into the fork's 1.4.0 codebase. Fork version → 1.5.0.
+Port the Node.js lifecycle verifier into the agent-spec fork (release/1.4.0 line): `lifecycle` on bun/TypeScript repositories currently reports every scenario as Skip ("no verifier covered this step") because the fork has no verifier for `*.test.ts` repos. Upstream main (@b2462a5, local clone `<HOME>/Documents/github/agent-spec`) already contains `src/spec_verify/node_test_verifier.rs` (`NodeTestVerifier`) and `tdd_guard_verifier.rs` — port the design into the fork's 1.4.0 codebase. Fork version → 1.5.0.
 
 ## Decisions
 
@@ -28,7 +28,7 @@ Port the Node.js lifecycle verifier into the agent-spec fork (release/1.4.0 line
 > ORCHESTRATOR AMENDMENT 2026-10-25: Allowed set extended and the ~200-line budget amended to 759 actual lines — both contract-driven, adjudicated after review-1 flagged them (zero functional defects; no descope preserves Layer 1).
 
 ### Forbidden
-- Do not modify `README.md`, `docs/**`, or the upstream clone at `/home/aurel/Documents/github/agent-spec`.
+- Do not modify `README.md`, `docs/**`, or the upstream clone at `<HOME>/Documents/github/agent-spec`.
 - Do not add runtime dependencies beyond the fork's existing Cargo dependencies.
 - Do not change guard or CLI flag behavior (a separate task owns `--spec`).
 

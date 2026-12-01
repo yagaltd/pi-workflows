@@ -5,9 +5,9 @@
  */
 import {
   createPalette, decorate, VOCABULARY, type ThemeLike,
-} from "/home/aurel/.pi/agent/git/github.com/johnlindquist/pi-emphasis/index.ts";
+} from "<HOME>/.pi/agent/git/github.com/johnlindquist/pi-emphasis/index.ts";
 
-export const REAL_SOURCES = "/home/aurel/Documents/github/pi-workflows/.workflows";
+export const REAL_SOURCES = "<HOME>/Documents/github/pi-workflows/.workflows";
 
 /** The exact ThemeLike fixture shape used by pi-emphasis/test/emphasis.test.ts. */
 export const fakeTheme = {

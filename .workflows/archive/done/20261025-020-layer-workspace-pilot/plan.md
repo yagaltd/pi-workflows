@@ -7,7 +7,7 @@
 
 ## Context
 
-Backlog item 9 (`.workflows/proposals/20261024-session-backlog.md`) — the layer workspace backend pilot: LayerFS (origin note: LayerFS v1.1.0, source-available, local checkout `/home/aurel/Documents/vibe/layerfs` @ c77281e49; ×DSH integration documented upstream) as a candidate worktree backend for pi-core-subagent write children, replacing `.git/subagents/**` git worktrees. Measured axes: workspace setup latency, disk per workspace, teardown, correctness. **NO-GO default**: the git contract stays until a measured win.
+Backlog item 9 (`.workflows/proposals/20261024-session-backlog.md`) — the layer workspace backend pilot: LayerFS (origin note: LayerFS v1.1.0, source-available, local checkout `<HOME>/Documents/vibe/layerfs` @ c77281e49; ×DSH integration documented upstream) as a candidate worktree backend for pi-core-subagent write children, replacing `.git/subagents/**` git worktrees. Measured axes: workspace setup latency, disk per workspace, teardown, correctness. **NO-GO default**: the git contract stays until a measured win.
 
 Baseline on this machine (measured 2026-10-25, pi-workflows @ 2cdc011): `git worktree add` = 39 ms, `git worktree remove` = 15 ms — sub-100 ms. The latency case is therefore weak by default; the real candidates are DISK (each git worktree duplicates the full working tree — N parallel children × tree size, on a 94%-full disk) and workspace lifecycle (commit/discard without .git pollution). The pilot decides on numbers, not narrative.
 

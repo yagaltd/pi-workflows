@@ -16,7 +16,7 @@ reproduce. The deferral is a decision of record: `.workflows/decisions/DEC-007.m
 - The repo clone (`~/Documents/github/agent-spec`) has no marked-block parser:
   no `parse_requirement_blocks`, no intake module under `src/`.
 - The fork this format was discovered from
-  (`/home/aurel/Documents/vibe/coding-agent/agent-spec`, agent-spec fork 1.5.0)
+  (`<HOME>/Documents/vibe/coding-agent/agent-spec`, agent-spec fork 1.5.0)
   no longer exists on disk, so even the provenance below cannot be re-checked.
 
 Consequence: an intake session emits marked blocks, the human approves, and the

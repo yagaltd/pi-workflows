@@ -20,7 +20,7 @@ diff-recorded patch. Upstream repo is NOT local — the diff artifact is the ups
 - D3: zero-tool warning — at completion, write-capable toolset + `toolCalls === 0` ⇒ prefix
   finalText with `WARN: zero tool calls`.
 - D4: `.orig` backups beside each patched file; unified diff saved to
-  `/home/aurel/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/` (files:
+  `<HOME>/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/` (files:
   `pi-core-subagent-1.3.28.patch` + `README.md` stating version, date, rationale, upstream URL).
 
 ## Boundaries
@@ -28,7 +28,7 @@ diff-recorded patch. Upstream repo is NOT local — the diff artifact is the ups
 ### Allowed Changes
 - ~/.pi/agent/npm/node_modules/@arhen/pi-core-subagent/src/manager.ts (+ .orig backup)
 - ~/.pi/agent/npm/node_modules/@arhen/pi-core-subagent/src/agentfile.ts (+ .orig backup)
-- /home/aurel/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/** (new)
+- <HOME>/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/** (new)
 
 ### Forbidden
 - Every other file in the package (child.ts, index.ts, schemas.ts, types.ts, package.json, dist)
@@ -54,11 +54,11 @@ Scenario: Zero-tool warning landed
   Then present in the completion path, gated on write-capable toolset && toolCalls === 0
 
 Scenario: Diff artifact saved
-  Test: test -f /home/aurel/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/pi-core-subagent-1.3.28.patch && wc -l < /home/aurel/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/pi-core-subagent-1.3.28.patch
+  Test: test -f <HOME>/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/pi-core-subagent-1.3.28.patch && wc -l < <HOME>/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/pi-core-subagent-1.3.28.patch
   Then exists, >20 lines; applies cleanly to the .orig files (diff -u .orig current); README.md present with version/date/rationale/upstream URL
 
 Scenario: Syntax-verified, non-executional
   Test: worker's chosen method (bun build / tsc --noEmit / equivalent) — cite the exact command + output in the report
   Then both patched files pass with zero errors; NO execution of the patched code in T1 (live proof is T2, orchestrator-run)
 
-Verify: `ls ~/.pi/agent/npm/node_modules/@arhen/pi-core-subagent/src/*.orig | wc -l | grep -q '^2$' && grep -q 'WARN: zero tool calls' ~/.pi/agent/npm/node_modules/@arhen/pi-core-subagent/src/manager.ts && test -f /home/aurel/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/pi-core-subagent-1.3.28.patch`
+Verify: `ls ~/.pi/agent/npm/node_modules/@arhen/pi-core-subagent/src/*.orig | wc -l | grep -q '^2$' && grep -q 'WARN: zero tool calls' ~/.pi/agent/npm/node_modules/@arhen/pi-core-subagent/src/manager.ts && test -f <HOME>/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.28/pi-core-subagent-1.3.28.patch`

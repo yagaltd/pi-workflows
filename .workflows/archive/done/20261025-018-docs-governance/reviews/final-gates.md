@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261025-018 (executor run, full raw output)
-- Executed: 2026-10-25T15:15:47Z · cwd: /home/aurel/Documents/github/pi-workflows · toplevel: /home/aurel/Documents/github/pi-workflows · HEAD: ae960ed81ddd7254c579e4c0a8ffb95eba1bcccc
+- Executed: 2026-10-25T15:15:47Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: ae960ed81ddd7254c579e4c0a8ffb95eba1bcccc
 
 ## T4 contract greps
 canon: plan-anchored ref present, stale item-4 citation gone

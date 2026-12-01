@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261026-038 (executor run, full raw output — LANDED state)
-- Executed: 2026-10-29T05:04:28Z · cwd: /home/aurel/Documents/github/pi-workflows · toplevel: /home/aurel/Documents/github/pi-workflows · HEAD: 63439df8add2df6dd2d11f42a0fddbd7552481a2
+- Executed: 2026-10-29T05:04:28Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: 63439df8add2df6dd2d11f42a0fddbd7552481a2
 
 ## T1 landing evidence
    7 prompts/review.md

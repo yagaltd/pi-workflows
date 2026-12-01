@@ -8,7 +8,7 @@
 
 ### Layer 1: contract (inline Tier A)
 - Verify line: `grep -q 'cc-check' README.md` → PASS
-- `command -v cc-check` → /home/aurel/.npm-global/bin/cc-check (0.2.0) → PASS
+- `command -v cc-check` → <HOME>/.npm-global/bin/cc-check (0.2.0) → PASS
 - Pin present in README Optional section (`@spolu/cc-check@0.2.0`) → PASS
 
 ### Layer 1b: boundary

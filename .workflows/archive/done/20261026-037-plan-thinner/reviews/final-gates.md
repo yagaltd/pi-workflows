@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261026-037 (executor run, full raw output)
-- Executed: 2026-10-29T03:06:40Z · cwd: /home/aurel/Documents/github/pi-workflows · toplevel: /home/aurel/Documents/github/pi-workflows · HEAD: 752e0ef3958c22a89e2648fa00caa02f7c8cdb4c
+- Executed: 2026-10-29T03:06:40Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: 752e0ef3958c22a89e2648fa00caa02f7c8cdb4c
 
 ## T1 contract greps
 SKILL judge pre-flight OK

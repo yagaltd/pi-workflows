@@ -29,7 +29,7 @@ Machine state: `prompts/idea.md` is 9 lines, `prompts/brainstorm.md` is 47 lines
 ## Tasks
 
 ### TASK 1 (Tier B, 🟡): intake emitter + format discovery — prompts/idea.md, prompts/brainstorm.md ✅
-- Discover the marked-block format from the fork's import parser (`/home/aurel/Documents/vibe/coding-agent/agent-spec` — read-only reference; grep the import command implementation).
+- Discover the marked-block format from the fork's import parser (`<HOME>/Documents/vibe/coding-agent/agent-spec` — read-only reference; grep the import command implementation).
 - ADD the intake step to both prompts (one paragraph each): emit `.workflows/intake/<date>-<slug>.md` in the discovered format; verify with `agent-spec requirements import --from <file> --check`; import only on human approval.
 - Fixture: a sample intake file under `tests/intake/` (or docs example) proven by `--check` in the fork.
 

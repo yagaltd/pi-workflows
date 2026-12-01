@@ -41,11 +41,24 @@ afterEach(() => {
 
 describe("open-diagram renderer seam (plan 20261123-075)", () => {
   test("test_render_writes_artifacts", async () => {
-    const { spec, out } = fixture();
+    const { dir, spec, out } = fixture();
     const { calls, run } = stubRunner();
     const result = await renderDiagram({ spec: { path: spec, title: TITLE }, out, run });
     expect(calls).toEqual([[OPEN_DIAGRAM_CLI, "draw", spec, "-o", out]]);
-    expect(calls[0][0]).toContain("/home/aurel/.local/share/open-diagram/venv/bin/open-diagram");
+    // behavior pins: the default is homedir() + the install suffix (never a
+    // personal literal), and an env-provided CLI overrides it.
+    expect(calls[0][0]).toBe(
+      path.join(os.homedir(), ".local", "share", "open-diagram", "venv", "bin", "open-diagram"),
+    );
+    const previous = process.env.OPEN_DIAGRAM_CLI;
+    process.env.OPEN_DIAGRAM_CLI = path.join(dir, "open-diagram-env-override");
+    try {
+      await renderDiagram({ spec: { path: spec, title: TITLE }, out, run });
+      expect(calls.at(-1)?.[0]).toBe(process.env.OPEN_DIAGRAM_CLI);
+    } finally {
+      if (previous === undefined) delete process.env.OPEN_DIAGRAM_CLI;
+      else process.env.OPEN_DIAGRAM_CLI = previous;
+    }
     expect(result.svgPath).toBe(`${out}.svg`);
     expect(result.pngPath).toBe(`${out}.png`);
     expect(fs.existsSync(result.svgPath)).toBe(true);

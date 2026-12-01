@@ -6,4 +6,4 @@
 
 ## Round 3 — FINAL — ok: TRUE (reviewer pw16-final-reviewer-r3, read-only over committed evidence)
 - 8/8 layers PASS, zero findings: gate chain (drift CLEAN, bun 109, selectors, docs-lint, cc-check known-finding) · binding proof (lifecycle 5/5 pass 0 skip on the 015 bun spec — Skip-only closed) · tdd-guard acceptance (0 findings on the pi-workflows corpus) · toolchain (agent-spec 1.5.0, guard --spec, tdd-guard 0.1.1) · per-task evidence with SHAs · cross-repo merges byte-matched to reflogs · plan state · adoption artifacts (canonical --tests, CHANGELOG v0.8.1, version 0.8.1, canon.md).
-- Disambiguation on record: /home/aurel/Documents/github/agent-spec is a stale 0.2.7-era upstream checkout — NOT the merge target; the fork is vibe/coding-agent/agent-spec.
+- Disambiguation on record: <HOME>/Documents/github/agent-spec is a stale 0.2.7-era upstream checkout — NOT the merge target; the fork is vibe/coding-agent/agent-spec.

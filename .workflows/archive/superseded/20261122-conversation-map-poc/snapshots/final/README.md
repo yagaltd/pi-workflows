@@ -96,7 +96,7 @@ before the extractor existed, then green (12 pass / 0 fail).
 ## Live-data validation and chip proof
 
 The live `.workflows` is read-only. `bun prototype/poc/cli.ts --sources
-/home/aurel/Documents/github/pi-workflows/.workflows` renders plan 076: an
+<HOME>/Documents/github/pi-workflows/.workflows` renders plan 076: an
 inline blockquote `Status: APPROVED`, zero `### TASK` blocks, three evidence-backed
 phase bullets from the plan + LOG, the post-phase-1 human gate and its owner
 answer. `proofs.jsonl` has no Kani rows, so no Kani layer is rendered.

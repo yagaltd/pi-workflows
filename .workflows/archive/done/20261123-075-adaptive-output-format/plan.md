@@ -19,7 +19,7 @@
 - Close-out already has a `--diagram` seam emitting Mermaid `graph LR`, while `### Next moves` is a mandatory table and the settle judge reads report text only (`scripts/closeout.mjs:101-139,137,141-165`; `agents/registry.md:145-148`; `templates/FOLLOW-UP-TABLE.md:13-20,22-46`).
 - Generated-view seams already exist and stay regenerable, never gates (`scripts/plan-diagram.mjs:78-129`; `scripts/ship-diagram.mjs:66-105`; `.workflows/tree.json:7`).
 - Pi TUI has a built-in `Image` component and tool-result images become `Image` components; markdown `![](path)` is not fetched (`.../pi/docs/tui.md:36`, source survey 2026-11-23). Local settings use `imageWidthCells=120`, `autoResize=false`, `blockImages=true` (`~/.pi/agent/settings.json`, read 2026-11-23); image protocols are auto-detected/overridable (`.../terminal-setup.md:211,216,219`; `.../environment-variables.md:97`).
-- open-diagram 0.4.0 is verified locally in `/home/aurel/.local/share/open-diagram/venv`; `/tmp/open-diagram-example/pi-workflows.py` produced SVG + PNG (2020 x 711 px, smallest text 10.5 px, 0 layout problems).
+- open-diagram 0.4.0 is verified locally in `<HOME>/.local/share/open-diagram/venv`; `/tmp/open-diagram-example/pi-workflows.py` produced SVG + PNG (2020 x 711 px, smallest text 10.5 px, 0 layout problems).
 - Standing gates: `bun test`, `scripts/check-drift.sh`, `scripts/docs-lint.sh`, `scripts/agents-lint.sh`. New scripts need `scripts/wf.sh` + `.mise/tasks/*` wiring and tests (`tests/wf-launcher.test.ts`, `tests/mise-tasks.test.ts`); README command table is generated (`scripts/gen-docs.mjs`, `scripts/docs-lint.sh`) and golden cases are conventional (`.workflows/evals/golden/`).
 
 ## Sieve

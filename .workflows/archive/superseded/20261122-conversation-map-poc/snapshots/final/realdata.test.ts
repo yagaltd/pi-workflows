@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { extractPlan, type PlanSources } from "./extract.ts";
 import { renderDetail, renderTree, resolveNode } from "./render.ts";
 
-const REAL = "/home/aurel/Documents/github/pi-workflows/.workflows";
+const REAL = "<HOME>/Documents/github/pi-workflows/.workflows";
 const read = (name: string) => readFileSync(join(REAL, name), "utf8");
 
 function realSources(): PlanSources {

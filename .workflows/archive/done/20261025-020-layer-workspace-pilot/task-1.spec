@@ -9,7 +9,7 @@ Build and run the worktree-backend benchmark (plan 20261025-020 D1): on the real
 
 ## Decisions
 
-- Harness: `scripts/bench-worktree-backend.sh` — git side: `git worktree add` → probe write → remove, ×20, timing via `date +%s%N`; LayerFS side: the local checkout's documented build (`/home/aurel/Documents/vibe/layerfs`, bounded jobs — CARGO_BUILD_JOBS=2 / npm equivalent) then its workspace create → probe → commit → discard ×20 via the discovered CLI/API.
+- Harness: `scripts/bench-worktree-backend.sh` — git side: `git worktree add` → probe write → remove, ×20, timing via `date +%s%N`; LayerFS side: the local checkout's documented build (`<HOME>/Documents/vibe/layerfs`, bounded jobs — CARGO_BUILD_JOBS=2 / npm equivalent) then its workspace create → probe → commit → discard ×20 via the discovered CLI/API.
 - Resource guards: abort cleanly (exit 0 with an ABORTED result entry) if free disk < 5 GB before or during the run; bounded build jobs; free-space recorded before/after.
 - Results file: `.workflows/reviews/layerfs-bench.md` — per-side sections, p50/p95 tables, disk columns, build toolchain + duration, environment notes (load average at run time).
 - Correctness probe: after each workspace setup, create a marker file, and verify the workspace file tree matches the source tree (excluding VCS/store metadata); teardown leaves zero residue (`git worktree list` clean; LayerFS store state documented).

@@ -174,6 +174,13 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
       ".githooks/pre-commit",
       "agents/worker.md",
       "tests/final-integration.test.ts",
+      // Plan 20261201-088 TASK 1 owns the declared /home/<user> → <HOME>
+      // scrub of the five eval packs (spec amendment, allowlist entry only).
+      "fixtures/evals/packs/boundary-violation-attempt.json",
+      "fixtures/evals/packs/budget-blowout.json",
+      "fixtures/evals/packs/docs-task.json",
+      "fixtures/evals/packs/research-task.json",
+      "fixtures/evals/packs/tdd-task.json",
     ]);
     // Plan 20261127-083 TASK 5 owns the staged hook and the worker role rule;
     // live .workflows/ state is orchestrator bookkeeping. SHIP owns the
@@ -367,6 +374,17 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       // timeout 10s -> 60s + honest advisory; no README claim depends on it.
       "extensions/index.ts",
       "tests/extension.test.ts",
+      // Plan 20261201-088 declared surfaces (portable paths + scrub).
+      "fixtures/evals/packs/boundary-violation-attempt.json",
+      "fixtures/evals/packs/budget-blowout.json",
+      "fixtures/evals/packs/docs-task.json",
+      "fixtures/evals/packs/research-task.json",
+      "fixtures/evals/packs/tdd-task.json",
+      "scripts/bench-worktree-backend.sh",
+      "scripts/open-diagram-render.mjs",
+      "tests/intake/README.md",
+      "tests/open-diagram-render.test.ts",
+      "tests/portable-paths.test.ts",
       // Plan 20261130-087 declared surfaces (Blotter pen block + docs tests).
       "AGENTS.md",
       "tests/blotter-pen.test.ts",

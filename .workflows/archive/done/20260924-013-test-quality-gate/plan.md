@@ -21,7 +21,7 @@ Proposal `.workflows/proposals/20261024-test-quality-cli.md` required one verdic
 - **D4 — pi-typesafe de-stacked** (012 D4): quality-reviewer Check #5 (Jev compliance pre-pass) replaced by contract-relevance check (violations only when tied to changed behavior, a relied-upon assumption, or a changed contract); extension supersede probability-routing seam removed, static advisory line stays.
 - **D5 — tdd-guard demoted to brownfield** (012 D5): optional peer; cited only in `/fix` and `/refactor`; removed from build-task Layer 2 and worker self-verify.
 - **D6 — Supersede watchdog owner routing** (012 D7): `owner:` metadata = sign-off target; `adr:` stays the decision link; mechanical trigger unchanged, advisory-never-gates.
-- **D7 — Cross-repo protocol** (012 D8): tdd-gate tasks run with cwd=/home/aurel/Documents/vibe/tdd-gate (REPO GUARD carries it); specs live in pi-workflows `.workflows/specs/`; `Verify:` lines cd into the target repo.
+- **D7 — Cross-repo protocol** (012 D8): tdd-gate tasks run with cwd=<HOME>/Documents/vibe/tdd-gate (REPO GUARD carries it); specs live in pi-workflows `.workflows/specs/`; `Verify:` lines cd into the target repo.
 - **D8 — No graduation rule.** Superseded 012 D6 is NOT revived. `@cc` stays scoped by CONTRACTS: code-local invariants only.
 - **D9 — Version 0.7.0** at SHIP.
 
@@ -37,7 +37,7 @@ Proposal `.workflows/proposals/20261024-test-quality-cli.md` required one verdic
 
 ## Tasks
 
-### TASK 1 (Tier B, 🟠): tdd-gate `--spec` input mode — REPO: /home/aurel/Documents/vibe/tdd-gate ✅
+### TASK 1 (Tier B, 🟠): tdd-gate `--spec` input mode — REPO: <HOME>/Documents/vibe/tdd-gate ✅
 - **What**: shells `agent-spec parse --format json`, maps `sections[kind=acceptance_criteria].scenarios[]` → requirements (probe-verified 2026-09-24; no duplicate parser). Missing agent-spec ⇒ hard error + hint.
 - **Verify**: tdd-gate test suite green + fixture round-trip.
 

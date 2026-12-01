@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261025-015 (executor run, full raw output)
-- Executed: 2026-10-25T10:59:44Z · cwd: /home/aurel/Documents/github/pi-workflows · toplevel: /home/aurel/Documents/github/pi-workflows · HEAD: b9bb2f4ff6167ab17acac64047c2b9a3f1ac8627
+- Executed: 2026-10-25T10:59:44Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: b9bb2f4ff6167ab17acac64047c2b9a3f1ac8627
 
 ## check-drift
 == 1. Prompt frontmatter: only supported keys (description, argument-hint, hidden) ==

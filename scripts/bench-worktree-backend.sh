@@ -33,7 +33,7 @@ set -u
 
 N=20
 MIN_FREE_KB=$((5 * 1024 * 1024))            # 5 GB guard
-LAYERFS_CHECKOUT="${LAYERFS_CHECKOUT:-/home/aurel/Documents/vibe/layerfs}"
+LAYERFS_CHECKOUT="${LAYERFS_CHECKOUT:-$HOME/Documents/vibe/layerfs}"
 SCRATCH_ROOT="${BENCH_SCRATCH:-$HOME/.cache/pw-layerfs-bench}"
 MARKER=".bench-marker"
 

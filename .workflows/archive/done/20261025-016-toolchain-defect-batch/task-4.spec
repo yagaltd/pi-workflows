@@ -9,7 +9,7 @@ Adopt the upgraded toolchain in pi-workflows after the fork (agent-spec 1.5.0) a
 
 ## Decisions
 
-- Reinstall: `cargo install --path /home/aurel/Documents/vibe/coding-agent/agent-spec` (fork 1.5.0) and `npm link` from the tdd-guard clone — orchestrator-executable, owner-approved by this plan.
+- Reinstall: `cargo install --path <HOME>/Documents/vibe/coding-agent/agent-spec` (fork 1.5.0) and `npm link` from the tdd-guard clone — orchestrator-executable, owner-approved by this plan.
 - Canonical verify: every reviewer/dispatch/skill invocation of the gate chain carries `--tests <dir>` where the tool accepts it; the Skip-only and parser-quirk accepted-limitation notes are replaced by the fixed behavior (notes removed ONLY where the fix eliminates the defect class).
 - Version: pi-workflows 0.8.0 → 0.8.1; CHANGELOG entry `2026-10-25 — v0.8.1: toolchain upgrade — verifier port, guard scoping, lint parser fix`.
 - The auto-gate hook (landed v0.8.0) needs no code change: with the verifier present, lifecycle binds and Skip-only stops occurring.

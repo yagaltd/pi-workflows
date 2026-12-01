@@ -11,8 +11,8 @@ container, so pi child agents (whose file tools need host paths) cannot work in 
 without running the child inside the container. Both are fixable only by adding an
 **export-to-git bridge** and either an upstream backend option or a fork.
 
-Inputs: LayerFS checkout `/home/aurel/Documents/vibe/layerfs` @ c77281e49, v1.1.0;
-`@arhen/pi-core-subagent` 1.3.68 at `/home/aurel/.pi/agent/npm/node_modules/@arhen/pi-core-subagent`
+Inputs: LayerFS checkout `<HOME>/Documents/vibe/layerfs` @ c77281e49, v1.1.0;
+`@arhen/pi-core-subagent` 1.3.68 at `<HOME>/.pi/agent/npm/node_modules/@arhen/pi-core-subagent`
 (peer dep >=1.3.49 satisfied); pi-workflows `extensions/index.ts` @ HEAD. Citations below
 are `path:line` inside those trees. (The installed package ships TypeScript **source** —
 `package.json:9` `"main": "./src/index.ts"`, repo `github.com/arhen/pi-extensions`,
@@ -257,6 +257,6 @@ Blockers are stated explicitly per the spec; none is resolved by shapes (a) or (
   specified in the docs read.
 - `plugins/magpie-layerfs` native backend was read as a pattern, not executed.
 
-*Citations resolve against: `/home/aurel/Documents/vibe/layerfs` (c77281e49),
-`/home/aurel/.pi/agent/npm/node_modules/@arhen/pi-core-subagent` (1.3.68), and
-`/home/aurel/Documents/github/pi-workflows/extensions/index.ts`.*
+*Citations resolve against: `<HOME>/Documents/vibe/layerfs` (c77281e49),
+`<HOME>/.pi/agent/npm/node_modules/@arhen/pi-core-subagent` (1.3.68), and
+`<HOME>/Documents/github/pi-workflows/extensions/index.ts`.*

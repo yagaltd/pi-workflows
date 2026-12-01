@@ -1,5 +1,5 @@
 # Final gate chain — plan 20261025-019 (executor run, full raw output)
-- Executed: 2026-10-25T16:12:13Z · cwd: /home/aurel/Documents/github/pi-workflows · toplevel: /home/aurel/Documents/github/pi-workflows · HEAD: 63de93d463db640015f7a231434ec0e823304568
+- Executed: 2026-10-25T16:12:13Z · cwd: <HOME>/Documents/github/pi-workflows · toplevel: <HOME>/Documents/github/pi-workflows · HEAD: 63de93d463db640015f7a231434ec0e823304568
 
 ## T2 contract greps
 changelog-title OK

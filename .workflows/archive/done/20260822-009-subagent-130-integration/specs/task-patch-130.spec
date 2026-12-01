@@ -56,8 +56,8 @@ Re-apply a **minimal, code-shape-adapted** version of the 1.3.28 precedence fix 
 
 - **Allowed (edits + artifacts):**
   - `~/.pi/agent/npm/node_modules/@arhen/pi-core-subagent/src/manager.ts` (the ONLY package source file patched) + its `.orig` backup beside it.
-  - `/home/aurel/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.30/**` (new): `pi-core-subagent-1.3.30.patch`, `README.md`, `issue-draft.md`.
-  - `/home/aurel/Documents/github/pi-workflows/.workflows/specs/task-patch-130.spec` (this contract file) for the README/issue reference.
+  - `<HOME>/Documents/github/pi-workflows/.workflows/patches/pi-core-subagent-1.3.30/**` (new): `pi-core-subagent-1.3.30.patch`, `README.md`, `issue-draft.md`.
+  - `<HOME>/Documents/github/pi-workflows/.workflows/specs/task-patch-130.spec` (this contract file) for the README/issue reference.
 - **Fun_forbidden:**
   - Every other package file (CRITICALLY `.../src/agentfile.ts` is NOT patched this time — the 1.3.26 threshold is dropped).
   - pi-workflows repo files outside `.workflows/patches/` and `.workflows/specs/`.

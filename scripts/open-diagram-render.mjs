@@ -9,8 +9,20 @@
 // Exit: 0 success · 1 render failure · 2 usage.
 
 import { execFile } from "node:child_process";
+import os from "node:os";
+import path from "node:path";
 
-export const OPEN_DIAGRAM_CLI = "/home/aurel/.local/share/open-diagram/venv/bin/open-diagram";
+// Default install location derived from the current user's home directory —
+// no personal machine path lives in the source.
+export const OPEN_DIAGRAM_CLI = path.join(
+  os.homedir(),
+  ".local",
+  "share",
+  "open-diagram",
+  "venv",
+  "bin",
+  "open-diagram",
+);
 export const MIN_TEXT_PX = 10;
 const SUMMARY =
   /wrote\s+.+?:\s*([\d.]+)\s*x\s*([\d.]+)\s*px;\s*smallest text\s*([\d.]+)\s*px;\s*(\d+)\s+layout problem\(s\)/;
@@ -26,8 +38,9 @@ function runOpenDiagram(args) {
 
 /**
  * @cc [label:diagram-render] cli-path-override
- * OPEN_DIAGRAM_CLI selects the executable for each render; the verified local
- * path is only a default, so another installation can be used without a code edit.
+ * OPEN_DIAGRAM_CLI (env, read per render) selects the executable; the fallback
+ * default derives from homedir() + the install suffix, so another installation
+ * can be used without a code edit and no personal path is pinned.
  */
 /**
  * @cc [label:diagram-render,id:layout-problems-rejected] layout-problems-rejected

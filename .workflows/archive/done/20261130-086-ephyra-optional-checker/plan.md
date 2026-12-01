@@ -20,7 +20,7 @@
 - `/plan` assigns bombadil to web UI property tests when installed; Ephyra belongs with Rust/domain logic and stateful property tests, not web UI (`.workflows/scout/20261130-086-ephyra-optional-checker.md:7`, `:15`).
 - `/add-feature` already has an optional bombadil verification step; Ephyra gets a parallel bounded optional step using `ephyra check` / `ephyra test` (`.workflows/scout/20261130-086-ephyra-optional-checker.md:8`, `:12`).
 - `scripts/check-drift.sh:241` protects bombadil as a supported optional dep; `tests/prompt-doctrine.test.ts:1458` pins the reviewer role's bombadil line (`.workflows/scout/20261130-086-ephyra-optional-checker.md:9`, `:10`).
-- Ephyra CLI is installed locally at `/home/aurel/.cargo/bin/ephyra`; it exposes `test`, `check`, `guide`, `visualize` and has no `--version` flag (`.workflows/scout/20261130-086-ephyra-optional-checker.md:12`).
+- Ephyra CLI is installed locally at `<HOME>/.cargo/bin/ephyra`; it exposes `test`, `check`, `guide`, `visualize` and has no `--version` flag (`.workflows/scout/20261130-086-ephyra-optional-checker.md:12`).
 - Ephyra is a Rust crate/CLI version 0.0.1 with no npm package; pi-workflows has no `.rs` source or `Cargo.toml`, so it cannot be a dev-dependency here (`.workflows/scout/20261130-086-ephyra-optional-checker.md:13`, `:14`).
 - Minimal surface: optional declaration, docs, reviewer/plan/add-feature doctrine, `.ephyra/` ignore rule, decision record, and deterministic tests — no new script, no auto-install, no CI gate, no SHIP gate (`.workflows/scout/20261130-086-ephyra-optional-checker.md:15`).
 

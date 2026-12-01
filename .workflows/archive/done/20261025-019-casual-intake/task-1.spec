@@ -9,7 +9,7 @@ Wire casual intake (backlog item 8): `idea` and `brainstorm` sessions emit typed
 
 ## Decisions
 
-- The marked-block format is discovered from the fork's import implementation (`/home/aurel/Documents/vibe/coding-agent/agent-spec` — read-only reference; grep the `requirements import` command source). The upstream clone `/home/aurel/Documents/github/agent-spec` may also carry the parser — read-only reference too.
+- The marked-block format is discovered from the fork's import implementation (`<HOME>/Documents/vibe/coding-agent/agent-spec` — read-only reference; grep the `requirements import` command source). The upstream clone `<HOME>/Documents/github/agent-spec` may also carry the parser — read-only reference too.
 - Each prompt gains ONE intake paragraph: emit `.workflows/intake/<date>-<slug>.md`, run the `--check` verify, and STOP — import only on explicit human approval of specific blocks; rejected blocks get `rejected: <reason>` annotations in place.
 - Fixture: a sample intake file under `tests/intake/` proven by `agent-spec requirements import --from tests/intake/<fixture>.md --check` exiting 0.
 - STOP-AND-RESCOPE: if the format is ambiguous or the parser rejects valid-looking blocks after honest attempts, output a WORKER_BLOCKER (unclear_requirement) — orchestrator re-scopes with the owner.

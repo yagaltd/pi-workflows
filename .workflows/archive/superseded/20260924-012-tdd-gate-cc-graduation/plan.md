@@ -24,7 +24,7 @@ Tests-first is currently role discipline, not a gate (worker prompt only; tdd-gu
 - **D5 — tdd-guard demoted to brownfield**: stays optional peer, cited ONLY in /fix and /refactor verification (static, offline); removed from build-task Layer 2 and worker self-verify.
 - **D6 — Graduation rule (SHIP)**: every durable Completion Criteria scenario must exist as an @cc on a touched seam at SHIP. Worker annotates during build (existing rule, now scoped to spec scenarios); orchestrator audits at SHIP; `cc-check list` on Allowed files is the audit input.
 - **D7 — Supersede watchdog**: `owner:` metadata = routing target (who signs off when the advisory fires); `adr:` stays the decision link; mechanical trigger unchanged, still advisory-never-gates.
-- **D8 — Cross-repo protocol**: T1/T2 workers run with cwd=/home/aurel/Documents/vibe/tdd-gate (REPO GUARD line carries it); specs live in pi-workflows/.workflows/specs/; Verify: lines cd into the target repo.
+- **D8 — Cross-repo protocol**: T1/T2 workers run with cwd=<HOME>/Documents/vibe/tdd-gate (REPO GUARD line carries it); specs live in pi-workflows/.workflows/specs/; Verify: lines cd into the target repo.
 - **D9 — Version 0.7.0** at SHIP.
 
 ## Spec Map
@@ -40,11 +40,11 @@ Tests-first is currently role discipline, not a gate (worker prompt only; tdd-gu
 
 ## Tasks
 
-### TASK 1 (Tier B, 🟠): tdd-gate `--spec` input mode — REPO: /home/aurel/Documents/vibe/tdd-gate
-- **Contract**: task-1.spec · **Verify**: `cd /home/aurel/Documents/vibe/tdd-gate && npm run typecheck && npm test`
+### TASK 1 (Tier B, 🟠): tdd-gate `--spec` input mode — REPO: <HOME>/Documents/vibe/tdd-gate
+- **Contract**: task-1.spec · **Verify**: `cd <HOME>/Documents/vibe/tdd-gate && npm run typecheck && npm test`
 - **What**: in `src/requirements.ts` add a spec loader beside `loadPlan`: spawn `agent-spec parse <file> --format json`, map each acceptance_criteria scenario → requirement (id = slugified scenario name — charset `/^[A-Za-z0-9_.-]+$/`, spaces→dashes; text = joined step lines, optional `expectedTest` = `test_selector.filter` for a mechanical name-presence pre-pass); wire `--spec` as alternative to `--requirements` in coverage/blame/drift/run (cli.ts). agent-spec missing/bad exit ⇒ PlanError with install hint. Fixture specs in tests (multi-scenario, slug charset cases, Test-less error case, malformed AST). README usage lines updated.
 
-### TASK 2 (Tier B, 🟠): tdd-gate `--contracts` input mode — REPO: /home/aurel/Documents/vibe/tdd-gate
+### TASK 2 (Tier B, 🟠): tdd-gate `--contracts` input mode — REPO: <HOME>/Documents/vibe/tdd-gate
 - **Contract**: task-2.spec (needs T1) · **Verify**: same as T1
 - **What**: contracts loader: spawn `cc-check list <file>` per input file, parse `◆ id:line`, `scope:…· label:… · id:…`, `> prose` blocks → requirements (id = contract id, text = prose). Wire as `--contracts <files...>` alternative input. cc-check missing ⇒ hard error with hint. Fixture outputs in tests (multi-contract, continuation prose lines, missing-binary error).
 
