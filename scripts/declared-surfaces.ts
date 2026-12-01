@@ -17,6 +17,12 @@
  *
  * Usage: `isDeclared("path/relative/to/repo")` → boolean.
  */
+// Layering (round-1 integration review): this module is the EVER-DECLARED
+// classifier for the whole-tree diff guard (union of live + archived plans +
+// SHIP_OWNED). Per-plan containment is enforced by agent-spec guard against
+// each task spec's Allowed/Forbidden — a path declared by no plan ever fails
+// here; a path declared by another plan but not the current one fails there.
+
 import fs from "node:fs";
 import path from "node:path";
 

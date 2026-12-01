@@ -22,6 +22,7 @@ Codify the owner's loop diet into the doctrine files so the next plan executes l
 
 ### Allowed Changes
 - agents/dispatch-shapes.md
+- skills/add-feature/SKILL.md (adjudicated, retroactive: stale TDD-heading quote realignment only — commit 02f6980)
 - agents/registry.md
 - agents/reviewer.md
 - skills/review/SKILL.md
