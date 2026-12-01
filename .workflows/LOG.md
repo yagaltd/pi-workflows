@@ -435,3 +435,5 @@ All 6 checks PASS. No FAILs, no SKIPs. Archive-state note (check 1, transparent)
 20261201 SHIP 20261201-088 repo hygiene Tier 1 — portable paths, dual-form path-hygiene gate; Tier 2 rewrite pending owner go.
 
 20261201 EXECUTE 20261201-089 approved by owner — mechanical-first review loop; wave 1 TDD testers dispatched; push deferred to a batch.
+
+20261201 SHIP 20261201-089 mechanical-first review loop — ship-gate split (473s→102s), recorded-evidence dispatch, judge fallback.
