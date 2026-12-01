@@ -40,6 +40,11 @@ or sibling reports. Borrowed evidence is not evidence. Any VOID mechanical layer
 Reading layers (Tier 1 table review, Tier 2 deep-read) may still pass — only
 execution-dependent layers VOID.
 
+**Dispatch rule (lean flow)**: you run post-merge, never pre-merge —
+in a separate call after the worker branch merges. You
+`never re-run recorded outputs`; recorded gate outputs ride the pack
+(Tier 0 reads them).
+
 ## Tier 0 — Scripts (Gate Outputs, Never Re-Derived)
 
 The reviewer's old serial pipeline (lifecycle → guard → tdd-guard → toolchain,
@@ -63,6 +68,14 @@ a gate that did not run or was skipped is reported LOUDLY — never a silent pas
 - Docs/tree/version gates: check-drift, docs-lint, gen-docs byte-sync, tree
   conformance, version-string sync (the CLI version derives from the package
   manifest).
+
+**Check law (three rules for agent-chosen checks)**. Rule 1:
+decision-traced — every `Test:` row traces to a spec Decision or
+Boundary, never to habit. Rule 2: no repo-gate duplication — drift,
+docs-lint, budgets, and the suite live only in the SHIP chain, so a
+task check never asserts them again. Rule 3: necessity read — each
+check names the defect it catches. A check that cannot name its
+defect is flagged for removal.
 
 ## Tier 1 — The Verdict Table You Receive (Judge First-Pass)
 

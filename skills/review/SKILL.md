@@ -11,6 +11,11 @@ Run a two-stage review.
 
 ## Stage 0: Scope the review (risk-tiered, not one-size)
 
+**Scope: /review is integration-level only.** It judges the whole diff,
+cross-task seams and quality at ship time; per-task contract verdicts
+belong to the task reviewer and are never re-derived here — Stage 1
+reads that recorded evidence and runs only fast checks.
+
 Read plan.md. Choose the path:
 
 - **Fast path** (small/low-risk plans: ≤2 tasks, no 🔴/🟠 tags, docs-only

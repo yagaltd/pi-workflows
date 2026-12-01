@@ -196,15 +196,21 @@ Notes:
 - Parallel tasks MUST have disjoint `Allowed Changes` (registry isolation
   policy); overlapping boundaries → resequence with a dependency instead.
 
-## TDD task shape (two-phase: tester wave → coverage gate → worker wave)
+## TDD task shape (tester wave: RED/RISKY tiers, then coverage gate)
 
 Build tasks whose spec scenarios carry `Test:` selectors run in TWO waves
-when tdd-guard is installed. The tester writes the failing tests first, the
-orchestrator gates coverage mechanically, and only then does the code worker
-implement to GREEN — it inherits a red suite as its acceptance criteria, so
-"done" is mechanically checkable.
+when tdd-guard is installed. **The tester wave applies to RED/RISKY tiers**
+(🔴 BLOCKING / 🟡 RISKY): Wave A writes the failing tests, the
+orchestrator gates coverage mechanically, and only then does the code
+worker implement to GREEN — it inherits a red suite as its acceptance
+criteria, so "done" is mechanically checkable.
 
-**Wave A — tester** (single task, write worktree):
+**⚪ STANDARD path (no tester wave)**: the tester subagent is skipped —
+the worker writes the spec's exact `Test:` selectors red-first, then
+implements until GREEN (tdd-guard coverage still gates: same red-first
+contract, one fewer dispatch).
+
+**Wave A — tester** (RED/RISKY tiers only, single task, write worktree):
 
 ```text
 subagent({
@@ -239,8 +245,7 @@ tdd-guard verify --spec .workflows/specs/<task>.spec --tests <dir> --format json
   `git merge --no-ff subagents/<run>/tester-<task-id>` — Wave B branches
   from a tree that already contains the red tests.
 
-**Wave B — worker + reviewer stacked** (one call, graph mode — the
-reviewer's `needs:` edge fires it when the worker settles):
+**Wave B — worker** (one call):
 
 ```text
 subagent({
@@ -252,16 +257,35 @@ subagent({
       task: `Repo: <absolute repo path> (GUARD: verify pwd + git toplevel — toplevel = repo root OR a <repo>/.git/subagents/** worktree).
 
 TASK <N> of .workflows/plan.md (plan <id>): <goal>. Contract: .workflows/specs/<task-id>.spec.
-Upstream: the tester's merged red tests (tester-<task-id>) — the Red List
-in its report is your acceptance criteria. Implement until the suite is
-GREEN. Never weaken, skip, or rename the tester's tests.` },
+Upstream: RED/RISKY — the tester's merged red tests (tester-<task-id>),
+the Red List in its report is your acceptance criteria; ⚪ — write the
+spec's exact Test: selectors red-first yourself. Implement until the
+suite is GREEN. Never weaken, skip, or rename existing tests.` },
+  ],
+})
+```
+
+**Reviewer dispatch rule**: the reviewer runs post-merge, never
+pre-merge — in a separate call after the worker branch merges — and
+never re-run recorded outputs (recorded gate outputs ride the pack;
+agents/reviewer.md Tier 0 reads them).
+
+After the worker settles, merge it (`git merge --no-ff
+subagents/<run>/<task>`), then dispatch the reviewer in its own call —
+same reviewer prompt as the sequential shape, minus `needs:` — against
+the merged tree:
+
+```text
+subagent({
+  autoAwait: true,
+  cwd: "<absolute repo path>",
+  tasks: [
     { id: "review-<task-id>", agent: "review-<task-id>", prompt: "@role:reviewer",
       tools: ["read","grep","find","ls","bash"], thinking: "high",
-      needs: ["worker-<task-id>"],
       task: `Repo: <absolute repo path> (GUARD: verify pwd + git toplevel — toplevel = repo root OR a <repo>/.git/subagents/** worktree).
 
 Mechanical verification for TASK <N>: <goal>. Verify against the contract,
-not the self-report. Layer 2 (build task — run on the worker diff):
+not the self-report. Layer 2 (build task — run on the merged diff):
   agent-spec lifecycle .workflows/specs/<task-id>.spec --code . --layers lint,boundary,test,tdd-guard
   tdd-guard lint
   tdd-guard verify --spec .workflows/specs/<task-id>.spec

@@ -34,6 +34,9 @@ role** (with rejection evidence prepended and `thinking: high`) — there is
 no separate fixer role; reusing the worker keeps the role set closed. (In
 the TDD task shape, test-gap rounds from the coverage gate re-dispatch the
 tester role for the same closed-set reason — see dispatch-shapes.md.)
+**Tester-conditional shape**: the tester role is dispatched only for
+RED/RISKY tiers — ⚪ STANDARD tasks have the worker write the spec's
+exact `Test:` selectors red-first (see `dispatch-shapes.md` TDD shape).
 Ad-hoc angles (research, security review, performance) get an inline
 `prompt:` written per call — they are not roles and do not get files.
 
@@ -135,6 +138,10 @@ verdict for ✅** (doctrine #7 unchanged).
 pack. The docs-tier `re-runs` are recorded evidence + fast checks + diff skim
 only; 🔴/high-risk-tier may run the full pipeline (full suite only when a
 recorded output is missing or stale).
+
+**Reviewer dispatch is post-merge**: reviewers run in a separate call
+after the worker branch merges — never batched pre-merge — and never
+`re-run` recorded outputs (rule: `dispatch-shapes.md` TDD shape).
 
 **Quality-reviewer placement**: per-task only for 🔴/🟡/🟠 bottleneck tags,
 dispatched after mechanical `ok:true` — never per-wave. `/review` remains
