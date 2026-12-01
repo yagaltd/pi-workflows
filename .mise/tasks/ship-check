@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Run the full ship chain: format check, ship-gated suite, docs-lint, check-drift"
+# Usage: mise run ship-check
+set -euo pipefail
+
+dprint check --list-different \
+  && PI_WORKFLOWS_SHIP_GATES=1 bun test \
+  && bash scripts/docs-lint.sh \
+  && bash scripts/check-drift.sh

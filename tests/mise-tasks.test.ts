@@ -266,8 +266,14 @@ describe("mise tasks — Rust structural gate docs (plan 20261124-081 TASK 3)", 
   });
 });
 
+// Loud ship-gate reason at registration (plan 20261201-089): name the env,
+// never a silent skip. Fires only when the gate is off; the skipIf below
+// carries the same condition.
+const SHIP_GATES_SKIP_REASON = "SKIPPED unless PI_WORKFLOWS_SHIP_GATES=1 — run `mise run ship-check`";
+if (process.env.PI_WORKFLOWS_SHIP_GATES !== "1") console.warn(SHIP_GATES_SKIP_REASON);
+
 describe("mise tasks — final review integration gates (TASK 4, plan 20261124-081)", () => {
-  test("test_final_review_integration_gates", () => {
+  test.skipIf(process.env.PI_WORKFLOWS_SHIP_GATES !== "1")("test_final_review_integration_gates", () => {
     // The Verify command runs the full suite; this test is inside that suite.
     // The marker prevents recursion without skipping any other test.
     const GUARD = "PI_WORKFLOWS_INTEGRATION_RECURSION_GUARD";

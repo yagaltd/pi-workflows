@@ -174,6 +174,8 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
       ".githooks/pre-commit",
       "agents/worker.md",
       "tests/final-integration.test.ts",
+      // Plan 20261201-089 declared surface: the ship-gate mise task.
+      ".mise/tasks/ship-check",
       // Plan 20261201-088 TASK 1 owns the declared /home/<user> → <HOME>
       // scrub of the five eval packs (spec amendment, allowlist entry only).
       "fixtures/evals/packs/boundary-violation-attempt.json",
@@ -287,8 +289,14 @@ function changedPaths083(): string[] {
   ].sort();
 }
 
+// Loud ship-gate reason at registration (plan 20261201-089): name the env,
+// never a silent skip. Fires only when the gate is off; the skipIf below
+// carries the same condition.
+const SHIP_GATES_SKIP_REASON = "SKIPPED unless PI_WORKFLOWS_SHIP_GATES=1 — run `mise run ship-check`";
+if (process.env.PI_WORKFLOWS_SHIP_GATES !== "1") console.warn(SHIP_GATES_SKIP_REASON);
+
 describe("final review fixes (TASK 5, plan 20261127-083)", () => {
-  test("test_final_review_fixes_green", () => {
+  test.skipIf(process.env.PI_WORKFLOWS_SHIP_GATES !== "1")("test_final_review_fixes_green", () => {
     if (process.env[GATE_REENTRY_083] === "1") return;
 
     const dprint = pinned(["dprint", "check", "--list-different"]);
@@ -398,6 +406,10 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "tests/ephyra-docs.test.ts",
       "tests/ephyra-optional-checker.test.ts",
       "tests/tree-check.test.ts",
+      // Plan 20261201-089 declared surfaces (ship-gate split).
+      ".mise/tasks/ship-check",
+      "tests/ship-gates.test.ts",
+      "tests/review-evidence.test.ts",
     ]);
     // Orchestrator bookkeeping (.workflows/ LOG, reviews, live plan) is not
     // shipped behavior; the content pins above still bind release surfaces.
