@@ -11,11 +11,11 @@ Remove personal machine paths from tracked content and make the two hard-coded s
 
 ## Decisions
 
-- `scripts/open-diagram-render.mjs` resolves `OPEN_DIAGRAM_CLI` from `process.env.OPEN_DIAGRAM_CLI`, falling back to `homedir()` + `.local/share/open-diagram/venv/bin/open-diagram`; no literal `/home/...` remains.
+- `scripts/open-diagram-render.mjs` resolves `OPEN_DIAGRAM_CLI` from `process.env.OPEN_DIAGRAM_CLI`, falling back to `homedir()` + `.local/share/open-diagram/venv/bin/open-diagram`; no literal absolute home path remains.
 - `tests/open-diagram-render.test.ts` asserts the resolved default suffix and env-override behavior, never a personal path literal.
 - `scripts/bench-worktree-backend.sh` defaults `LAYERFS_CHECKOUT` to `$HOME/Documents/vibe/layerfs`, still overridable by env.
-- `/home/aurel` is replaced with `<HOME>` in fixtures/evals/packs, tests/intake/README.md, .workflows/LOG.md, .workflows/reviews/layerfs-bench.md, and every file under .workflows/archive/**.
-- A new `tests/portable-paths.test.ts` pins: zero tracked file contains `/home/<user>/`, both scripts are env/portable, and no test pins a personal path.
+- Personal home-path literals are replaced with `<HOME>` in fixtures/evals/packs, tests/intake/README.md, .workflows/LOG.md, .workflows/reviews/layerfs-bench.md, and every file under .workflows/archive/**.
+- A new `tests/portable-paths.test.ts` pins: zero tracked file contains a personal home-directory path, both scripts are env/portable, and no test pins a personal path literal.
 
 ## Boundaries
 
@@ -30,10 +30,11 @@ Remove personal machine paths from tracked content and make the two hard-coded s
 - .workflows/reviews/layerfs-bench.md
 - .workflows/archive/
 - tests/portable-paths.test.ts
+- .workflows/plan.md (orchestrator adjudication amendments only)
+- .workflows/specs/ (orchestrator adjudication amendments only)
+- .workflows/reviews/judge-20261201-088.md (judge bookkeeping)
 
 ### Forbidden
-- .workflows/plan.md
-- .workflows/specs/
 - scripts/check-drift.sh
 - AGENTS.md
 - README.md

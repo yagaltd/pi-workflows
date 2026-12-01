@@ -13,7 +13,7 @@
 
 ## Context
 - GitHub history carries 172 subagent-authored commits, 158 machine-path subjects and 147 bodies with harness transcript fragments; five author identities including LAN-IP emails (`.workflows/scout/20261201-088-repo-hygiene.md:3`, `:4`).
-- Eleven active tracked files and 31 archive files contain `/home/aurel`; two shipped scripts hardcode personal paths (`.workflows/scout/20261201-088-repo-hygiene.md:5`, `:6`).
+- Eleven active tracked files and 31 archive files contain a personal home-directory path; two shipped scripts hardcode personal paths (`.workflows/scout/20261201-088-repo-hygiene.md:5`, `:6`).
 - LAN IPs exist only in author fields, never in file content (`.workflows/scout/20261201-088-repo-hygiene.md:7`).
 - Fixture/archive tests pin structure and paths, not personal-path literals, so scrubbing is safe (`.workflows/scout/20261201-088-repo-hygiene.md:8`).
 - `uvx` is available and `git filter-repo` is not installed locally → the rewrite runs through `uvx git-filter-repo` (`.workflows/scout/20261201-088-repo-hygiene.md:9`).
@@ -44,7 +44,7 @@ Outcome: propose
 - **Squash discipline + one human identity (Tier 1 policy)**: gate merges of subagent branches use `git merge --squash` from now on; all human commits use `yagaltd <referryaga@gmail.com>`; AGENTS.md records both (40/60 lines today).
   - `Cost of inaction:` the noisy commit shape the owner rejected keeps reproducing.
   - `Blast radius:` `AGENTS.md` +, future history only, no existing gate change.
-- **Tier 2 keeps subagent authorship but scrubs its messages**: `pi subagent <subagent@local>` stays truthful; subjects collapse to `subagent <task-name>`, harness transcript lines are dropped, `/home/aurel` → `<HOME>` in messages and blobs; human author variants unify to `yagaltd <referryaga@gmail.com>`.
+- **Tier 2 keeps subagent authorship but scrubs its messages**: `pi subagent <subagent@local>` stays truthful; subjects collapse to `subagent <task-name>`, harness transcript lines are dropped, personal home paths → `<HOME>` in messages and blobs; human author variants unify to `yagaltd <referryaga@gmail.com>`.
   - `Cost of inaction:` 158 machine-path subjects and 147 transcript bodies stay published forever.
   - `Blast radius:` every commit SHA changes, force-push required, `.workflows` SHA citations remapped from `commit-map`.
 - **Tier 2 requires a fresh backup and force-with-lease push**: mirror-clone backup first, stale worktrees/branches pruned, gates re-run after rewrite, single force-with-lease push.
@@ -79,7 +79,7 @@ Docs impact:
 
 **Task flags**: `tdd:` routes each build task through tester Wave A → tdd-guard gate → Wave B worker + reviewer.
 
-**Owner note (human, not a plan task) — Tier 2 history rewrite, after SHIP:** backup mirror clone → prune stale `subagents/*` worktrees and branches → `uvx git-filter-repo` with name/email/message callbacks and `--replace-text ' <HOME>==> <HOME>'` → remap the 144 SHA citations in `.workflows` from `.git/filter-repo/commit-map` → full gate chain → `git push --force-with-lease origin master`. Requires the owner's explicit go at that gate; force-push invalidates other clones.
+**Owner note (human, not a plan task) — Tier 2 history rewrite, after SHIP:** backup mirror clone → prune stale `subagents/*` worktrees and branches → `uvx git-filter-repo` with name/email/message callbacks and a replace-text mapping of personal home paths to `<HOME>` (exact literal argument is recorded in the untracked scout file and LOG is written `<HOME>`-scrubbed) → remap the 144 SHA citations in `.workflows` from `.git/filter-repo/commit-map` → full gate chain → `git push --force-with-lease origin master`. Requires the owner's explicit go at that gate; force-push invalidates other clones.
 
 ## Tasks
 
@@ -93,7 +93,7 @@ Docs impact:
 - **Testing strategy**: example-based
 - **Flags**: `tdd:`
 - **tdd**: true
-- **What**: Make `OPEN_DIAGRAM_CLI` env-overridable with a `homedir()` fallback and assert behavior instead of a literal; give `LAYERFS_CHECKOUT` a `$HOME` default; replace `/home/aurel` with `<HOME>` in the five eval packs, intake README, LOG, layerfs bench review and every archive file; new test pins zero `/home/<user>` in tracked files plus both scripts' portable behavior.
+- **What**: Make `OPEN_DIAGRAM_CLI` env-overridable with a `homedir()` fallback and assert behavior instead of a literal; give `LAYERFS_CHECKOUT` a `$HOME` default; replace personal home-path literals with `<HOME>` in the five eval packs, intake README, LOG, layerfs bench review and every archive file; new test pins zero personal home paths in tracked files plus both scripts' portable behavior.
 - **Verify**: `bun test tests/portable-paths.test.ts && bash scripts/check-drift.sh`
 - **Status**: ⬜ PENDING
 
@@ -107,7 +107,7 @@ Docs impact:
 - **Testing strategy**: content-fact + example-based
 - **Flags**: `tdd:`
 - **tdd**: true
-- **What**: Add check-drift section 14 rejecting `/home/<user>/` in any tracked file; add the AGENTS.md policy line (squash-merge subagent branches, one human identity, no personal paths); new test pins the section exists, passes on the clean tree, and fails on a temp repo containing a personal path; agents-lint must stay green (40+1/60 lines).
+- **What**: Add check-drift section 14 rejecting personal home-directory paths in any tracked file; add the AGENTS.md policy line (squash-merge subagent branches, one human identity, no personal paths); new test pins the section exists, passes on the clean tree, and fails on a temp repo containing a personal path; agents-lint must stay green (40+1/60 lines).
 - **Verify**: `bun test tests/history-hygiene.test.ts && bash scripts/agents-lint.sh AGENTS.md && bash scripts/check-drift.sh`
 - **Status**: ⬜ PENDING
 

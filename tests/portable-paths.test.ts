@@ -15,7 +15,7 @@ import { renderDiagram } from "../scripts/open-diagram-render.mjs";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 /** Absolute personal home path — the user name is the only variable part. */
-const HOME_PATH = /\/home\/[A-Za-z0-9._-]+\//;
+const HOME_PATH = /\/home\/[A-Za-z0-9._-]+/;
 const CLI_SUFFIX = path.join(".local", "share", "open-diagram", "venv", "bin", "open-diagram");
 const RENDER_SCRIPT = "scripts/open-diagram-render.mjs";
 const BENCH_SCRIPT = "scripts/bench-worktree-backend.sh";
