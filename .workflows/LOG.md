@@ -440,3 +440,5 @@ All 6 checks PASS. No FAILs, no SKIPs. Archive-state note (check 1, transparent)
 
 20261201 EXECUTE 20261201-090 approved by owner — content-identity batch; wave 1 TDD testers dispatched (T1+T2 parallel).
 20261201 ABORT 20261201-090 content-identity — owner: mechanical checks become per-task .spec tests (agent chooses subset); restructure the flow first
+
+20261201 EXECUTE 20261201-091 approved by owner — loop diet; T1/T2 run ⚪-flow (worker red-first, no tester), reviewers dispatched post-merge only.
