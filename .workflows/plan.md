@@ -96,7 +96,8 @@ Docs impact:
 - **tdd**: true
 - **What**: diet rules into the four doctrine files — (a) tester wave only for RED/RISKY tiers, ⚪ worker writes spec-named selectors red-first; (b) reviewers are dispatched in a separate call AFTER the worker branch merges (never batched pre-merge) and never re-run recorded outputs; (c) /review Stage 0 = integration-level only (whole-diff, cross-task seams, quality); (d) three-rule constraint on agent-chosen checks (decision-traced, no repo-gate duplication, reviewer necessity read). New tests/lean-flow.test.ts pins each rule at its pinned location and asserts the old unconditional-tester phrasing is gone.
 - **Verify**: `bun test tests/lean-flow.test.ts && bash scripts/agents-lint.sh AGENTS.md && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
+  context: diet codified — tester RED/RISKY-only, ⚪ red-first, post-merge reviewers, /review integration-only, three-rule check law.
 
 ### TASK 2 (Tier B ⚪ STANDARD): Baseline regen + docs debt
 - **Agent**: worker
@@ -169,5 +170,6 @@ Docs impact:
 - Applied lesson ids: `les-20261201-089-task-1` (measure before optimizing), `les-20261201-089-task-3` (debt fixed at source), `les-20261201-088-task-2` (cross-plan pins adjudicated — this plan removes that class).
 - DEC ledger: no new DEC — the diet codifies existing owner instructions (090 abort reason) into the doctrine files; no ADR contradiction.
 
+- Follow-up (round-2 non-blocking): parallel-wave shape batches a reviewer pre-merge (dispatch-shapes:128-166) and stale shape-name refs at :186/:314 — fold into TASK 2 or a later touch of that file.
 ## Execution Notes
 - No execution yet. Success metrics at review: rounds per task ≤ 1 fix round (measured from review files); zero stale-worktree false FAILs (reviewers dispatched post-merge only); adjudication rounds for path allowlists → 0 after TASK 4; hardcoded numeric budget constants in the three files → 0 after TASK 3; /review invoked once, at integration level.
