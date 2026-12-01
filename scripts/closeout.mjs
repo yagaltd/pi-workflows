@@ -12,12 +12,14 @@
 //   node scripts/closeout.mjs report --plan <plan.md> [--journal F] [--proofs F]
 //                                   [--lessons F] [--golden N] [--diagram]
 //   node scripts/closeout.mjs judge  --plan <plan.md> [--report-file F] [--audit F]
-// Exit: report 0 · judge 0 (advisory) · 2 usage.
+//                                   [--model-settle]
+// Exit: report 0 · judge 0 (pass) / 1 (findings) / 2 usage.
+// Default judge = mechanical section parsing (deterministic, zero network);
+// --model-settle re-enables the typesafe ask path (scripts/judge.mjs).
 
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ask } from "./judge.mjs";
 import { renderDiagram } from "./open-diagram-render.mjs";
 import { decideOutputPolicy } from "./output-policy.mjs";
 
@@ -52,6 +54,7 @@ export function parseArgs(argv) {
     diagram: false,
     reportFile: null,
     audit: null,
+    modelSettle: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -65,6 +68,7 @@ export function parseArgs(argv) {
     else if (a === "--diagram") o.diagram = true;
     else if (a === "--report-file") o.reportFile = argv[++i];
     else if (a === "--audit") o.audit = argv[++i];
+    else if (a === "--model-settle") o.modelSettle = true;
     else return { error: `unknown argument: ${a}` };
   }
   if (!o.cmd) return { error: "subcommand required: report | judge" };
@@ -305,19 +309,75 @@ export const settleQuestions = [
   },
 ];
 
+const SETTLE_SECTIONS = ["Shipped", "Deviations", "Discoveries", "Deferred", "Watch", "Next moves"];
+const PLAN_MARKER_TAGS = [
+  ["DEVIATION", "Deviations"],
+  ["DISCOVERY", "Discoveries"],
+  ["DEFERRED", "Deferred"],
+];
+const slug = (name) => name.toLowerCase().replace(/\s+/g, "-");
+
+/** Split report text into `### <Section>` bodies; line-based and order-stable. */
+export function parseReportSections(reportText) {
+  const sections = new Map();
+  let current = null;
+  for (const line of stripDiagramArtifact(reportText).split("\n")) {
+    const h = /^###\s+(.+?)\s*$/.exec(line);
+    if (h) {
+      current = h[1];
+      sections.set(current, []);
+      continue;
+    }
+    if (/^##\s+/.test(line)) {
+      current = null;
+      continue;
+    }
+    if (current) sections.get(current).push(line);
+  }
+  return sections;
+}
+
+/**
+ * @cc [label:closeout-judge] deterministic-default-settle
+ * The default `closeout.mjs judge` path derives findings mechanically from the
+ * report's own sections and the plan's Execution Notes markers: no network,
+ * no ask import, and byte-identical verdict JSON for identical input.
+ */
+export function mechanicalSettle(reportText, planText = "") {
+  const sections = parseReportSections(reportText);
+  const findings = [];
+  for (const name of SETTLE_SECTIONS) {
+    const body = sections.get(name);
+    if (!body) findings.push(`${slug(name)}: section missing from report`);
+    else if (!body.some((l) => l.trim())) findings.push(`${slug(name)}: section empty`);
+  }
+  const notesStart = planText.indexOf("## Execution Notes");
+  const notes = notesStart >= 0 ? planText.slice(notesStart) : "";
+  for (const [tag, sectionName] of PLAN_MARKER_TAGS) {
+    for (const promised of marker(notes, tag)) {
+      const body = sections.get(sectionName) ?? [];
+      if (!body.some((l) => l.includes(promised))) {
+        findings.push(`${slug(sectionName)}-marker-absent: plan ${tag} not reported — ${promised}`);
+      }
+    }
+  }
+  return { status: findings.length ? "findings" : "pass", findings };
+}
+
 /**
  * @cc [label:closeout-judge] report-text-only-input
  * The settle judge receives canonical report text only, once: artifact paths,
  * alt text and renderer metrics never enter the five settle questions.
  */
-export async function settleJudge(reportText, { ask: askFn = ask, audit } = {}) {
+export async function settleJudge(reportText, { ask: askFn, audit } = {}) {
+  const askFnResolved = askFn ?? (await import("./judge.mjs")).ask;
   const text = stripDiagramArtifact(reportText).slice(0, 4000);
   const questions = settleQuestions.map((q) => ({
     id: q.id,
     question: `${q.question}\n\nREPORT:\n${text}`,
     schema: q.schema,
   }));
-  const r = await askFn({ questions, auditFile: audit });
+  const r = await askFnResolved({ questions, auditFile: audit });
   if (!r || r.skipped) {
     return { status: "skipped", reason: "judge unavailable (NO-JUDGE degradation)", findings: [] };
   }
@@ -332,7 +392,12 @@ export async function settleJudge(reportText, { ask: askFn = ask, audit } = {}) 
   return { status: findings.length ? "findings" : "pass", findings, answers: rows };
 }
 
-export async function main(argv, { ask: askFn = ask, policy = decideOutputPolicy, renderer = renderDiagram } = {}) {
+/**
+ * @cc [label:closeout-judge] model-ask-behind-flag
+ * The typesafe ask path runs only behind --model-settle; the default judge
+ * path never imports scripts/judge.mjs and never opens a network call.
+ */
+export async function main(argv, { ask: askFn = null, policy = decideOutputPolicy, renderer = renderDiagram } = {}) {
   const { opts, error } = parseArgs(argv);
   if (error) {
     console.error(`usage error: ${error}`);
@@ -358,10 +423,19 @@ export async function main(argv, { ask: askFn = ask, policy = decideOutputPolicy
   }
   if (opts.cmd === "judge") {
     const reportText = opts.reportFile ? fs.readFileSync(opts.reportFile, "utf8") : renderReport(g);
-    const s = await settleJudge(reportText, { ask: askFn, ...(opts.audit ? { audit: opts.audit } : {}) });
-    console.log(`settle judge: ${s.status}${s.reason ? ` — ${s.reason}` : ""}`);
+    if (opts.modelSettle) {
+      const s = await settleJudge(reportText, { ask: askFn, ...(opts.audit ? { audit: opts.audit } : {}) });
+      console.log(`settle judge: ${s.status}${s.reason ? ` — ${s.reason}` : ""}`);
+      for (const f of s.findings) console.log(`FINDING: ${f}`);
+      return s.findings.length ? 1 : 0;
+    }
+    const planText = fs.readFileSync(opts.plan, "utf8");
+    const s = mechanicalSettle(reportText, planText);
+    const verdict = { judge: "mechanical", planId: g.planId, status: s.status, findings: s.findings };
+    console.log(`settle judge: mechanical ${s.status}`);
+    console.log(`VERDICT: ${JSON.stringify(verdict)}`);
     for (const f of s.findings) console.log(`FINDING: ${f}`);
-    return 0;
+    return s.findings.length ? 1 : 0;
   }
   return 2;
 }
