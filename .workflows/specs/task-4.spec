@@ -23,6 +23,7 @@ Replace the per-plan hardcoded allowlist blocks with one derived registry: a pat
 - scripts/declared-surfaces.ts
 - tests/final-integration.test.ts
 - tests/declared-surfaces.test.ts
+- tests/ship-gates.test.ts (snapshot re-pin ONLY: swap the six allowlist lines to the registry-driven body; all other snapshot lines and assertions byte-identical)
 
 ### Forbidden
 - .workflows/plan.md

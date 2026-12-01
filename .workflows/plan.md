@@ -175,5 +175,7 @@ Docs impact:
 - Follow-up (round-2 non-blocking): parallel-wave shape batches a reviewer pre-merge (dispatch-shapes:128-166) and stale shape-name refs at :186/:314 — fold into TASK 2 or a later touch of that file.
 - Adjudication TASK 2: T1 round-2 non-blocking observations folded in (dispatch-shapes :186/:314 stale refs + parallel-wave pre-merge reviewer exemption note; prompts/next.md:21 default wording) — one fix batch, reviewed once with T2.
   context: no durable concept change; doctrine consistency.
+- Adjudication TASK 4: tests/ship-gates.test.ts granted (snapshot re-pin only) — its embedded byte-snapshot pinned the six allowlist lines this task deletes; swap-only, assertions untouched; disclosed as the plan-089 pin class retirement.
+  context: no durable concept change; pin supersession.
 ## Execution Notes
 - No execution yet. Success metrics at review: rounds per task ≤ 1 fix round (measured from review files); zero stale-worktree false FAILs (reviewers dispatched post-merge only); adjudication rounds for path allowlists → 0 after TASK 4; hardcoded numeric budget constants in the three files → 0 after TASK 3; /review invoked once, at integration level.
