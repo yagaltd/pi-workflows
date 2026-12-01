@@ -104,7 +104,7 @@ Docs impact:
 - **Wave**: 2
 - **Depends On**: TASK 1
 - **Contract**: .workflows/specs/task-2.spec
-- **Allowed**: scripts/docs-lint-baseline.json; README.md; docs/architecture.md; tests/docs-debt.test.ts
+- **Allowed**: scripts/docs-lint-baseline.json; README.md; docs/architecture.md; tests/docs-debt.test.ts; agents/dispatch-shapes.md + prompts/next.md (adjudicated: T1 round-2 follow-up touch-ups only — stale shape-name refs, parallel-wave reviewer exemption, next.md default wording)
 - **Bottleneck**: ⚪ STANDARD
 - **Testing strategy**: example-based
 - **Flags**: `tdd:`
@@ -171,5 +171,7 @@ Docs impact:
 - DEC ledger: no new DEC — the diet codifies existing owner instructions (090 abort reason) into the doctrine files; no ADR contradiction.
 
 - Follow-up (round-2 non-blocking): parallel-wave shape batches a reviewer pre-merge (dispatch-shapes:128-166) and stale shape-name refs at :186/:314 — fold into TASK 2 or a later touch of that file.
+- Adjudication TASK 2: T1 round-2 non-blocking observations folded in (dispatch-shapes :186/:314 stale refs + parallel-wave pre-merge reviewer exemption note; prompts/next.md:21 default wording) — one fix batch, reviewed once with T2.
+  context: no durable concept change; doctrine consistency.
 ## Execution Notes
 - No execution yet. Success metrics at review: rounds per task ≤ 1 fix round (measured from review files); zero stale-worktree false FAILs (reviewers dispatched post-merge only); adjudication rounds for path allowlists → 0 after TASK 4; hardcoded numeric budget constants in the three files → 0 after TASK 3; /review invoked once, at integration level.
