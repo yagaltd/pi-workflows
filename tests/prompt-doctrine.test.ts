@@ -1924,11 +1924,12 @@ describe("prompt doctrine — Rust structural gate (TASK 1, plan 20261124-081)",
       ".deslop-please.allow",
     ];
     // Later plans own these launcher tasks: 084 TASK 2 added design-matrix,
-    // 085 TASK 2 added bench-workflow-loop. Every other .mise/tasks/ path
-    // stays forbidden for the older boundary pin.
+    // 085 TASK 2 added bench-workflow-loop, 089 TASK 1 added ship-check.
+    // Every other .mise/tasks/ path stays forbidden for the older boundary pin.
     const newerTasks = new Set([
       ".mise/tasks/design-matrix",
       ".mise/tasks/bench-workflow-loop",
+      ".mise/tasks/ship-check",
     ]);
     expect(
       changed.filter(
