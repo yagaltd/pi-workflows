@@ -126,4 +126,6 @@ Docs impact:
 - Adjudication TASK 1: tests/final-integration.test.ts granted for the plan-083 guard allowlist entry covering the declared fixtures/evals/packs scrub (same pin-repair pattern as plans 085-087).
   context: no durable concept change; portability + scrub only.
 ## Execution Notes
-- No execution yet; Tier 2 starts only after this plan ships and the owner gives the explicit go.
+- TASK 1 adjudications (recorded): `tests/final-integration.test.ts` granted for both plan-083 guard allowlists covering the declared fixtures scrub; spec Allowed widened with `.workflows/plan.md`, `.workflows/specs/`, `.workflows/reviews/judge-20261201-088.md` for orchestrator amendments (moved out of Forbidden); task-2 Allowed widened identically; DEC-011 references removed from the plan (decisions check CLEAN); test oracle strengthened to the non-trailing-slash form plus the bare `home/<user>` form.
+  context: no durable concept change; portability + scrub only.
+- Tier 2 starts only after this plan ships and the owner gives the explicit go.

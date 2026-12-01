@@ -16,6 +16,8 @@ import { renderDiagram } from "../scripts/open-diagram-render.mjs";
 const ROOT = path.resolve(import.meta.dir, "..");
 /** Absolute personal home path — the user name is the only variable part. */
 const HOME_PATH = /\/home\/[A-Za-z0-9._-]+/;
+// Slashless form: a bare `home/<user>` token evades the leading-slash oracle.
+const HOME_BARE = /(^|[^A-Za-z0-9._-])home\/[A-Za-z0-9._-]+/;
 const CLI_SUFFIX = path.join(".local", "share", "open-diagram", "venv", "bin", "open-diagram");
 const RENDER_SCRIPT = "scripts/open-diagram-render.mjs";
 const BENCH_SCRIPT = "scripts/bench-worktree-backend.sh";
@@ -42,7 +44,8 @@ function trackedFiles(): string[] {
 function personalPathOffenders(files: string[]): string[] {
   return files.filter((rel) => {
     try {
-      return HOME_PATH.test(read(rel));
+      const s = read(rel);
+      return HOME_PATH.test(s) || HOME_BARE.test(s);
     } catch {
       return false; // deleted-but-tracked carries no content to scan
     }

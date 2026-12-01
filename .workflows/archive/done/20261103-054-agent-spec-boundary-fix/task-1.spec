@@ -40,7 +40,7 @@ Scenario: deep non-Cargo repo gets repo-relative changes
   Test: normalize_change_paths repo-relative after root detection
   Given absolute changed paths under the detected root
   When normalize_change_paths runs
-  Then results are root-relative (no  home/<user>prefix)
+  Then results are root-relative (no personal home prefix)
 
 Scenario: decorated bullet extracts backtick pattern
   Test: decorated bullet → clean pattern

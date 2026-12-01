@@ -11,7 +11,7 @@ Make the path rule durable: a drift-gate section that fails on personal paths an
 
 ## Decisions
 
-- `scripts/check-drift.sh` gains numbered section 14 "path hygiene": `git grep -nE '/home/[A-Za-z0-9._-]+'` over tracked files (no trailing-slash requirement, so a bare personal path is caught too); any hit fails with file:line evidence.
+- `scripts/check-drift.sh` gains numbered section 14 "path hygiene": `git grep -nE '/home/[A-Za-z0-9._-]+|(^|[^A-Za-z0-9._-])home/[A-Za-z0-9._-]+'` over tracked files — leading-slash form plus slashless `home/<user>` form, no trailing-slash requirement; any hit fails with file:line evidence.
 - `AGENTS.md` CORE gains one line: the gate merges subagent branches with `--squash`, uses `yagaltd <referryaga@gmail.com>` for human commits, and never commits personal home-directory paths — keeping AGENTS.md at or under 60 lines.
 - The hygiene test constructs its seeded path at runtime from fragments so no tracked file carries a contiguous literal.
 - `tests/history-hygiene.test.ts` pins: section 14 exists and passes on this tree; a temp copy whose file carries a seeded personal home path makes check-drift fail; AGENTS.md carries the squash/identity/path policy line.

@@ -14,6 +14,7 @@ Remove personal machine paths from tracked content and make the two hard-coded s
 - `scripts/open-diagram-render.mjs` resolves `OPEN_DIAGRAM_CLI` from `process.env.OPEN_DIAGRAM_CLI`, falling back to `homedir()` + `.local/share/open-diagram/venv/bin/open-diagram`; no literal absolute home path remains.
 - `tests/open-diagram-render.test.ts` asserts the resolved default suffix and env-override behavior, never a personal path literal.
 - `scripts/bench-worktree-backend.sh` defaults `LAYERFS_CHECKOUT` to `$HOME/Documents/vibe/layerfs`, still overridable by env.
+- The scrub also removes slashless `home/<user>` mentions, and the test asserts both the leading-slash and the bare-form patterns find zero tracked files.
 - Personal home-path literals are replaced with `<HOME>` in fixtures/evals/packs, tests/intake/README.md, .workflows/LOG.md, .workflows/reviews/layerfs-bench.md, and every file under .workflows/archive/**.
 - A new `tests/portable-paths.test.ts` pins: zero tracked file contains a personal home-directory path, both scripts are env/portable, and no test pins a personal path literal.
 
