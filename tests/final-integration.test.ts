@@ -382,6 +382,9 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       // timeout 10s -> 60s + honest advisory; no README claim depends on it.
       "extensions/index.ts",
       "tests/extension.test.ts",
+      // Out-of-plan foreign work (disclosed, batched with v0.15.31): consumer-
+      // repo root resolution + spec-authoring exemption.
+      "scripts/check-archive.sh",
       // Plan 20261201-088 declared surfaces (portable paths + scrub).
       "fixtures/evals/packs/boundary-violation-attempt.json",
       "fixtures/evals/packs/budget-blowout.json",

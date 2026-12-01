@@ -26,7 +26,11 @@
 
 set -uo pipefail
 
-root="$(cd "$(dirname "$0")/.." && pwd)"
+# Resolve the repo under review from the caller's cwd first (consumer repos
+# run this through wf.sh from their own root); fall back to the script's own
+# repo when invoked outside any git tree.
+root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+[ -n "$root" ] || root="$(cd "$(dirname "$0")/.." && pwd)"
 FAIL=0
 err() { echo "CHECK-ARCHIVE: $1" >&2; FAIL=1; }
 ok()  { echo "ok:   $1"; }

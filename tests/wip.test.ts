@@ -140,6 +140,30 @@ describe("wip state CLI", () => {
     expect(state.verified_files).toEqual([]);
   });
 
+  test("test_wip_start_rejects_bare_positional_scope_paths", () => {
+    const repo = fixtureRepo();
+    // Footgun from plan 20261201-002 review: `--scope a b c` silently kept
+    // only `a` (b/c became positionals).
+    const result = wip([
+      "start",
+      "--repo",
+      repo,
+      "--id",
+      BATCH,
+      "--kind",
+      "plan-ship",
+      "--root-cause",
+      "fixture",
+      "--scope",
+      "src/a.ts",
+      "tests/a.test.ts",
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(`${result.stdout}${result.stderr}`).toContain("unexpected positional");
+    expect(`${result.stdout}${result.stderr}`).toContain("--scope");
+    expect(fs.existsSync(statePath(repo, BATCH))).toBe(false);
+  });
+
   test("test_wip_status_reports_active_batch", () => {
     const repo = fixtureRepo();
     writeState(repo, BATCH);

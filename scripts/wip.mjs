@@ -396,6 +396,13 @@ function main() {
 
   switch (command) {
     case "start": {
+      // A bare path after --scope lands here (parseArgs takes exactly one
+      // value per flag): reject loudly instead of shipping a 1-entry scope.
+      if (opts.positionals.length) {
+        fail(
+          `unexpected positional argument(s): ${opts.positionals.join(" ")} — repeat --scope once per path`,
+        );
+      }
       const id = opts.id;
       if (!parseBatchId(id)) fail("wip start requires --id \"<plan>/<task-ids>\"");
       if (fs.existsSync(statePath(repo, id))) fail(`WIP batch ${id} already exists`);

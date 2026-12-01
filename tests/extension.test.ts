@@ -978,6 +978,12 @@ describe("autoGate (injected fakes)", () => {
     expect(
       autoGate({ file: ".workflows/plan.md", plan: AUTO_PLAN, stageSpec: stage, run }),
     ).toEqual({ action: "inert" });
+    // Spec-authoring writes are plan metadata: Phase 5 lints them
+    // (agent-spec lifecycle + spec-selectors), the boundary chain must not
+    // deadlock the fan-out once any spec exists (no task claims spec paths).
+    expect(
+      autoGate({ file: ".workflows/specs/task-2.spec", plan: AUTO_PLAN, stageSpec: stage, run }),
+    ).toEqual({ action: "inert" });
   });
 
   test("matched file runs the ordered chain with exact argv", () => {

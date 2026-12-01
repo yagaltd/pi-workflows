@@ -1251,6 +1251,14 @@ export function autoGate(input: AutoGateInput): AutoGateDecision {
   // Docs exemption: *.md writes never trigger the chain (the doc-drift gate
   // owns docs enforcement); .md under the spec dirs stays gated.
   if (file.endsWith(".md") && !file.startsWith(".workflows/specs/")) return { action: "inert" };
+  // Spec-authoring exemption: .workflows/specs/*.spec are plan metadata like
+  // plan.md (already inert via the .md rule) — Phase 5 adjudicates them with
+  // `agent-spec lifecycle` parse-lint + `spec-selectors` and the reviewer
+  // gate, not the write-time boundary chain. Without this, the unmatched-file
+  // probe blocks every subsequent spec write: no task claims spec paths, so
+  // all probes reject a change that IS the boundary authority (regression:
+  // spec fan-out deadlocked once any spec existed).
+  if (/^\.workflows\/specs\/[^/]+\.spec$/.test(file)) return { action: "inert" };
   const tasks = parsePlan(input.plan);
   if (tasks.length === 0) return { action: "inert" };
 
