@@ -1035,10 +1035,19 @@ const readBaseline = (rev: string) => {
     const current = JSON.parse(
       fs.readFileSync("scripts/docs-lint-baseline.json", "utf8"),
     ) as typeof baseline;
+    // Justified raises ride the snapshot: scripts/docs-lint-raises.json pins
+    // budget + plan + justification per bucket, so every leg built on this
+    // ref (per-file monotone, totals, regen-determinism) sees one truth.
+    const raises = JSON.parse(
+      fs.readFileSync("scripts/docs-lint-raises.json", "utf8"),
+    ) as Record<string, Record<string, { budget: number }>>;
     for (const [name, section] of Object.entries(baseline.sections)) {
       const files = { ...section.files };
       for (const [file, budget] of Object.entries(current.sections[name]?.files ?? {})) {
         if (!(file in files)) files[file] = budget;
+      }
+      for (const [file, entry] of Object.entries(raises[name] ?? {})) {
+        files[file] = Math.max(Number(files[file] ?? 0), entry.budget);
       }
       baseline.sections[name] = {
         total: Object.values(files).reduce((sum, n) => sum + Number(n), 0),
@@ -1933,6 +1942,7 @@ describe("prompt doctrine — Rust structural gate (TASK 1, plan 20261124-081)",
       ".mise/tasks/design-matrix",
       ".mise/tasks/bench-workflow-loop",
       ".mise/tasks/ship-check",
+      ".mise/tasks/bench-gates",
     ]);
     expect(
       changed.filter(
