@@ -318,7 +318,7 @@ describe("closeout (plan 20261025-028)", () => {
     fs.writeFileSync(reportFile, report);
     calls.length = 0;
     const run = await captureLog(() =>
-      main(["judge", "--plan", planPath, "--report-file", reportFile], { ask: askStub })
+      main(["judge", "--plan", planPath, "--report-file", reportFile, "--model-settle"], { ask: askStub })
     );
     expect(run.code).toBe(0);
     expect(calls.length).toBe(1);
