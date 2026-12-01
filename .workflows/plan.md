@@ -111,7 +111,8 @@ Docs impact:
 - **tdd**: true
 - **What**: regenerate the baseline through the gate (`bash scripts/docs-lint.sh --write-baseline`, never hand-edit) so it is current (343→342 class fix); README Gates gains the `mise run bench-gates` line and the mechanical-settle default note; architecture gate-chain sentence gains derived-pins/task-scoped-checks wording; new tests/docs-debt.test.ts pins: baseline byte-identity (regen == committed), both README/architecture mentions present, all budgets within the regenerated baseline.
 - **Verify**: `bun test tests/docs-debt.test.ts && mise exec -- bash scripts/docs-lint.sh && bash scripts/check-drift.sh`
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
+  context: baseline regenerated through the gate; README/architecture document bench-gates + mechanical settle; T1 touch-ups landed.
 
 ### TASK 3 (Tier B 🔴 BLOCKING): Derived numeric pins (re-homed)
 - **Agent**: worker
