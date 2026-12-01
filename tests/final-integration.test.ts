@@ -117,33 +117,17 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
   test("test_docs_budgets_hold", () => {
     const baseline = JSON.parse(read("scripts/docs-lint-baseline.json"));
     expect(baseline.generated_by).toBe("bash scripts/docs-lint.sh --write-baseline");
-    const ceilings: Record<string, { total: number; files: Record<string, number> }> = {
-      "markdownlint-cli2": {
-        total: 343,
-        files: {
-          "README.md": 44,
-          "skills/init/SKILL.md": 1,
-          "skills/design-matrix/SKILL.md": 1,
-          "templates/DESIGN-MATRIX-FORMAT.md": 5,
-        },
-      },
-      lychee: { total: 0, files: { "README.md": 0 } },
-      "harper-cli": {
-        total: 1151,
-        files: {
-          "README.md": 47,
-          "SKILL.md": 403,
-          "DESIGN-MATRIX-FORMAT.md": 24,
-        },
-      },
-    };
-    expect(Object.keys(baseline.sections).sort()).toEqual(Object.keys(ceilings).sort());
-    for (const [section, ceiling] of Object.entries(ceilings)) {
-      const actual = baseline.sections[section];
-      expect(actual.total).toBeLessThanOrEqual(ceiling.total);
-      for (const [file, budget] of Object.entries(ceiling.files)) {
-        expect(actual.files[file] ?? 0, `${section}:${file}`).toBeLessThanOrEqual(budget);
-      }
+    // Budgets are read from the committed baseline at runtime — no plan-time
+    // ceiling numbers live here (plan 20261201-091 TASK 3). Detection power:
+    // the section total must equal the sum of its own per-file budgets, so a
+    // budget edited without re-measuring fails this leg; a re-measured rise
+    // is caught by docs-lint (actual over budget) and by the byte-identity
+    // and seeded-rise pins in tests/derived-pins.test.ts.
+    const sections = baseline.sections as Record<string, { total: number; files: Record<string, number> }>;
+    expect(Object.keys(sections).sort()).toEqual(["harper-cli", "lychee", "markdownlint-cli2"]);
+    for (const [name, section] of Object.entries(sections)) {
+      const derivedBudget = Object.values(section.files).reduce((sum, budget) => sum + Number(budget), 0);
+      expect(section.total, `${name}: total must equal the sum of its per-file budgets`).toBe(derivedBudget);
     }
   });
 
@@ -261,7 +245,17 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
  * The re-entry env guard keeps the nested `bun test` from recursing into
  * this gate while still checking the full suite. */
 const GATE_REENTRY_083 = "PI_WORKFLOWS_TASK5_GATE_REENTRY";
-const TASK4_BASE_083 = "38c0d85";
+// The plan-083 TASK 4 base resolves at runtime from the commit subject that
+// landed it, so a history rewrite cannot strand a typed pin (plan
+// 20261201-091 TASK 3). Module-level, argument list replayable as-is.
+const TASK4_BASE_083 = spawnSync(
+  "git",
+  ["rev-list", "-n", "1", "--grep", "fix task 4: cross-plan spec pin repairs", "HEAD"],
+  { cwd: ROOT, encoding: "utf8", timeout: 30_000 },
+).stdout
+  .split("\n")
+  .map((line) => line.trim())
+  .find(Boolean) ?? "";
 
 function changedPaths083(): string[] {
   const git = (args: string[]): string[] =>

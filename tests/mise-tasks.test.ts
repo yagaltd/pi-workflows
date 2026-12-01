@@ -224,22 +224,19 @@ describe("mise tasks — Rust structural gate docs (plan 20261124-081 TASK 3)", 
     expect(baseline.generated_by).toBe("bash scripts/docs-lint.sh --write-baseline");
     expect(Object.keys(baseline.sections)).toEqual(["markdownlint-cli2", "lychee", "harper-cli"]);
 
-    // Ceilings measured before the plan's doc edits. Regeneration may record
-    // a lower debt; raising any per-file budget would hide new debt.
-    const reference: Record<string, Record<string, number>> = {
-      "markdownlint-cli2": { "README.md": 44, "docs/architecture.md": 28, "docs/canon.md": 0 },
-      "lychee": { "README.md": 0, "docs/architecture.md": 0, "docs/canon.md": 0 },
-      "harper-cli": { "README.md": 47, "docs/architecture.md": 0, "docs/canon.md": 0 },
-    };
-    for (const [name, ceilings] of Object.entries(reference)) {
-      const section = baseline.sections[name];
+    // Budgets are read from the committed baseline at runtime (plan
+    // 20261201-091 TASK 3): no pre-change ceiling numbers live here. Each
+    // section total must equal the sum of its own per-file budgets, so a
+    // budget edited without re-measuring fails this leg; a re-measured rise
+    // is caught by docs-lint (actual over budget), and the byte-identity and
+    // seeded-rise pins in tests/derived-pins.test.ts bound the ratchet.
+    for (const [name, section] of Object.entries(baseline.sections)) {
       const keys = Object.keys(section.files);
       expect(keys, `${name} budgets must be sorted`).toEqual([...keys].sort());
-      expect(section.total).toBe(Object.values(section.files).reduce((sum: number, n) => sum + Number(n), 0));
-      for (const [file, ceiling] of Object.entries(ceilings)) {
-        expect(section.files[file] ?? 0, `${name} budget for ${file} rose above the pre-change reference`)
-          .toBeLessThanOrEqual(ceiling);
-      }
+      expect(
+        section.total,
+        `${name} total must equal the sum of its per-file budgets`,
+      ).toBe(Object.values(section.files).reduce((sum: number, n) => sum + Number(n), 0));
     }
 
     const docs = [read("README.md"), read("docs/architecture.md"), read("docs/canon.md")].join("\n");

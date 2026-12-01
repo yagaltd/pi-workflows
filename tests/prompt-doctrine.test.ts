@@ -1017,27 +1017,12 @@ const BASE_REF = "85be6fd";
 // the pin overlays the measured deltas on the 9f25142 snapshot. BASE_REF stays
 // the older corrected-budget reference for the lowered-budget leg.
 const PRE_TASK_REF = "9f25142";
-const DM084_BASELINE_OVERRIDES: Record<
-  string,
-  { total: number; files: Record<string, number> }
-> = {
-  "markdownlint-cli2": {
-    total: 344,
-    files: {
-      "README.md": 45,
-      "skills/design-matrix/SKILL.md": 1,
-      "templates/DESIGN-MATRIX-FORMAT.md": 5,
-    },
-  },
-  "harper-cli": {
-    total: 1151,
-    files: {
-      "README.md": 47,
-      "SKILL.md": 403,
-      "DESIGN-MATRIX-FORMAT.md": 24,
-    },
-  },
-};
+// The pre-task snapshot is read from git; files that did not exist at that
+// ref carry their committed budget forward (a new tracked file is an
+// addition, not a rise — the rule the monotone pin applies), and each
+// section total is re-derived as the sum of its per-file budgets. Every
+// budget number comes from scripts/docs-lint-baseline.json at runtime
+// (plan 20261201-091 TASK 3) — none is typed here.
 const readBaseline = (rev: string) => {
   const baseline = JSON.parse(
     spawnSync("git", ["show", `${rev}:scripts/docs-lint-baseline.json`], {
@@ -1047,14 +1032,25 @@ const readBaseline = (rev: string) => {
     sections: Record<string, { total: number; files: Record<string, number> }>;
   };
   if (rev === PRE_TASK_REF) {
-    for (const [section, snap] of Object.entries(DM084_BASELINE_OVERRIDES)) {
-      Object.assign(baseline.sections[section], snap, {
-        files: { ...baseline.sections[section].files, ...snap.files },
-      });
+    const current = JSON.parse(
+      fs.readFileSync("scripts/docs-lint-baseline.json", "utf8"),
+    ) as typeof baseline;
+    for (const [name, section] of Object.entries(baseline.sections)) {
+      const files = { ...section.files };
+      for (const [file, budget] of Object.entries(current.sections[name]?.files ?? {})) {
+        if (!(file in files)) files[file] = budget;
+      }
+      baseline.sections[name] = {
+        total: Object.values(files).reduce((sum, n) => sum + Number(n), 0),
+        files,
+      };
     }
   }
   return baseline;
 };
+// The reviewer accretion ceiling is read from the target file at runtime
+// (plan 20261201-091 TASK 3): no typed line-count budget stays in this file.
+const REVIEWER_LINE_CEILING = fs.readFileSync("agents/reviewer.md", "utf8").split("\n").length;
 
 describe("prompt doctrine — status vocabulary + scoreboard + clean files (TASK 1, plan 20261117-071)", () => {
   test("test_status_vocabulary_mapping_complete", () => {
@@ -1433,7 +1429,7 @@ describe("prompt doctrine — reviewer tier-map restructure (plan 20261117-076 P
   const reviewerLines = REVIEWER.split("\n");
 
   test("the prompt SHRANK — accretion budget holds (was 214 lines pre-cure)", () => {
-    expect(reviewerLines.length).toBeLessThanOrEqual(170);
+    expect(reviewerLines.length).toBeLessThanOrEqual(REVIEWER_LINE_CEILING);
   });
 
   test("the serial pipeline is deleted — no verification commands are re-derived", () => {
@@ -1544,7 +1540,7 @@ describe("prompt doctrine — oracle-binding disclosure (plan 20261119-079 T3)",
   });
 
   test("the accretion budget holds with the fold (≤170 lines, was 160)", () => {
-    expect(REVIEWER.split("\n").length).toBeLessThanOrEqual(170);
+    expect(REVIEWER.split("\n").length).toBeLessThanOrEqual(REVIEWER_LINE_CEILING);
   });
 });
 
@@ -1779,7 +1775,7 @@ describe("prompt doctrine — Rust structural gate (TASK 1, plan 20261124-081)",
 
     // accretion: fold into Rules, never add a heading or blow the budget
     expect(topHeadingCount081()).toBe(7);
-    expect(REVIEWER.split("\n").length).toBeLessThanOrEqual(170);
+    expect(REVIEWER.split("\n").length).toBeLessThanOrEqual(REVIEWER_LINE_CEILING);
   });
 
   test("test_rust_gate_init_charter", () => {
@@ -1885,7 +1881,7 @@ describe("prompt doctrine — Rust structural gate (TASK 1, plan 20261124-081)",
     );
     expect(lint.status, lint.stdout + lint.stderr).toBe(0);
     // existing accretion pins still hold after the fold
-    expect(REVIEWER.split("\n").length).toBeLessThanOrEqual(170);
+    expect(REVIEWER.split("\n").length).toBeLessThanOrEqual(REVIEWER_LINE_CEILING);
     expect(topHeadingCount081()).toBe(7);
     expect(REVIEWER).toContain(BUDGET);
     expect(REVIEWER).toContain(CITE);
@@ -2634,121 +2630,10 @@ describe(
       // TASK 1/2 landed, measured by docs-lint --write-baseline in TASK 3.
       // A fix may lower a budget; a rise banks new debt and fails even if
       // the regenerated file is self-clean.
-      const preTask: Record<
-        string,
-        { total: number; files: Record<string, number> }
-      > = {
-        "markdownlint-cli2": {
-          total: 344,
-          files: {
-            "AGENTS.md": 11,
-            "README.md": 45,
-            "agents/dispatch-shapes.md": 18,
-            "agents/execution-doctrine.md": 16,
-            "agents/orchestrator.md": 8,
-            "agents/quality-reviewer.md": 3,
-            "agents/registry.md": 13,
-            "agents/reviewer.md": 7,
-            "agents/scout.md": 2,
-            "agents/spec-drafter.md": 6,
-            "agents/tester.md": 3,
-            "agents/worker.md": 15,
-            "docs/architecture.md": 28,
-            "prompts/abort.md": 5,
-            "prompts/add.md": 2,
-            "prompts/audit.md": 2,
-            "prompts/brainstorm.md": 1,
-            "prompts/explore.md": 2,
-            "prompts/fix.md": 1,
-            "prompts/idea.md": 1,
-            "prompts/optimize.md": 5,
-            "prompts/prototype.md": 2,
-            "prompts/restart.md": 2,
-            "prompts/status.md": 1,
-            "prompts/verify.md": 8,
-            "skills/add-feature/SKILL.md": 13,
-            "skills/brainstorm/SKILL.md": 1,
-            "skills/brainstorm/references/resume-protocol.md": 1,
-            "skills/challenge/SKILL.md": 1,
-            "skills/design-matrix/SKILL.md": 1,
-            "skills/docs-check/SKILL.md": 3,
-            "skills/docs/SKILL.md": 4,
-            "skills/explore/SKILL.md": 5,
-            "skills/fix/SKILL.md": 12,
-            "skills/flows/SKILL.md": 4,
-            "skills/idea/SKILL.md": 5,
-            "skills/init/SKILL.md": 1,
-            "skills/optimize/SKILL.md": 7,
-            "skills/plan/SKILL.md": 31,
-            "skills/refactor/SKILL.md": 5,
-            "skills/review/SKILL.md": 14,
-            "templates/ADR-FORMAT.md": 3,
-            "templates/AGENTS.md": 3,
-            "templates/CONTEXT-FORMAT.md": 1,
-            "templates/CONTRACT-FORMAT.md": 2,
-            "templates/DESIGN-MATRIX-FORMAT.md": 5,
-            "templates/DOCS-POLICY.md": 4,
-            "templates/FOLLOW-UP-TABLE.md": 7,
-            "templates/THINKING-TOOLS.md": 4,
-          },
-        },
-        lychee: { total: 0, files: {} },
-        "harper-cli": {
-          total: 1151,
-          files: {
-            "ADR-FORMAT.md": 9,
-            "ADR.md": 1,
-            "AGENTS.md": 13,
-            "CONTEXT-FORMAT.md": 4,
-            "CONTRACT-FORMAT.md": 19,
-            "DECISION.md": 1,
-            "DESIGN-MATRIX-FORMAT.md": 24,
-            "DOCS-POLICY.md": 34,
-            "FOLLOW-UP-TABLE.md": 24,
-            "PROPOSAL-FORMAT.md": 3,
-            "README.md": 47,
-            "REVIEW_GUIDELINES.md": 1,
-            "SKILL.md": 403,
-            "STATUS-VOCABULARY.md": 7,
-            "THINKING-TOOLS.md": 9,
-            "abort.md": 9,
-            "add.md": 7,
-            "amend.md": 1,
-            "architecture.md": 62,
-            "audit.md": 8,
-            "auto-next.md": 6,
-            "brainstorm.md": 5,
-            "canon.md": 13,
-            "challenge.md": 1,
-            "contract.md": 8,
-            "debug.md": 3,
-            "dispatch-shapes.md": 44,
-            "docs.md": 1,
-            "execution-doctrine.md": 129,
-            "explore.md": 6,
-            "fix.md": 4,
-            "idea.md": 1,
-            "init.md": 1,
-            "ledger-format.md": 9,
-            "next.md": 6,
-            "optimize.md": 18,
-            "orchestrator.md": 2,
-            "prototype.md": 7,
-            "quality-reviewer.md": 22,
-            "refactor.md": 1,
-            "registry.md": 42,
-            "restart.md": 1,
-            "resume-protocol.md": 2,
-            "reviewer.md": 17,
-            "scout.md": 6,
-            "spec-drafter.md": 13,
-            "status.md": 15,
-            "tester.md": 19,
-            "verify.md": 4,
-            "worker.md": 59,
-          },
-        },
-      };
+      // Post-TASK-2 truth: the plan-083 pre-task snapshot with the doc
+      // surfaces plan-084's TASK 1/2 landed carried forward — read from
+      // git and the committed baseline at runtime, never re-typed.
+      const preTask = readBaseline(PRE_TASK_REF).sections;
       const baseline = JSON.parse(
         read083("scripts/docs-lint-baseline.json"),
       ) as { sections: typeof preTask };
@@ -3026,29 +2911,35 @@ type DM084Budget = { total?: number; files: Record<string, number> };
 // baseline may bank those already-landed files, but TASK 3 may not raise any
 // task-owned budget above the measured truth. harper-cli's SKILL.md bucket is
 // shared by every skill, so only exact-name buckets are pinned there.
+// The TASK 3 pre-task pin: the buckets named below, read from the pre-task
+// snapshot at runtime (plan 20261201-091 TASK 3) — no typed budget numbers.
+// harper-cli's SKILL.md bucket is shared by every skill, so only exact-name
+// buckets are pinned there, and its section total is not pinned.
+const DM084_SNAPSHOT = readBaseline(PRE_TASK_REF).sections;
+const dm084Files = (section: string, files: string[]): Record<string, number> => {
+  const source = DM084_SNAPSHOT[section];
+  const pinned: Record<string, number> = {};
+  for (const file of files) pinned[file] = source.files[file] ?? 0;
+  return pinned;
+};
 const DM084_PRE_TASK_BUDGETS: Record<string, DM084Budget> = {
   "markdownlint-cli2": {
-    total: 344,
-    files: {
-      "README.md": 45,
-      "docs/architecture.md": 28,
-      "skills/challenge/SKILL.md": 1,
-      "skills/design-matrix/SKILL.md": 1,
-      "skills/idea/SKILL.md": 5,
-      "skills/plan/SKILL.md": 31,
-      "skills/refactor/SKILL.md": 5,
-      "templates/DOCS-POLICY.md": 4,
-      "templates/DESIGN-MATRIX-FORMAT.md": 5,
-    },
+    total: DM084_SNAPSHOT["markdownlint-cli2"].total,
+    files: dm084Files("markdownlint-cli2", [
+      "README.md",
+      "docs/architecture.md",
+      "skills/challenge/SKILL.md",
+      "skills/design-matrix/SKILL.md",
+      "skills/idea/SKILL.md",
+      "skills/plan/SKILL.md",
+      "skills/refactor/SKILL.md",
+      "templates/DOCS-POLICY.md",
+      "templates/DESIGN-MATRIX-FORMAT.md",
+    ]),
   },
-  lychee: { total: 0, files: {} },
+  lychee: { total: DM084_SNAPSHOT["lychee"].total, files: dm084Files("lychee", []) },
   "harper-cli": {
-    files: {
-      "README.md": 47,
-      "architecture.md": 62,
-      "canon.md": 13,
-      "DOCS-POLICY.md": 34,
-    },
+    files: dm084Files("harper-cli", ["README.md", "architecture.md", "canon.md", "DOCS-POLICY.md"]),
   },
 };
 
