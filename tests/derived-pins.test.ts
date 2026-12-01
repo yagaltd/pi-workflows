@@ -20,6 +20,18 @@ const TARGETS = [
   "tests/mise-tasks.test.ts",
 ] as const;
 
+// Post-split (plan 20261201-091 TASK 5): the entry file is a thin barrel —
+// its runtime reads and literals live in the era modules, so both legs scan
+// the barrel AND tests/doctrine/ so the split cannot hide a pin.
+const targetFiles = (rel: string): string[] => {
+  if (rel !== "tests/prompt-doctrine.test.ts") return [rel];
+  const dir = path.join(ROOT, "tests", "doctrine");
+  const mods = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => `tests/doctrine/${f}`)
+    : [];
+  return [rel, ...mods];
+};
+
 /* ── budget-shaped literal scanner ────────────────────────────────────────
  *
  * Definition (documented so legitimate numbers never false-positive): a
@@ -106,7 +118,7 @@ const runDocsLint = (cwd: string, ...args: string[]) =>
 
 describe("derived numeric pins (plan 20261201-090 TASK 3)", () => {
   test("test_no_bare_budget_constants", () => {
-    const hits = TARGETS.flatMap((rel) => budgetShaped(rel));
+    const hits = TARGETS.flatMap((rel) => targetFiles(rel).flatMap(budgetShaped));
     expect(
       hits.map((h) => `${h.file}:${h.line}: ${h.shape} → ${h.text}`),
       "budget/line-count/ceiling literals must be derived from scripts/docs-lint-baseline.json "
@@ -116,7 +128,8 @@ describe("derived numeric pins (plan 20261201-090 TASK 3)", () => {
     // Positive leg: every target still names the committed baseline inside a
     // read — deriving budgets by deleting the runtime source is not a fix.
     for (const rel of TARGETS) {
-      expect(read(rel), `${rel} must read ${BASELINE} at runtime`).toMatch(RUNTIME_BASELINE_READ);
+      const src = targetFiles(rel).map(read).join("\n");
+      expect(src, `${rel} (barrel + modules) must read ${BASELINE} at runtime`).toMatch(RUNTIME_BASELINE_READ);
     }
   });
 

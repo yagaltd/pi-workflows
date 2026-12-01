@@ -34,7 +34,9 @@ const CONDITIONED = /RED\/RISKY|no tester wave|⚪/;
 describe("lean flow doctrine (plan 20261201-091 TASK 1)", () => {
   test("test_tester_wave_conditional", () => {
     // (a) The TDD shape states the tier condition …
-    expect(SHAPES).toContain("tester wave applies to RED/RISKY tiers");
+    // harper de-lint reword (plan 091): "applies to" → "covers", and the
+    // tier phrase wraps across lines — match the concept, not the bytes.
+    expect(SHAPES).toMatch(/tester wave covers RED\/RISKY\s+tiers/);
     // … and the ⚪ path: the worker writes the spec's named selectors
     // red-first instead of dispatching a tester.
     expect(SHAPES).toContain(
@@ -59,8 +61,9 @@ describe("lean flow doctrine (plan 20261201-091 TASK 1)", () => {
       expect(src, name).toContain(
         "separate call after the worker branch merges",
       );
-      // … and the recorded-outputs rule.
-      expect(src, name).toContain("never re-run recorded outputs");
+      // … and the recorded-outputs rule (hyphen optional: harper de-lint
+      // reworded dispatch-shapes to "rerun", reviewer.md keeps "re-run").
+      expect(src, name).toMatch(/never re-?run recorded outputs/);
     }
   });
 
