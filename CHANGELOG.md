@@ -1,3 +1,8 @@
+## 2026-12-02 — v0.15.32: Loop diet + content-identity — plan 20261201-091 complete (five tasks)
+
+- plan 20261201-091: lean dispatch doctrine — tester wave only for RED/RISKY tiers (workers write spec-named selectors red-first on ⚪ tasks), reviewers dispatched post-merge in separate calls and never re-running recorded outputs, `/review` scoped to integration-level, three-rule check law (decision-traced, no repo-gate duplication, reviewer necessity read).
+- content-identity batch: 149 hardcoded budget/line/ceiling literals replaced by runtime reads from the committed baseline + file contents (byte-identity + seeded-rise guards keep detection); the per-plan allowlist blocks retired for a derived declaration registry (cold parse ~18ms); justified raises live in `scripts/docs-lint-raises.json` (budget + plan + justification); `tests/prompt-doctrine.test.ts` split move-only into 25 era modules (657 assertions byte-identical); `mise run bench-gates` timings + README/architecture docs land.
+
 ## 2026-12-01 — v0.15.31: Mechanical-first review loop — plan 20261201-089 complete (three tasks)
 
 - plan 20261201-089: ship-only gates skip loudly in the default suite (473s → ~102s measured) and run once via `mise run ship-check`; reviewer dispatches carry recorded gate outputs and rerun only fast checks; `/review` Stage 1 invokes the judge content-fact pass with a loud mechanical-only fallback when the tool fails.

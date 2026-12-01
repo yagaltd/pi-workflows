@@ -2,7 +2,7 @@
 
 > Plan ID: 20261201-091
 > Created: 2026-12-01
-> Status: IN PROGRESS
+> Status: DONE
 
 ## Lifecycle
 - Plan id: archives done=82 + superseded=3 → formula 085; 080–090 used → first unused 091 (`.workflows/scout/20261201-091-loop-diet.md:2`).
