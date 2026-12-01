@@ -139,4 +139,6 @@ Docs impact:
 - DEC ledger: no new DEC — the rule lives in agents/reviewer.md + registry verification policy, already the single source of truth.
 
 ## Execution Notes
+- DEFERRED: plan 090 root-cause batch (content-identity: declaration registry, byte-identity budgets, prompt-doctrine split, deterministic judge, wall-clock budget) — owner-approved direction, draft after this ship.
+
 - No execution yet. Success metric recorded at review: default suite wall time drops from ~473s to ~120s (measured by the task-1 reviewer) and reviewer rounds consume only fast checks.
