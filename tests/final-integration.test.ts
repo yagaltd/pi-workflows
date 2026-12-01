@@ -3,17 +3,11 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { isDeclared, SHIP_OWNED } from "../scripts/declared-surfaces";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 const gitShow = (revPath: string) => spawnSync("git", ["show", revPath], { cwd: ROOT, encoding: "utf8" }).stdout;
-const SHIP_OWNED = new Set([
-  "CHANGELOG.md",
-  "package.json",
-  "README.md",
-  "docs/architecture.md",
-  "docs/canon.md",
-]);
 
 function releaseState() {
   const version = (JSON.parse(read("package.json")) as { version: string }).version;
@@ -142,32 +136,6 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
         encoding: "utf8",
       }).stdout.split("\n").filter(Boolean),
     ]);
-    const allowed = new Set([
-      "README.md",
-      "extensions/index.ts",
-      // Plan 20261128-085 TASK 3 owns this docs-policy surface.
-      "templates/DOCS-POLICY.md",
-      "skills/init/SKILL.md",
-      "package.json",
-      "mise.toml",
-      "dprint.json",
-      ".gitignore",
-      "scripts/docs-lint-baseline.json",
-      ".workflows/tree.json",
-      ".workflows/specs/task-4.spec",
-      ".githooks/pre-commit",
-      "agents/worker.md",
-      "tests/final-integration.test.ts",
-      // Plan 20261201-089 declared surface: the ship-gate mise task.
-      ".mise/tasks/ship-check",
-      // Plan 20261201-088 TASK 1 owns the declared /home/<user> → <HOME>
-      // scrub of the five eval packs (spec amendment, allowlist entry only).
-      "fixtures/evals/packs/boundary-violation-attempt.json",
-      "fixtures/evals/packs/budget-blowout.json",
-      "fixtures/evals/packs/docs-task.json",
-      "fixtures/evals/packs/research-task.json",
-      "fixtures/evals/packs/tdd-task.json",
-    ]);
     // Plan 20261127-083 TASK 5 owns the staged hook and the worker role rule;
     // live .workflows/ state is orchestrator bookkeeping. SHIP owns the
     // release entry, version bump, and docs sweep. Only a current release pin
@@ -175,11 +143,13 @@ describe("final integration cleanup (plan 20261127-083 TASK 4)", () => {
     expect(releaseState().valid).toBe(true);
     expect(changelogReleaseOnly(), "CHANGELOG may only prepend the current release entry").toBe(true);
     expect(packageReleaseOnly(), "package.json may only carry the current release version").toBe(true);
+    // The declaration registry (scripts/declared-surfaces.ts) is the
+    // allowlist: a path is allowed exactly when a plan or spec declares it
+    // or SHIP owns it — no per-plan hardcoded entries left here.
     expect(
       [...touched].filter(
         (p) =>
-          !allowed.has(p)
-          && !SHIP_OWNED.has(p)
+          !isDeclared(p)
           && !p.startsWith("scripts/")
           && !p.startsWith("tests/")
           && !p.startsWith(".workflows/"),
@@ -344,34 +314,12 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       "tests/flow-gates-mise.test.ts",
       "tests/format-chooser.test.ts",
       "tests/wip.test.ts",
-      // Plan 20261128-084 declared surfaces (/design-matrix).
-      ".mise/tasks/design-matrix",
-      "prompts/design-matrix.md",
-      "scripts/design-matrix.mjs",
-      "scripts/docs-lint-baseline.json",
-      "scripts/wf.sh",
-      "templates/DOCS-POLICY.md",
-      "tests/gen-docs.test.ts",
-      "skills/challenge/SKILL.md",
-      "skills/design-matrix/SKILL.md",
-      "skills/idea/SKILL.md",
-      "skills/plan/SKILL.md",
-      "skills/refactor/SKILL.md",
-      "templates/DESIGN-MATRIX-FORMAT.md",
-      "tests/design-matrix-command.test.ts",
-      "tests/design-matrix.test.ts",
       // Orchestrator SHIP sweep: release entry, version, and refreshed docs.
       "CHANGELOG.md",
       "README.md",
       "docs/architecture.md",
       "docs/canon.md",
       "package.json",
-      // Plan 20261128-085 declared surfaces (benchmark fixture + harness).
-      ".mise/tasks/bench-workflow-loop",
-      "scripts/bench-workflow-loop.ts",
-      "tests/bench-workflow-loop.test.ts",
-      "tests/workflow-loop-fixture.test.ts",
-      "tests/workflow-loop-final-fixes.test.ts",
       // Out-of-plan orchestrator fix (disclosed, separate commit): auto-gate
       // timeout 10s -> 60s + honest advisory; no README claim depends on it.
       "extensions/index.ts",
@@ -379,40 +327,15 @@ describe("final review fixes (TASK 5, plan 20261127-083)", () => {
       // Out-of-plan foreign work (disclosed, batched with v0.15.31): consumer-
       // repo root resolution + spec-authoring exemption.
       "scripts/check-archive.sh",
-      // Plan 20261201-088 declared surfaces (portable paths + scrub).
-      "fixtures/evals/packs/boundary-violation-attempt.json",
-      "fixtures/evals/packs/budget-blowout.json",
-      "fixtures/evals/packs/docs-task.json",
-      "fixtures/evals/packs/research-task.json",
-      "fixtures/evals/packs/tdd-task.json",
-      "scripts/bench-worktree-backend.sh",
-      "scripts/open-diagram-render.mjs",
-      "tests/intake/README.md",
-      "tests/open-diagram-render.test.ts",
-      "tests/portable-paths.test.ts",
-      "scripts/check-drift.sh",
-      "tests/history-hygiene.test.ts",
-      // Plan 20261130-087 declared surfaces (Blotter pen block + docs tests).
-      "AGENTS.md",
-      "tests/blotter-pen.test.ts",
-      "tests/blotter-docs.test.ts",
-      // Plan 20261130-086 declared surfaces (optional Ephyra checker).
-      ".gitignore",
-      "agents/reviewer.md",
-      "skills/add-feature/SKILL.md",
-      "tests/ephyra-docs.test.ts",
-      "tests/ephyra-optional-checker.test.ts",
-      "tests/tree-check.test.ts",
-      // Plan 20261201-089 declared surfaces (ship-gate split).
-      ".mise/tasks/ship-check",
-      "tests/ship-gates.test.ts",
-      "tests/review-evidence.test.ts",
     ]);
     // Orchestrator bookkeeping (.workflows/ LOG, reviews, live plan) is not
     // shipped behavior; the content pins above still bind release surfaces.
+    // !allowed.has(p) keeps the plan-083 content pins; !isDeclared(p)
+    // carries the six per-plan allowlist blocks the registry now derives.
     const outside = changedPaths083().filter(
       (p) =>
         !allowed.has(p)
+        && !isDeclared(p)
         && !p.startsWith(".workflows/")
         && !p.startsWith("fixtures/workflow-loop/")
         && !p.startsWith("tests/fixtures/design-matrix/"),
