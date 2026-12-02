@@ -1091,7 +1091,85 @@ function runHook083(root: string, pathEnv: string) {
   });
 }
 
+/** Config-aware dprint stub: emulates the real tool's config resolution —
+ * walk up from each checked file until dprint.json(.c) is found. When the
+ * hook stages index bytes into a scratch dir OUTSIDE the repo (TMPDIR), the
+ * walk-up fails exactly like field dprint ("could not find configuration
+ * file"), unless the hook seeds the scratch with the repo config. */
+function makeConfigAwareBin(): { log: string; pathEnv: string } {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hook-cfgstub-"));
+  const log = path.join(dir, "calls.log");
+  const script = [
+    "#!/usr/bin/env bash",
+    `LOG=${JSON.stringify(log)}`,
+    `printf 'CALL %s\\n' "$*" >> "$LOG"`,
+    "find_config() {",
+    "  local d=\"$1\" c",
+    "  while [ \"$d\" != \"/\" ] && [ -n \"$d\" ]; do",
+    "    for c in dprint.json .dprint.json dprint.jsonc .dprint.jsonc; do",
+    "      if [ -f \"$d/$c\" ]; then printf '%s' \"$d/$c\"; return 0; fi",
+    "    done",
+    "    d=\"$(dirname \"$d\")\"",
+    "  done",
+    "  return 1",
+    "}",
+    "status=0",
+    "for arg in \"$@\"; do",
+    "  case \"$arg\" in -*|mise|exec|--|dprint|check) continue ;; esac",
+    "  if [ -f \"$arg\" ]; then",
+    "    if cfg=\"$(find_config \"$arg\")\"; then",
+    "      printf 'CONFIG %s\\n' \"$cfg\" >> \"$LOG\"",
+    "    else",
+    "      printf 'NO_CONFIG %s\\n' \"$arg\" >> \"$LOG\"",
+    "      exit 1",
+    "    fi",
+    "    case \"$(cat \"$arg\")\" in",
+    "      *__STAGED_BYTES__*) printf 'SAW_STAGED_BYTES\\n' >> \"$LOG\" ;;",
+    "    esac",
+    "  fi",
+    "done",
+    "exit \"$status\"",
+    "",
+  ].join("\n");
+  for (const name of ["mise", "dprint"]) {
+    const p2 = path.join(dir, name);
+    fs.writeFileSync(p2, script, { mode: 0o755 });
+    fs.chmodSync(p2, 0o755);
+  }
+  return { log, pathEnv: `${dir}${path.delimiter}${process.env.PATH ?? ""}` };
+}
+
 describe("init-extract / pre-commit (TASK 5, plan 20261127-083)", () => {
+  test("test_precommit_tmpdir_outside_repo", () => {
+    // Field bug (blotter-recorded twice): pi exports TMPDIR outside the repo,
+    // so the hook's index-byte scratch lands outside the repo and real
+    // dprint's config walk-up from the staged copy finds nothing. The hook
+    // must seed the scratch with the repo's dprint config.
+    const bin = makeConfigAwareBin();
+    const root = makeHookRepo083(true);
+    const outsideTmp = fs.mkdtempSync(path.join(os.tmpdir(), "pc-tmpdir-"));
+    const result = spawnSync("bash", [path.join(root, ".githooks", "pre-commit")], {
+      cwd: root,
+      encoding: "utf8",
+      timeout: 30_000,
+      env: { ...process.env, PATH: bin.pathEnv, TMPDIR: outsideTmp },
+    });
+    const log = fs.readFileSync(bin.log, "utf8");
+    expect(
+      result.status,
+      `hook with outside-TMPDIR scratch: ${result.stdout}\n${result.stderr}\n${log}`,
+    ).toBe(0);
+    expect(log, "staged index bytes must be the bytes checked").toContain(
+      "SAW_STAGED_BYTES",
+    );
+    expect(log, "every checked file must resolve a dprint config by walk-up").toContain(
+      "CONFIG ",
+    );
+    expect(log, "no walk-up may leave the repo config-less").not.toContain(
+      "NO_CONFIG",
+    );
+  }, 60_000);
+
   test("test_hook_excludes_and_staged_bytes", () => {
     const bin = makeHookBin083();
     const root = makeHookRepo083(true);
