@@ -202,18 +202,37 @@ function changedPaths081(): string[] {
     ".mise/tasks/format",
     ".mise/tasks/format-check",
   ]);
-  const committed = gitPaths081([
+  // These two historical commits are exempt in full (their other paths stay
+  // covered by non-vacuity asserts below): 9a39c3f is the plan-083 whole-tree
+  // dprint sweep; 050da47 is the reviewed ok:true follow-up items 2-5 batch
+  // that legitimately owns scripts/flow-gates.mjs. Keying on hashes — not
+  // paths — keeps every later edit to that file inside the pin.
+  const exemptCommits = new Set([
+    "9a39c3f0fa7293d70e825232758b6e1bf3388366",
+    "050da47de148ec51d40581c9b057237ca954816d",
+  ]);
+  let commit = "";
+  const committed = gitOutput081([
     "log",
-    "--format=",
+    "--format=%H",
     "--name-only",
     "bbaa34d..HEAD",
     "--",
-  ]).filter(
-    (p) =>
-      !SHIP_OWNED_081.has(p)
-      && !plan083Owned.has(p)
-      && !formatterOnlyDelta081(p),
-  );
+  ])
+    .split("\n")
+    .flatMap((line) => {
+      if (/^[0-9a-f]{40}$/.test(line)) {
+        commit = line;
+        return [];
+      }
+      return !line || exemptCommits.has(commit) ? [] : [line];
+    })
+    .filter(
+      (p) =>
+        !SHIP_OWNED_081.has(p)
+        && !plan083Owned.has(p)
+        && !formatterOnlyDelta081(p),
+    );
   return [...new Set([...committed, ...dirty, ...untracked])];
 }
 
