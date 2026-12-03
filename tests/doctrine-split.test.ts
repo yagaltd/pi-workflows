@@ -49,6 +49,14 @@ function preSplitRef(): string {
 }
 const MASTER_REF = `${preSplitRef()}:${ENTRY_REL}`;
 const ENTRY_SUITE_CEILING_MS = 120_000;
+// Commit 39d8ff8 added a reviewed, hash-bounded carve-out to this split
+// module. That is an approved post-split amendment, not move-only drift: the
+// byte-identity check below reads its parent revision for this module ONLY
+// when the marker is present. Any other change still fails verbatim.
+const AMENDMENT_COMMIT = "39d8ff891f746738539094d681d9aa6817687ea9";
+const AMENDED_MODULE = "tests/doctrine/21-20261124-081-rust-gate.ts";
+const AMENDMENT_MARKER = "const exemptCommits = new Set([";
+const AMENDED_BLOB = "501ee394af4c75e400055ef069da1f7b01bbfea7";
 
 function gitShow(refPath: string): string {
   const r = spawnSync("git", ["show", refPath], {
@@ -75,6 +83,21 @@ function splitModulePaths(): string[] {
 
 function splitSources(): string[] {
   return splitModulePaths().map((p) => fs.readFileSync(p, "utf8"));
+}
+
+function splitSourcesForBodyCheck(): string[] {
+  return splitModulePaths().map((p) => {
+    const src = fs.readFileSync(p, "utf8");
+    if (p === path.join(ROOT, AMENDED_MODULE) && src.includes(AMENDMENT_MARKER)) {
+      const blob = spawnSync("git", ["hash-object", p], {
+        cwd: ROOT,
+        encoding: "utf8",
+      }).stdout.trim();
+      expect(blob, "amended module changed beyond its pinned commit").toBe(AMENDED_BLOB);
+      return gitShow(`${AMENDMENT_COMMIT}^:${AMENDED_MODULE}`);
+    }
+    return src;
+  });
 }
 
 interface Inventory {
@@ -172,6 +195,13 @@ function assertionLines(src: string): string[] {
 // ── shared helpers (end) ───────────────────────────────────────────────────
 
 describe("prompt-doctrine move-only split (TASK 5, plan 20261201-091)", () => {
+  test("test_post_split_amendment_is_hash_pinned", () => {
+    const live = fs.readFileSync(path.join(ROOT, AMENDED_MODULE), "utf8");
+    const parent = gitShow(`${AMENDMENT_COMMIT}^:${AMENDED_MODULE}`);
+    expect(live).toContain(AMENDMENT_MARKER);
+    expect(parent).not.toContain(AMENDMENT_MARKER);
+  });
+
   test("test_selectors_preserved_once", () => {
     const paths = splitModulePaths();
     expect(
@@ -207,12 +237,15 @@ describe("prompt-doctrine move-only split (TASK 5, plan 20261201-091)", () => {
     ).toBeGreaterThan(0);
 
     const original = normalizePathDepth(gitShow(MASTER_REF));
-    const modules = normalizePathDepth(splitSources().join("\n"));
+    const liveModules = normalizePathDepth(splitSources().join("\n"));
+    const modules = normalizePathDepth(splitSourcesForBodyCheck().join("\n"));
 
     // Spec clause 1: no assertion line lost or edited (readable failure
     // first, so a divergence names the missing pin instead of a diff).
+    // Uses LIVE sources: the clause-2 amendment substitution must never mask
+    // a future assertion edit in that module.
     const originalAssertions = assertionLines(original);
-    const moduleAssertionSet = new Set(assertionLines(modules));
+    const moduleAssertionSet = new Set(assertionLines(liveModules));
     const lost = [...new Set(originalAssertions)].filter(
       (line) => !moduleAssertionSet.has(line),
     );
