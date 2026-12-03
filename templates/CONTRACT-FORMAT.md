@@ -11,8 +11,10 @@ Every field bullet in a plan.md TASK body uses canonical form
 form `- **Label:** value` (colon inside bold), but authored plans always use
 canonical.
 
-> **FRONT MATTER IS MANDATORY.** Every contract opens with the block below — keys
-> first, then the `---` terminator, then the body. A contract without it fails
+> **FRONT MATTER IS MANDATORY.** Front matter starts at byte 0:
+> no prose, blank line, or BOM before `spec: task`. Every contract opens with
+> the block below — keys first, then the `---` terminator, then the body.
+> A contract without it fails
 > `agent-spec parse` with `error: invalid front-matter: missing front-matter
 > separator '---'`. No H1 title — the `name:` key is the identity.
 
@@ -61,10 +63,10 @@ flowchart LR
 ## Boundaries
 
 ### Allowed Changes
-- <exact file paths or globs>
+- `<exact file path or glob>`
 
 ### Forbidden
-- <files or areas that must not change>
+- <files or areas that must not change — plain text when excepting a path>
 - <do not modify existing behavior in X>
 
 ## Applicable contracts
@@ -128,6 +130,19 @@ The reviewer verdict + spike artifacts are the impl spec's evidence source
 ### Contract writing rules
 
 - Every BDD scenario MUST have an explicit `Test:` selector — the exact function name
+- **Every `Test:` selector must name a real executable check** — confirm it
+  runs at least one test; a spec-only name passes vacuously.
+  A 0-execution pass is a FAIL, not evidence.
+- **Allowed/Forbidden paths: `one backticked path per bullet`**,
+  no wrapped continuation lines, comma-joined paths,
+  or a nested double-dash continuation bullet. The extractor reads one code
+  span per bullet; a path outside that span is invisible to the gate.
+- **Forbidden exceptions go in `plain text`**: if a path is also Allowed,
+  state the exception in `plain text`. The extractor's first code span wins and
+  would swallow the exception; zero code spans is legal for prose bullets.
+- **Guard findings are scoped to the owning spec**: a `--spec`-less verifier
+  (`prompts/verify.md`) stages one spec per temp directory and guards each
+  directory separately; sibling-spec findings are rejected, not attributed.
 - **Content-fact scenarios need repo-truth cross-checks**: when a scenario's
   Given/When/Then asserts facts about real repo content (file names, paths,
   counts, commands, recipes), the worker verifies each fact against the repo
@@ -199,9 +214,9 @@ flowchart LR
 ## Boundaries
 
 ### Allowed Changes
-- src/cache/**
-- src/cache.rs
-- tests/cache/**
+- `src/cache/**`
+- `src/cache.rs`
+- `tests/cache/**`
 
 ### Forbidden
 - Do not modify existing API handlers

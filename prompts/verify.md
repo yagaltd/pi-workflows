@@ -21,12 +21,31 @@ Ordered, short-circuit on fail.
        agent-spec guard --spec "$spec" --code . --change-scope worktree --format json || { echo "FAIL: $spec"; exit 1; }
      done
    else
-     # Loud degradation (plan 20261031-048): --spec-less agent-spec (e.g. 0.2.7)
-     # gets one aggregate guard — skip-only specs count as failing, so reviewers
-     # must scope boundaries per task by hand. Never degrade silently. Note:
-     # 0.2.7 also lacks --format, so the aggregate run uses plain output.
-     echo "warning: agent-spec lacks --spec — using aggregate --spec-dir form (skip-only specs count as failing; reviewers judge boundaries scoped per task)" >&2
-     agent-spec guard --spec-dir .workflows/specs --code . --change-scope worktree || { echo "FAIL: aggregate guard"; exit 1; }
+     # Loud degradation (plan 20261031-048 follow-up): --spec-less agent-spec
+     # cannot guard a single spec file, so stage each spec into its own temp
+     # dir — the same mechanism as extensions/index.ts auto-gate. One aggregate
+     # guard over all specs would fail a diff legal for this task against
+     # another task's spec.
+     # Cost: one temp dir + guard run per spec; skip-only scenarios still need
+     # reviewer judgment. Never degrade silently. 0.2.7 also lacks --format,
+     # so these runs use plain output.
+     echo "warning: agent-spec lacks --spec — staging each spec in a temp dir and guarding it separately (one temp dir + guard run per spec; skip-only scenarios still need reviewer judgment)" >&2
+     found=0
+     for spec in .workflows/specs/*.spec; do
+       [ -f "$spec" ] || continue
+       found=1
+       staged=$(mktemp -d "${TMPDIR:-/tmp}/pi-workflows-gate-XXXXXX")
+       trap 'rm -rf "$staged"' EXIT
+       cp "$spec" "$staged/"
+       echo "=== $spec (staged: $staged) ==="
+       agent-spec guard --spec-dir "$staged" --code . --change-scope worktree || { echo "FAIL: $spec"; exit 1; }
+       rm -rf "$staged"
+       trap - EXIT
+     done
+     if [ "$found" -ne 1 ]; then
+       echo "FAIL: no specs found under .workflows/specs" >&2
+       exit 1
+     fi
    fi
    ```
    For each probe the reviewer runs, record it as a proof. Reviewer records

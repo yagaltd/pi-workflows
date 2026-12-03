@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, spawnSync, writeFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,7 +8,10 @@ import { join } from "node:path";
 // PATH-shimmed branches can't coexist in one process. Each probe-aware branch
 // assertion runs gateCommands("contract") in a fresh subprocess with its own
 // PATH shim (same pattern as tests/extension.test.ts auto-gate tests).
-function contractCommandsVia(bin: string | null): { stdout: string; stderr: string } {
+function contractCommandsVia(
+  bin: string | null,
+  extraEnv: Record<string, string> = {},
+): { stdout: string; stderr: string } {
   const shim = mkdtempSync(join(tmpdir(), "flowgates-bin-"));
   if (bin) {
     writeFileSync(join(shim, "agent-spec"), bin, { mode: 0o755 });
@@ -21,7 +24,7 @@ function contractCommandsVia(bin: string | null): { stdout: string; stderr: stri
       };\nconsole.log(JSON.stringify(gateCommands("contract")));`,
     ], {
       cwd: fixtureDir,
-      env: { ...process.env, PATH: `${shim}:${process.env.PATH}` },
+      env: { ...process.env, ...extraEnv, PATH: `${shim}:${process.env.PATH}` },
       encoding: "utf8",
     });
     return { stdout: s.stdout ?? "", stderr: s.stderr ?? "" };
@@ -39,7 +42,7 @@ exit 0
 `;
 
 // Fake agent-spec whose help exits 0 WITHOUT `--spec ` (0.2.7 shape) → probe
-// says unsupported → loud aggregate degradation.
+// says unsupported → loud per-spec staging degradation.
 const AGENT_SPEC_WITHOUT_SPEC_FLAG = `#!/bin/sh
 case "$1 $2" in
   "guard --help") echo "Usage: agent-spec guard [--spec-dir <SPEC_DIR>]"; exit 0 ;;
@@ -111,17 +114,38 @@ describe("flow-gates (plan 20261025-022)", () => {
     }
     // Aggregate form must NOT appear in the supported branch.
     expect(specCmds.some((c) => c.includes("--spec-dir"))).toBe(false);
-    expect(stderr).not.toContain("--spec-dir form");
+    expect(stderr).not.toContain("staging each spec");
   });
 
-  test("contract gate degrades LOUDLY to aggregate when --spec is unsupported (plan 20261031-048)", () => {
+  test("contract gate stages each spec in a temp dir when --spec is unsupported", () => {
     const { stdout, stderr } = contractCommandsVia(AGENT_SPEC_WITHOUT_SPEC_FLAG);
     const specCmds: string[] = JSON.parse(stdout);
-    // Exactly one aggregate guard over the whole specs dir.
-    expect(specCmds).toEqual(["agent-spec guard --spec-dir .workflows/specs --code ."]);
-    // The degradation is loud, never silent: a stderr warning names the cost.
+    // One guard per staged spec, never one aggregate over all specs: a diff
+    // legal for one task must not be judged against another task's spec.
+    expect(specCmds.length).toBe(1);
+    for (const cmd of specCmds) {
+      expect(cmd).toMatch(/^agent-spec guard --spec-dir .+ --code \. --change-scope worktree$/);
+      // Staged dir is a temp dir, not the repo's multi-spec specs dir.
+      expect(cmd).not.toContain(".workflows/specs");
+    }
+    expect(specCmds.some((c) => c.includes("--spec "))).toBe(false);
+    // The degradation is loud, never silent: stderr names the staging cost.
     expect(stderr).toContain("agent-spec lacks --spec");
-    expect(stderr).toContain("--spec-dir form");
+    expect(stderr).toContain("staging each spec");
+    expect(stderr).toContain("temp dir");
+  });
+
+  test("staged temp dir with spaces is shell-quoted (review round 1)", () => {
+    const spaced = mkdtempSync(join(tmpdir(), "flowgates tmp "));
+    try {
+      const { stdout } = contractCommandsVia(AGENT_SPEC_WITHOUT_SPEC_FLAG, { TMPDIR: spaced });
+      const specCmds: string[] = JSON.parse(stdout);
+      expect(specCmds).toHaveLength(1);
+      expect(specCmds[0]).toMatch(/^agent-spec guard --spec-dir '[^']+' --code \. --change-scope worktree$/);
+      expect(specCmds[0]).toContain(spaced);
+    } finally {
+      rmSync(spaced, { recursive: true, force: true });
+    }
   });
 
   test("gate findings block wave settle", () => {
@@ -149,6 +173,16 @@ describe("flow-gates (plan 20261025-022)", () => {
     expect(skipped.reason).toContain("github.com/yagaltd/tdd-guard");
     expect(skipped.reason).toContain("never a pass");
     expect(skipped.results).toEqual([]);
+
+    const contract = runGate("contract", {
+      present: () => false,
+      exec: () => {
+        throw new Error("must not run");
+      },
+    });
+    expect(contract.status).toBe("skipped");
+    expect(contract.reason).toContain("toolchain absent: agent-spec");
+    expect(contract.results).toEqual([]);
 
     const unknown = runGate("quantum", {
       exec: () => {

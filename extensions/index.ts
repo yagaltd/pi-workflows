@@ -17,9 +17,11 @@
  *    selection (pending ∧ deps-ok ∧ earliest wave; ties by tier then id),
  *    cache-affinity wave ordering (model → thinking → role), context-pack
  *    assembly (shared prefix first, per-task divergence last), and the
- *    gate command list. Pure: plan text, registry map, verdict files and
- *    a spec reader are passed in. /next and /auto-next are thin triggers
- *    over it.
+ *    gate command list. Pure: plan text, registry map, verdict files, a
+ *    spec reader and an optional HEAD-contract checker are passed in.
+ *    lintPlan surfaces silently defaulted bullets and decorated tags as
+ *    BLOCKING before the tool dispatches. /next and /auto-next are thin
+ *    triggers over it.
  *
  * 4. Supersede watchdog (before_agent_start): mechanical trigger — a
  *    changed file carries an `adr:`-attributed `@cc` contract, or a
@@ -340,6 +342,10 @@ export interface NextInput {
   reviewFiles: { name: string; content: string }[];
   /** injected spec reader — null means the contract is missing */
   readSpec: (contractPath: string) => string | null;
+  /** injected HEAD-existence check for the selected contract. Supplied by
+   *  the tool edge (git cat-file); absent ⇒ legacy behavior. Never probes
+   *  fs/git inside resolveNext itself. */
+  contractAtHead?: (contractPath: string) => boolean;
   /** repo root for the GUARD line (pack provenance only) */
   repo?: string;
 }
@@ -376,10 +382,18 @@ export function parseTaskBullets(body: string): Record<string, string> {
   return out;
 }
 
-/** Parse a plan.md Tasks section into data-only tasks. Field bullets are
- *  optional and default conservatively (status ⬜, wave 1, no deps). */
-export function parsePlan(plan: string): PlanTask[] {
-  const tasks: PlanTask[] = [];
+/** One TASK header plus its body — the shared segmentation of the tolerant
+ *  parse view and the loud lint view. */
+interface PlanTaskBlock {
+  num: string;
+  meta: string;
+  goal: string;
+  body: string;
+  group: string | null;
+}
+
+function planTaskBlocks(plan: string): PlanTaskBlock[] {
+  const blocks: PlanTaskBlock[] = [];
   const headerRe = /^###\s+TASK\s+(\d+)\s*\(([^)]*)\):\s*(.+)$/gm;
   const groupRe = /\[PARALLEL-GROUP:\s*([^\]]+)\]/;
   let prevEnd = 0; // end of the previous header line — segments between
@@ -395,19 +409,26 @@ export function parsePlan(plan: string): PlanTask[] {
     const ends = [nextTask, nextSection].filter((i) => i >= 0);
     const body = rest.slice(0, ends.length ? Math.min(...ends) : rest.length);
     prevEnd = m.index + m[0].length;
+    blocks.push({ num: m[1], meta: m[2], goal: m[3].trim(), body, group });
+  }
+  return blocks;
+}
 
+/** Parse a plan.md Tasks section into data-only tasks. Field bullets are
+ *  optional and default conservatively (status ⬜, wave 1, no deps). */
+export function parsePlan(plan: string): PlanTask[] {
+  return planTaskBlocks(plan).map(({ num, meta, goal, body, group }) => {
     const bullets = parseTaskBullets(body);
     const statusMark = bullets["Status"]?.[0];
     const depsRaw = bullets["Depends On"];
     const waveRaw = bullets["Wave"];
     const allowedRaw = bullets["Allowed"];
-    const num = m[1];
-    tasks.push({
+    return {
       id: `task-${num}`,
       num,
-      goal: m[3].trim(),
-      tier: /Tier\s*([A-C])/i.exec(m[2])?.[1]?.toUpperCase() ?? "",
-      tag: m[2].replace(/Tier\s*[A-C]\s*,?\s*/i, "").trim(),
+      goal,
+      tier: /Tier\s*([A-C])/i.exec(meta)?.[1]?.toUpperCase() ?? "",
+      tag: meta.replace(/Tier\s*[A-C]\s*,?\s*/i, "").trim(),
       status: (statusMark && STATUS_MARKS[statusMark]) || "pending",
       wave: waveRaw ? parseInt(/\d+/.exec(waveRaw)?.[0] ?? "1", 10) || 1 : 1,
       deps: depsRaw && !/^none$/i.test(depsRaw)
@@ -420,9 +441,66 @@ export function parsePlan(plan: string): PlanTask[] {
         : [],
       verify: bullets["Verify"] ?? "",
       contractPath: `.workflows/specs/task-${num}.spec`,
-    });
+    };
+  });
+}
+
+/** A pre-dispatch plan defect. parsePlan stays tolerant; these defaults and
+ *  decorated tags surface as BLOCKING findings at the tool edge instead. */
+export type PlanLintField =
+  | "Wave"
+  | "Depends On"
+  | "Allowed"
+  | "Verify"
+  | "tag";
+
+export interface PlanLintFinding {
+  severity: "BLOCKING";
+  /** normalized task id, e.g. task-10 */
+  task: string;
+  field: PlanLintField;
+  detail: string;
+}
+
+const REQUIRED_TASK_BULLETS = [
+  "Wave",
+  "Depends On",
+  "Allowed",
+  "Verify",
+] as const;
+
+/** Lint the TASK blocks that parsePlan reads tolerantly. A missing bullet
+ *  silently becomes wave 1 / no deps / no allowed paths / no Verify, which
+ *  can select a different task than the owner intended; a decorated tier
+ *  tag never matches the registry's bare emoji row. Both are BLOCKING. */
+export function lintPlan(plan: string): PlanLintFinding[] {
+  const bodies = new Map(
+    planTaskBlocks(plan).map((b) => [`task-${b.num}`, b.body]),
+  );
+  const findings: PlanLintFinding[] = [];
+  for (const task of parsePlan(plan)) {
+    const bullets = parseTaskBullets(bodies.get(task.id) ?? "");
+    for (const field of REQUIRED_TASK_BULLETS) {
+      if (bullets[field]?.trim()) continue;
+      findings.push({
+        severity: "BLOCKING",
+        task: task.id,
+        field,
+        detail:
+          `TASK ${task.num} (${task.id}) is missing the **${field}** bullet — add it to the plan before dispatch (parsePlan silently defaults it)`,
+      });
+    }
+    if (task.tag && !/^\p{Extended_Pictographic}$/u.test(task.tag)) {
+      findings.push({
+        severity: "BLOCKING",
+        task: task.id,
+        field: "tag",
+        detail:
+          `TASK ${task.num} (${task.id}) has bottleneck tag "${task.tag}" — use the bare registry emoji (e.g. 🟠, 🔴, 🟡, ⚪); decorative text breaks the policy lookup`,
+      });
+    }
   }
-  return tasks;
+  return findings;
 }
 
 /** Parse the plan header blockquotes — pack provenance. env/dead-ends are
@@ -618,6 +696,17 @@ export function resolveNext(input: NextInput): NextResult {
         `${task.contractPath} not found for TASK ${task.num} — write or restore the contract; never dispatch specless`,
     };
   }
+  // Worker worktrees branch from HEAD: an untracked contract is invisible to
+  // them even when the orchestrator can read it. The checker is injected by
+  // the tool edge; no fs/git call happens in this pure selector.
+  if (input.contractAtHead && !input.contractAtHead(task.contractPath)) {
+    return {
+      ok: false,
+      blocked: "contract-not-at-head",
+      reason:
+        `TASK ${task.num} (${task.id}) contract ${task.contractPath} is not tracked at HEAD — commit it before dispatch (worker worktrees branch from HEAD and do not inherit untracked files)`,
+    };
+  }
   return {
     ok: true,
     task,
@@ -734,6 +823,17 @@ export function dispatchNext(opts: { cwd: string }): DispatchNextResult {
       eligible: [],
     };
   }
+  // parsePlan tolerates missing bullets; the tool must not. Surface every
+  // defaulted field and decorated tag as a named BLOCKING finding.
+  const findings = lintPlan(plan);
+  if (findings.length > 0) {
+    return {
+      ok: false,
+      blocked: "plan-lint",
+      reason: `BLOCKING plan lint — ${findings.map((f) => f.detail).join("; ")} — fix the plan before dispatch`,
+      eligible: [],
+    };
+  }
   const registry = buildRegistry(
     readText(path.join(opts.cwd, "agents", "registry.md")) ?? "",
     parsePlan(plan),
@@ -745,11 +845,21 @@ export function dispatchNext(opts: { cwd: string }): DispatchNextResult {
       .filter((f) => f.endsWith(".md"))
       .map((f) => ({ name: f, content: readText(path.join(reviewsDir, f)) ?? "" }))
     : [];
+  // HEAD precondition is supplied at this edge only. A foreign/non-git cwd
+  // has no HEAD to check and keeps the legacy read-only behavior.
+  const inGitWorktree = spawnSync("git", ["-C", opts.cwd, "rev-parse", "--is-inside-work-tree"], {
+    stdio: "ignore",
+  }).status === 0;
+  const contractAtHead = (p: string): boolean =>
+    spawnSync("git", ["-C", opts.cwd, "cat-file", "-e", `HEAD:${p}`], {
+      stdio: "ignore",
+    }).status === 0;
   const input: NextInput = {
     plan,
     registry,
     reviewFiles,
     readSpec: (p: string): string | null => readText(path.join(opts.cwd, p)),
+    contractAtHead: inGitWorktree ? contractAtHead : undefined,
     repo: opts.cwd,
   };
   const result = resolveNext(input);

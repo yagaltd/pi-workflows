@@ -11,8 +11,9 @@
 // No matching proofs for the evidence gate ⇒ loud fail ("not_checked").
 
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
 import { evidenceVerdict, readProofs } from "./proof-ledger.mjs";
 
 const PROOF_LEDGER = ".workflows/proofs/proofs.jsonl";
@@ -60,15 +61,34 @@ export function evidenceGate(taskId, { ledger = PROOF_LEDGER, planId } = {}) {
   };
 }
 
-// Version tolerance - plan 20261031-048 fix round: the per-spec loop needs
+// Version tolerance - follow-up item 2: the per-spec loop needs
 // `guard --spec <file>`, but agent-spec 0.2.7 rejects --spec (only --spec-dir
 // exists) and the toolchain can change mid-plan. Probe once per process; a
-// --spec-less binary degrades LOUDLY to one aggregate guard over the whole
-// specs dir — skip-only specs then count as failing, so reviewers must scope
-// boundaries per task by hand (that cost is named in the warning).
-const AGGREGATE_SPEC_GUARD = "agent-spec guard --spec-dir .workflows/specs --code .";
-const SPEC_GUARD_DEGRADED = "contract gate: agent-spec lacks --spec — using aggregate --spec-dir form "
-  + "(skip-only specs count as failing; reviewers judge boundaries scoped per task)";
+// --spec-less binary stages one spec into its own temp dir and guards that
+// dir — the same mechanism as extensions/index.ts auto-gate. An aggregate
+// --spec-dir guard would judge one task's diff against every other task's
+// spec, so it is never used. The cost is one temp dir + copy + guard run per
+// spec, and skip-only scenarios still need reviewer judgment: both are
+// named in the loud warning.
+const SPEC_GUARD_DEGRADED = "contract gate: agent-spec lacks --spec — staging each spec in a temp dir "
+  + "and guarding it separately (one temp dir + guard run per spec; skip-only scenarios still need reviewer judgment)";
+// Empty/missing specs dir: an empty staged dir would pass guard silently, so
+// fail loudly instead. The shell guard keeps `agent-spec` as the first token
+// so runGate's toolchain-absent skip stays loud and never guesses.
+const NO_SPECS_GUARD =
+  "agent-spec --version >/dev/null && { echo 'contract gate: no specs found under .workflows/specs — refusing to guard an empty staged dir' >&2; exit 1; }";
+const stagedSpecDirs = new Set();
+function cleanupStagedSpecs() {
+  for (const dir of stagedSpecDirs) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+    } catch {
+      // best-effort cleanup; never mask the gate result
+    }
+    stagedSpecDirs.delete(dir);
+  }
+}
+process.once("exit", cleanupStagedSpecs);
 
 let specFlagSupport; // memo: "supported" | "unsupported" | "absent"
 function specGuardSupport() {
@@ -85,6 +105,25 @@ function specGuardSupport() {
   return specFlagSupport;
 }
 
+// Same shape as auto-gate in extensions/index.ts: stage one spec file into a
+// temp dir, then guard that dir with worktree change detection. No aggregate
+// multi-spec guard — that is the false-alarm source.
+function stagedSpecGuardCommands() {
+  const specs = listSpecs();
+  if (specs.length === 0 || (specs.length === 1 && specs[0] === ".workflows/specs")) {
+    return [NO_SPECS_GUARD];
+  }
+  return specs.map((spec) => {
+    const dir = mkdtempSync(join(tmpdir(), "pi-workflows-gate-"));
+    stagedSpecDirs.add(dir);
+    copyFileSync(spec, join(dir, basename(spec)));
+    // These commands are executed through `bash -c` (runGate), so the staged
+    // temp path must be quoted — TMPDIR may contain spaces or shell syntax.
+    const quoted = `'${dir.replace(/'/g, "'\\''")}'`;
+    return `agent-spec guard --spec-dir ${quoted} --code . --change-scope worktree`;
+  });
+}
+
 let degradationWarned = false;
 function contractGateCommands() {
   if (specGuardSupport() === "unsupported") {
@@ -92,7 +131,7 @@ function contractGateCommands() {
       degradationWarned = true;
       process.stderr.write(`warning: ${SPEC_GUARD_DEGRADED}\n`);
     }
-    return [AGGREGATE_SPEC_GUARD];
+    return stagedSpecGuardCommands();
   }
   // supported → per-spec (plan 20261031-047); absent (help failed) → legacy
   // per-spec shape, runGate's toolchain-absent skip stays loud.
@@ -104,8 +143,8 @@ export function gateCommands(name, dir = ".") {
     // Per-spec scoping - plan 20261031-047: guard each spec file individually so
     // in-scope files are not failed by other tasks' skipped lifecycle verdicts.
     // Any failing spec fails the gate; outputs incl. skip verdicts are kept.
-    // Version tolerance - plan 20261031-048: --spec-less agent-spec degrades to
-    // the aggregate --spec-dir guard, loudly (see specGuardSupport).
+    // Version tolerance: --spec-less agent-spec stages one spec per dir, loudly
+    // (see specGuardSupport); --spec-capable binaries keep the per-spec loop.
     case "contract":
       return contractGateCommands();
     case "test-quality":
@@ -210,14 +249,18 @@ export function runGate(name, {
   // Degraded contract gate is never silent: the warning line leads the first
   // result's output (before the sliced stdout tail) so reports carry it.
   const degraded = name === "contract" && specGuardSupport() === "unsupported";
-  for (const command of commands) {
-    const s = exec(command);
-    let output = (s.stdout ?? "").slice(-400);
-    if (degraded && results.length === 0) output = `${SPEC_GUARD_DEGRADED}\n${output}`;
-    results.push({ command, exit: s.status ?? 1, output });
-    if ((s.status ?? 1) !== 0) {
-      return { status: "fail", reason: `gate "${name}" failed at: ${command}`, results };
+  try {
+    for (const command of commands) {
+      const s = exec(command);
+      let output = (s.stdout ?? "").slice(-400);
+      if (degraded && results.length === 0) output = `${SPEC_GUARD_DEGRADED}\n${output}`;
+      results.push({ command, exit: s.status ?? 1, output });
+      if ((s.status ?? 1) !== 0) {
+        return { status: "fail", reason: `gate "${name}" failed at: ${command}`, results };
+      }
     }
+    return { status: "pass", results };
+  } finally {
+    if (name === "contract") cleanupStagedSpecs();
   }
-  return { status: "pass", results };
 }
