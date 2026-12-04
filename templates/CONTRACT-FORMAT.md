@@ -6,10 +6,22 @@ Loaded on demand at plan Phase 5 (after plan approval). Normative.
 
 Every field bullet in a plan.md TASK body uses canonical form
 `- **Label**: value` — the colon sits OUTSIDE the bold. Known labels:
-`Status`, `Wave`, `Depends On`, `Parallel group`, `Agent`, `Contract path`,
-`Allowed`, `Verify`, `tdd`. The dispatcher (`parsePlan`) tolerates the legacy
-form `- **Label:** value` (colon inside bold), but authored plans always use
-canonical.
+`Status`, `Wave`, `Depends On`, `Allowed`, `Verify`, `tdd`,
+`Parallel group`, `Agent`. The dispatcher derives each contract path as
+`.workflows/specs/task-<num>.spec` and prints it in the pack. A task body
+carries no flag or contract bullet. The dispatcher (`parsePlan`) tolerates
+the legacy form `- **Label:** value` (colon inside bold), but authored
+plans always use canonical.
+
+```markdown
+### TASK 1 (Tier B, ⚪): Add cache module
+- **Wave**: 1
+- **Depends On**: none
+- **Allowed**: src/cache.ts, tests/cache.test.ts
+- **tdd**: true
+- **Verify**: bun test tests/cache.test.ts
+- **Status**: ⬜ PENDING
+```
 
 > **FRONT MATTER IS MANDATORY.** Front matter starts at byte 0:
 > no prose, blank line, or BOM before `spec: task`. Every contract opens with

@@ -42,5 +42,10 @@ Run `gateCommands` in order before the verdict. `ok:true` → persist to
   or one at a time?" Parallel requires disjoint Allowed Changes
   (`agents/registry.md`); `[PARALLEL-GROUP]` waves are planner-approved
   — still verify disjointness.
+- For **plan-lint**: `plan-lint` found a TASK field gap. Fix the plan
+  and commit the repaired plan before retrying `dispatch_next`.
+- For **contract-not-at-head**: `HEAD` lacks the contract. Fix the
+  ignore rule, add the spec, and commit it at `HEAD` before retrying
+  `dispatch_next`.
 
 $@

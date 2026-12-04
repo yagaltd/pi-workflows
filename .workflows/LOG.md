@@ -444,3 +444,7 @@ All 6 checks PASS. No FAILs, no SKIPs. Archive-state note (check 1, transparent)
 20261201 EXECUTE 20261201-091 approved by owner — loop diet; T1/T2 run ⚪-flow (worker red-first, no tester), reviewers dispatched post-merge only.
 
 20261201 SHIP 20261201-091 loop diet + content-identity — five tasks, integration review round 2, gates 1000/0.
+20261204 FIX fix-plan-template-drift: pure (b) — canonical plan docs aligned to strict parser; 3 stale prose pins + raw invocation fixed at source; baseline regenerated through the gate (adjudicated scope addition).
+20261204 FIX fix-plan-template-drift: out-of-scope glossary line .workflows/CONTEXT.md:37 adjudicated and fixed; WIP scope recreated to include it.
+20261204 FIX fix-plan-template-drift: reviewer round 2 P1 adjudicated — .workflows/wip/ added to Allowed for the active batch state file; WIP start recreated with the amended scope, no hand-edited state.
+20261204 FIX fix-plan-template-drift: second adjudication — .workflows/reviews/** added to Allowed for the bound verdict file; guard boundary now covers all gate artifacts.

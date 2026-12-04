@@ -243,9 +243,11 @@ Create `.workflows/plan.md` using the existing Plan Workflow rules:
 - worker tasks for code changes
 - reviewer and quality-reviewer tasks after build tasks
 - docs task for meaningful architecture/domain changes
-- bottleneck tags: 🔴 BLOCKING, 🟡 RISKY, 🔵 TIME_CONSUMING, 🟠
-  VERIFICATION_HEAVY, ⚪ STANDARD
+- bottleneck tags: 🔴 🟡 🔵 🟠 ⚪
 - parallel groups when independent tasks can safely run concurrently
+
+BLOCKING, RISKY, TIME_CONSUMING, VERIFICATION_HEAVY and STANDARD are
+prose labels, not tag values.
 
 Use domain terms from `.workflows/CONTEXT.md` in task titles, specs, and test
 names.

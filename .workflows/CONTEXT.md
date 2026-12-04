@@ -34,7 +34,10 @@
 
 ### Glossary (plan 20261030-046)
 - **just-surface** — the repo's single command entrypoint: root justfile wrapping scripts/; `just --unsorted --summary` is the recipe inventory (just 1.59 sorts `--summary` alphabetically; `--unsorted` = source order; `[private]` hides a recipe from the list).
-- **ci-lite** — state-free gate subset (`drift` + `docs` + `agents`); what CI runs because the full suite still needs gitignored `.workflows/` live state (hardening follow-up).
+- **ci-lite** — state-free gate subset (`drift` + `docs` + `agents`); what
+  CI runs because the full suite still needs tracked `.workflows/` state
+  (plan, specs, reviews, WIP) selected by targeted gitignore negations
+  (hardening follow-up).
 - **doc-gate rule** — task packs whose Allowed Changes touch a doc surface (docs/, prompts/, skills/, agents/, README.md, CHANGELOG.md) extend `verify` with `just docs`.
 
 ### Decisions (20261030-046)

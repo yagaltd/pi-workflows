@@ -5,8 +5,9 @@ import { gateCommandsFor, lintPlan, parsePlan } from "../extensions/index.ts";
 import { mergeInitGitignore } from "../scripts/init-extract.ts";
 
 const ROOT = path.resolve(import.meta.dir, "..");
-const read = (relativePath: string): string =>
-  readFileSync(path.join(ROOT, relativePath), "utf8");
+const read = (relativePath: string): string => {
+  return readFileSync(path.join(ROOT, relativePath), "utf8");
+};
 
 const PLAN_SKILL = read("skills/plan/SKILL.md");
 const CONTRACT_FORMAT = read("templates/CONTRACT-FORMAT.md");
@@ -99,11 +100,9 @@ ${example}
 
   const tddTask = tasks.find((task) => task.tdd === true);
   expect(tddTask, "the documented Tasks example must include a task with **tdd**: true").toBeDefined();
-  expect(
-    gateCommandsFor(withPolicy(tddTask!)).some((command) =>
-      command.includes("--layers lint,boundary,test,tdd-guard")
-    ),
-  ).toBe(true);
+  const commands = gateCommandsFor(withPolicy(tddTask!));
+  const gateLayer = "--layers lint,boundary,test,tdd-guard";
+  expect(commands.some((command) => command.includes(gateLayer))).toBe(true);
   for (const task of tasks) expect(task.contractPath).toMatch(/task-\d+\.spec/);
 });
 

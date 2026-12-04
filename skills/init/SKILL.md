@@ -58,8 +58,14 @@ Tree rules:
 
 - Every directory maps to a module from Phase 2 (no junk drawers)
 - Tests mirror src/ layout
-- `.workflows/` exists for workflow state (gitignore it unless the team
-  wants it shared)
+- Ignore `.workflows/*` and add negations for the shared state below in
+  `.gitignore`; contracts must be tracked at `HEAD` for `worker worktrees`:
+  `!.workflows/plan.md`, `!.workflows/specs/`, `!.workflows/reviews/`,
+  `!.workflows/wip/`, `!.workflows/LOG.md`, `!.workflows/CONTEXT.md`,
+  `!.workflows/ideas.md`, `!.workflows/tree.json`,
+  `!.workflows/proposals/`, `!.workflows/decisions/`,
+  `!.workflows/archive/`, `!.workflows/profile.json`,
+  `!.workflows/evals/`
 - Present the tree with the architecture; 🛑 GATE: human approves BOTH
 
 On approval, write `.workflows/docs/architecture.md` using the `/docs`
@@ -287,7 +293,8 @@ project's
    generated paths, write `.pi/APPEND_SYSTEM.md` with
    `mergeAppendSystem(existing, buildInitPersonaFragment(personaText))`.
    Merge the consumer `.gitignore` with `mergeInitGitignore(existing)` so
-   `!.pi/APPEND_SYSTEM.md` and `!.workflows/wip/` survive broad ignore rules.
+   `!.pi/APPEND_SYSTEM.md` and the tracked `.workflows/` state survive broad
+   ignore rules.
    Never overwrite unrelated `.pi/APPEND_SYSTEM.md` content, edit root
    `mise.toml`, define repo `check`/`verify`, or change the persona source.
    Report both generated paths in the handoff; LOG writes stay gate-only.

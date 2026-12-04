@@ -236,12 +236,14 @@ Tasks in `.workflows/plan.md` reference `.spec` files. You review the
 contract; the worker implements against it. A plan entry:
 
 ```markdown
-### TASK 2: Add Redis client module
+### TASK 2 (Tier B, 🔴): Add Redis client module
 - **Agent**: worker
-- **Depends on**: TASK 1
-- **Contract**: .workflows/specs/task-redis-client.spec
-- **Bottleneck**: 🔴 BLOCKING
 - **Testing strategy**: example-based
+- **Wave**: 1
+- **Depends On**: TASK 1
+- **Allowed**: src/cache/redis.ts, tests/cache/redis.test.ts
+- **tdd**: true
+- **Verify**: bun test tests/cache/redis.test.ts
 - **Status**: ⬜ PENDING
 ```
 

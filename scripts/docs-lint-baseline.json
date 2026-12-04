@@ -3,7 +3,7 @@
   "generated_by": "bash scripts/docs-lint.sh --write-baseline",
   "sections": {
     "markdownlint-cli2": {
-      "total": 343,
+      "total": 339,
       "files": {
         "AGENTS.md": 11,
         "README.md": 45,
@@ -43,7 +43,7 @@
         "skills/idea/SKILL.md": 5,
         "skills/init/SKILL.md": 1,
         "skills/optimize/SKILL.md": 7,
-        "skills/plan/SKILL.md": 31,
+        "skills/plan/SKILL.md": 27,
         "skills/refactor/SKILL.md": 5,
         "skills/review/SKILL.md": 14,
         "templates/ADR-FORMAT.md": 3,
@@ -61,7 +61,7 @@
       "files": {}
     },
     "harper-cli": {
-      "total": 1152,
+      "total": 1151,
       "files": {
         "ADR-FORMAT.md": 9,
         "ADR.md": 1,
@@ -75,7 +75,7 @@
         "PROPOSAL-FORMAT.md": 3,
         "README.md": 48,
         "REVIEW_GUIDELINES.md": 1,
-        "SKILL.md": 403,
+        "SKILL.md": 402,
         "STATUS-VOCABULARY.md": 7,
         "THINKING-TOOLS.md": 9,
         "abort.md": 9,

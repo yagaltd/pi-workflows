@@ -17,6 +17,7 @@ Make the plan-authoring surface match `dispatch_next`'s actual contract so a pla
 - `prompts/next.md` and `prompts/auto-next.md` list `plan-lint` and `contract-not-at-head` with repair remedies.
 - `skills/init/SKILL.md` stops recommending a blanket `.workflows/` ignore; `scripts/init-extract.ts` `mergeInitGitignore` emits negations for `plan.md`, `specs/`, `reviews/`, `wip/`, `LOG.md`, `CONTEXT.md`, `ideas.md`, `tree.json`, `proposals/`, `decisions/`, `archive/`, `profile.json`, `evals/`.
 - `tests/fix-plan-template-drift.test.ts` pins all of the above at their source files; existing parser-shaped fixtures stay green.
+- `scripts/docs-lint-baseline.json` is regenerated through `bash scripts/docs-lint.sh --write-baseline` only if the canonical docs edits change measured counts; no hand edits.
 - No parser changes: `extensions/index.ts` stays strict.
 
 ## Boundaries
@@ -30,6 +31,11 @@ Make the plan-authoring surface match `dispatch_next`'s actual contract so a pla
 - prompts/next.md
 - prompts/auto-next.md
 - scripts/init-extract.ts
+- scripts/docs-lint-baseline.json (adjudicated: gate-regenerated only — the canonical docs edits lower the measured markdownlint/harper counts)
+- .workflows/LOG.md (orchestrator execution note only)
+- .workflows/CONTEXT.md (adjudicated: one glossary line — replace the stale blanket-gitignore wording with the tracked-negation wording)
+- .workflows/reviews/** (adjudicated: the fix verdict file is part of the gate proof)
+- .workflows/wip/** (adjudicated: the active WIP batch state file is part of the gate proof, not a code change)
 - tests/fix-plan-template-drift.test.ts
 - tests/dispatch-parse.test.ts (fixture alignment only)
 - tests/dispatch-contract.test.ts (fixture alignment only)

@@ -352,58 +352,60 @@ One row per decision the plan rests on; both fields REQUIRED:
 
 | Task | Agent | Goal | Bottleneck | Testing Strategy | Wave | Depends On |
 |------|-------|------|------------|------------------|------|------------|
-| TASK_1 | scout | Survey auth module | ⚪ STANDARD | — | 0 | — |
-| TASK_2 | worker | Add login API `tdd:` | 🔴 BLOCKING | example-based | 1 | TASK_1 |
-| TASK_3 | worker | Add OAuth flow | 🟡 RISKY | example-based | 1 | TASK_1 |
-| TASK_4 | worker | Rate limiter | 🟠 VERIFICATION_HEAVY | property-based | 2 | TASK_2 |
-| TASK_5 | worker | Docs: auth architecture | ⚪ STANDARD | — | 3 | TASK_2-4 |
+| TASK_1 | scout | Survey auth module | ⚪ | — | 0 | — |
+| TASK_2 | worker | Add login API | 🔴 | example-based | 1 | TASK_1 |
+| TASK_3 | worker | Add OAuth flow | 🟡 | example-based | 1 | TASK_1 |
+| TASK_4 | worker | Rate limiter | 🟠 | property-based | 2 | TASK_2 |
+| TASK_5 | worker | Docs: auth architecture | ⚪ | — | 3 | TASK_2-4 |
 
-**Task flags** (append to the Goal cell; mirrored in the task's detail block):
-- `tdd:` — build task routes through the two-phase TDD task shape
-  (`agents/dispatch-shapes.md` §TDD task shape) when `/next` dispatches it:
-  tester Wave A writes the failing tests from the spec's exact `Test:`
-  selectors → the orchestrator gates coverage (`tdd-guard verify --spec .workflows/specs/<task>.spec --tests <dir> --format json`) →
-  Wave B worker + reviewer (reviewer Layer 2: the task gate
-  `agent-spec lifecycle <spec> --code . --layers lint,boundary,test,tdd-guard`,
-  standalone `tdd-guard lint` / `tdd-guard verify --spec`). Only meaningful
-  on build tasks whose spec scenarios all carry `Test:` selectors.
-  tdd-guard not installed → agent-spec reports SKIP (never PASS) → legacy
-  single worker→reviewer shape, skip stated loudly. Gaming, weakening and
-  drift checks stay uncovered (DEC-003 accepted risk).
+`**tdd**: true` is the only switch for the gate layer. The Goal cell
+carries no flag; the two-phase shape follows
+`agents/dispatch-shapes.md`. Every scenario needs a `Test:` selector.
+Gaming, weakening and drift checks stay uncovered (DEC-003 accepted
+risk).
 
 ## Tasks
 
-TASK field bullets use canonical grammar `- **Label**: value` (colon outside
-bold; the dispatcher tolerates `**Label:**` — see CONTRACT-FORMAT, "Plan TASK
-bullet grammar").
-### TASK 1: Scout <area>
-- **Agent**: scout
-- **Depends on**: none
-- **Bottleneck**: ⚪ STANDARD
-- **What**: <specific>
-- **Verify**: .workflows/CONTEXT.md exists with findings
-- **Status**: ⬜ PENDING / ✅ DONE / ❌ FAILED
+TASK field bullets use canonical grammar `- **Label**: value` (colon
+outside bold; see CONTRACT-FORMAT, "Plan TASK
+bullet grammar"). The dispatcher derives each contract path as
+`.workflows/specs/task-<num>.spec` and prints it in the pack. The six
+bullets below are the parser's data fields; `**Agent**`, `**What**`,
+`**Testing strategy**`, `**Skills**` and `**Parallel group**` are human
+annotations only. A task body carries no flag, contract or bottleneck
+bullet; the heading's bare emoji is the policy tag.
 
-### TASK 2: Build <thing>
-- **Agent**: worker
-- **Depends on**: TASK 1
-- **Parallel group**: [PARALLEL-GROUP: A]
-- **Contract**: .workflows/specs/task-<name>.spec
-- **Bottleneck**: 🔴 BLOCKING
-- **Testing strategy**: example-based
-- **Flags**: `tdd:` (optional — routes this build task to the tester
-  two-phase shape at `/next`; see Task flags under Spec Map)
-- **Skills**: <optional — installed domain skills relevant to this task
-  (e.g. rust-review, modern-web-guidance, security-audit); told explicitly,
-  not description luck>
-- **What**: <specific>
-- **Verify**: agent-spec lifecycle .workflows/specs/task-<name>.spec --code . --layers lint,boundary,test,tdd-guard
+### TASK 1 (Tier B, ⚪): Scout the module
+- **Agent**: scout
+- **What**: Record findings
+- **Wave**: 0
+- **Depends On**: none
+- **Allowed**: .workflows/CONTEXT.md
+- **tdd**: false
+- **Verify**: test -f .workflows/CONTEXT.md
 - **Status**: ⬜ PENDING
 
-### TASK N: Docs (optional — significant changes only)
-- **Agent**: worker (cheap dispatch per registry)
-- **Depends on**: all build tasks
-- **What**: Update `.workflows/docs/architecture.md` with what changed
+### TASK 2 (Tier B, 🔴): Build the feature
+- **Agent**: worker
+- **Parallel group**: [PARALLEL-GROUP: A]
+- **Testing strategy**: example-based
+- **Skills**: rust-review (optional — installed domain skills named explicitly)
+- **What**: Implement the feature
+- **Wave**: 1
+- **Depends On**: TASK 1
+- **Allowed**: src/feature.ts, tests/feature.test.ts
+- **tdd**: true
+- **Verify**: bun test tests/feature.test.ts
+- **Status**: ⬜ PENDING
+
+### TASK 3 (Tier B, ⚪): Update docs
+- **Agent**: worker
+- **What**: Update `.workflows/docs/architecture.md`
+- **Wave**: 2
+- **Depends On**: TASK 2
+- **Allowed**: docs/architecture.md
+- **tdd**: false
+- **Verify**: mise run docs
 - **Status**: ⬜ PENDING
 
 (No verify/quality tasks: `/next` verdict-gates every task automatically;
@@ -412,8 +414,8 @@ bullet grammar").
 ## Contracts (generated after approval)
 | Task | Contract File | Scenarios |
 |------|--------------|-----------|
-| TASK 2 | .workflows/specs/task-<name>.spec | 4 scenarios |
-| TASK 3 | .workflows/specs/task-<other>.spec | 3 scenarios |
+| TASK 2 | .workflows/specs/task-2.spec | 4 scenarios |
+| TASK 3 | .workflows/specs/task-3.spec | 3 scenarios |
 
 ## Ledger Resolution
 Drain before grow: every row of the last ship report's follow-up table is

@@ -43,6 +43,27 @@ const APPEND_SYSTEM_NEGATION = "!.pi/APPEND_SYSTEM.md";
 const WIP_NEGATION = "!.workflows/wip/";
 const WIP_CONTENTS_IGNORE = ".workflows/wip/**";
 const WIP_CONTENTS_NEGATION = `!${WIP_CONTENTS_IGNORE}`;
+/** Tracked plan state survives a broad .workflows/* ignore rule. */
+const WORKFLOW_NEGATIONS = [
+  "!.workflows/plan.md",
+  "!.workflows/specs/",
+  "!.workflows/reviews/",
+  WIP_NEGATION,
+  "!.workflows/LOG.md",
+  "!.workflows/CONTEXT.md",
+  "!.workflows/ideas.md",
+  "!.workflows/tree.json",
+  "!.workflows/proposals/",
+  "!.workflows/decisions/",
+  "!.workflows/archive/",
+  "!.workflows/profile.json",
+  "!.workflows/evals/",
+];
+const OWNED_NEGATIONS = new Set([
+  APPEND_SYSTEM_NEGATION,
+  WIP_CONTENTS_NEGATION,
+  ...WORKFLOW_NEGATIONS,
+]);
 
 /** Owner-confirmed installed Rust skills + the canonical gate rule drafted
  *  into Rust charters. The gate itself is a CLI, never an installed skill. */
@@ -82,7 +103,17 @@ export function mergeAppendSystem(existing: string | null, fragment: string): st
   return `${existing}${separator}${normalized}`;
 }
 
-/** Keep unrelated ignore rules, make the negations effective, stay idempotent. */
+/**
+ * @cc [label:init-ignore] tracked-workflow-state
+ * A broad .workflows/* ignore rule keeps negations for the plan, specs,
+ * reviews, WIP and durable state, so contracts stay tracked at HEAD for
+ * worker worktrees.
+ */
+/**
+ * @cc [label:init-ignore] idempotent-ignore-merge
+ * Repeated merges preserve unrelated rules and never duplicate owned
+ * negations; later WIP content ignores keep their re-inclusion.
+ */
 export function mergeInitGitignore(existing: string | null): string {
   const source = existing ?? "";
   const lines = source.length ? source.replace(/\r\n/g, "\n").split("\n") : [];
@@ -90,20 +121,18 @@ export function mergeInitGitignore(existing: string | null): string {
 
   for (let i = 0; i < lines.length; i++) if (lines[i] === ".pi/") lines[i] = ".pi/*";
   const needsContentsNegation = lines.includes(WIP_CONTENTS_IGNORE);
-  const merged = lines.filter(
-    (line) =>
-      line !== APPEND_SYSTEM_NEGATION
-      && line !== WIP_NEGATION
-      && line !== WIP_CONTENTS_NEGATION,
-  );
+  const merged = lines.filter((line) => !OWNED_NEGATIONS.has(line));
 
   const piIndex = merged.lastIndexOf(".pi/*");
   if (piIndex >= 0) merged.splice(piIndex + 1, 0, APPEND_SYSTEM_NEGATION);
   else merged.push(APPEND_SYSTEM_NEGATION);
 
   const workflowsIndex = merged.lastIndexOf(".workflows/*");
-  if (workflowsIndex >= 0) merged.splice(workflowsIndex + 1, 0, WIP_NEGATION);
-  else merged.push(WIP_NEGATION);
+  if (workflowsIndex >= 0) {
+    merged.splice(workflowsIndex + 1, 0, ...WORKFLOW_NEGATIONS);
+  } else {
+    merged.push(...WORKFLOW_NEGATIONS);
+  }
 
   // A consumer's later `.workflows/wip/**` ignore outranks the directory
   // negation, so re-include the files after it as well.
@@ -862,10 +891,12 @@ export function writeAdoptDrafts(root: string, draft: AdoptDraft, outDir?: strin
   fs.writeFileSync(profile, `${JSON.stringify(profileJson, null, 2)}\n`);
   fs.writeFileSync(charter, buildCharterDraft(root, draft));
   const { files: topFiles } = topLevel(root);
+  // Mirror the consumer ignore rule: .workflows/* is ignored, while
+  // mergeInitGitignore re-includes the tracked plan state.
   const treeManifest = {
     roots: draft.treeDomains.map((t) => t.path),
     files: topFiles,
-    ignore: [".workflows", "node_modules"],
+    ignore: [".workflows/*", "node_modules"],
   };
   fs.writeFileSync(tree, `${JSON.stringify(treeManifest, null, 2)}\n`);
   const lines = [
@@ -908,6 +939,11 @@ export interface AdoptVerification {
   checks: AdoptCheck[];
 }
 
+/**
+ * @cc [label:init-tree] check-tree-ignore-normalization
+ * The placement checker treats .workflows/* as a literal path, so the
+ * draft's glob becomes the directory name before the scan.
+ */
 /** Verify-by-gate: the deterministic lints over the DRAFT files — profile-lint
  *  (schema + every pointer/tree path exists + commands resolve), agents-lint
  *  (charter doctrine: pointer paths, CORE, 60-line budget, no unfilled slot),
@@ -936,7 +972,12 @@ export async function verifyAdoptDrafts(root: string, files: AdoptDraftFiles): P
     void e;
   }
   const treeRoot = path.dirname(path.dirname(files.tree));
-  const treeResult = checkTree(treeRoot, treeManifest);
+  // check-tree matches ignore entries as names, not globs; the draft keeps
+  // .workflows/* to mirror the consumer ignore rule.
+  const ignore = (treeManifest.ignore ?? []).map((p) => {
+    return p === ".workflows/*" ? ".workflows" : p;
+  });
+  const treeResult = checkTree(treeRoot, { ...treeManifest, ignore });
   const checks: AdoptCheck[] = [
     { name: "profile-lint", path: files.profile, ...profile },
     { name: "agents-lint", path: files.charter, ...agents },
