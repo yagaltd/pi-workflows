@@ -89,7 +89,7 @@ TASK field bullets use canonical grammar `- **Label**: value` (colon outside bol
 - **Allowed**: .workflows/reviews/gate-subtraction-replay.md
 - **tdd**: false
 - **Verify**: test -f .workflows/reviews/gate-subtraction-replay.md
-- **Status**: ⬜ PENDING
+- **Status**: ✅ DONE
 
 ### TASK 2 (Tier B, 🔴): Remove the per-spec guard shim
 - **Agent**: worker
@@ -153,5 +153,5 @@ Drain before grow: every row of the last ship report's follow-up table is resolv
 | over-engineered gate surface | done(20261204-093/TASK_2-5) | this plan subtracts it |
 
 ## Execution Notes
-<filled in as tasks are completed — includes cost, duration, and learnings per task>
+TASK 1 ✅ DONE — worker 1m37s / $0.0350, reviewer 1m19s / $0.0179; replay artifact 101 lines; 14 classified failure rows; reduced-chain speed savings unmeasured.
 lessons: les-20261201-091-task-1 (lean flow doctrine), les-20261201-091-task-2 (baseline regen + docs debt), les-20261201-091-task-3 (derived numeric pins), les-20261201-089-task-1 (ship-gate split), les-20261201-089-task-2 (recorded-evidence review)

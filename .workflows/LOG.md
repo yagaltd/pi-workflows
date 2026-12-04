@@ -449,3 +449,4 @@ All 6 checks PASS. No FAILs, no SKIPs. Archive-state note (check 1, transparent)
 20261204 FIX fix-plan-template-drift: reviewer round 2 P1 adjudicated — .workflows/wip/ added to Allowed for the active batch state file; WIP start recreated with the amended scope, no hand-edited state.
 20261204 FIX fix-plan-template-drift: second adjudication — .workflows/reviews/** added to Allowed for the bound verdict file; guard boundary now covers all gate artifacts.
 20261204 PLAN 093 bootstrap: gate-subtraction plan, five specs, scout facts and reviewer verdict committed to HEAD; WIP batch shipped.
+20261204 PLAN 093 TASK 1: gate-subtraction replay committed; reviewer ok:true; WIP batch shipped.
