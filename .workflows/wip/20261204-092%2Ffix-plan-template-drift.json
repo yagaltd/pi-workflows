@@ -15,11 +15,27 @@
     "tests/fix-plan-template-drift.test.ts"
   ],
   "root_cause": "050da47 tightened dispatch_next (lintPlan, contract-not-at-head) without reconciling the plan-authoring docs/templates/init generator; no conformance test fed the documented template through parsePlan/lintPlan.",
-  "verdict": null,
-  "status": "awaiting-review",
+  "verdict": ".workflows/reviews/fix-plan-template-drift.md",
+  "status": "shipped",
   "created_at": "2026-12-04T08:20:17.927Z",
   "task_ids": [
     "fix-plan-template-drift"
   ],
-  "verified_files": []
+  "verified_files": [
+    ".workflows/CONTEXT.md",
+    ".workflows/LOG.md",
+    ".workflows/reviews/fix-plan-template-drift.md",
+    ".workflows/specs/fix-plan-template-drift.spec",
+    ".workflows/wip/20261204-092%2Ffix-plan-template-drift.json",
+    "docs/architecture.md",
+    "prompts/auto-next.md",
+    "prompts/next.md",
+    "scripts/docs-lint-baseline.json",
+    "scripts/init-extract.ts",
+    "skills/idea/SKILL.md",
+    "skills/init/SKILL.md",
+    "skills/plan/SKILL.md",
+    "templates/CONTRACT-FORMAT.md",
+    "tests/fix-plan-template-drift.test.ts"
+  ]
 }
