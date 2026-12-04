@@ -96,9 +96,9 @@ TASK field bullets use canonical grammar `- **Label**: value` (colon outside bol
 - **What**: Replace `scripts/flow-gates.mjs` temp-dir staging with one guard call + one lifecycle per spec; delete the three test files added by `050da47`; keep `lintPlan` and `contract-not-at-head` narrowly.
 - **Wave**: 1
 - **Depends On**: TASK 1
-- **Allowed**: scripts/flow-gates.mjs, prompts/verify.md, tests/dispatch-contract.test.ts, tests/flows-gates.test.ts, tests/contract-format-rules.test.ts
+- **Allowed**: scripts/flow-gates.mjs, prompts/verify.md, tests/dispatch-contract.test.ts, tests/flows-gates.test.ts, tests/contract-format-rules.test.ts, tests/gate-subtraction.test.ts/**
 - **tdd**: true
-- **Verify**: bun test tests/flows-gates.test.ts tests/dispatch-contract.test.ts tests/contract-format-rules.test.ts && mise run format-check
+- **Verify**: bun test tests/gate-subtraction.test.ts && mise run format-check
 - **Status**: ⬜ PENDING
 
 ### TASK 3 (Tier B, ⚪): Archive TypeLLM confidence surface
@@ -136,11 +136,11 @@ TASK field bullets use canonical grammar `- **Label**: value` (colon outside bol
 ## Contracts (generated after approval)
 | Task | Contract File | Scenarios |
 |------|--------------|-----------|
-| TASK 1 | .workflows/specs/task-1.spec | 3 scenarios |
-| TASK 2 | .workflows/specs/task-2.spec | 4 scenarios |
-| TASK 3 | .workflows/specs/task-3.spec | 3 scenarios |
-| TASK 4 | .workflows/specs/task-4.spec | 4 scenarios |
-| TASK 5 | .workflows/specs/task-5.spec | 4 scenarios |
+| TASK 1 | .workflows/specs/task-1.spec | 4 scenarios |
+| TASK 2 | .workflows/specs/task-2.spec | 5 scenarios |
+| TASK 3 | .workflows/specs/task-3.spec | 5 scenarios |
+| TASK 4 | .workflows/specs/task-4.spec | 6 scenarios |
+| TASK 5 | .workflows/specs/task-5.spec | 5 scenarios |
 
 ## Ledger Resolution
 Drain before grow: every row of the last ship report's follow-up table is resolved here — token grammar: `done(<task-ref>)` / `closed(<reason>)` / `deferred(trigger: <condition>)`.
@@ -154,4 +154,8 @@ Drain before grow: every row of the last ship report's follow-up table is resolv
 
 ## Execution Notes
 TASK 1 ✅ DONE — worker 1m37s / $0.0350, reviewer 1m19s / $0.0179; replay artifact 101 lines; 14 classified failure rows; reduced-chain speed savings unmeasured.
+- context: updated — gate-failure classification terms and the reduced-chain projection limit promoted to .workflows/CONTEXT.md.
+- TASK 2 scope adjudication — one surviving test file under tests/gate-subtraction.test.ts/** carries the five exact Test: selectors and mirrors each Allowed boundary; Verify runs that test tree; the three shim test files remain deletions.
+- Round 1 P1 fixes — the shipped 092 spec was removed from the live spec set (Git history preserves it), and .workflows/specs was removed from TASK 2's spec boundary.
+- Layer 3/4 sweep — docs-lint, check-drift and README command wiring are clean; the 53 stale code files are 38 tests plus 15 internal gate/doc files from 17 commits. README's drift table lacks the Path hygiene row for section 14; TASK 5 owns that declared Docs impact. See .workflows/reviews/task-2-scope.md.
 lessons: les-20261201-091-task-1 (lean flow doctrine), les-20261201-091-task-2 (baseline regen + docs debt), les-20261201-091-task-3 (derived numeric pins), les-20261201-089-task-1 (ship-gate split), les-20261201-089-task-2 (recorded-evidence review)

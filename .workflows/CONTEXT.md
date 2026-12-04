@@ -94,3 +94,8 @@
 - **Design matrix** — advisory FR × DP map at `.workflows/docs/design-matrix/<slug>.md`; never a gate, verdict, or status change.
 - **Declared-order authority** — matrix classification is relative to declared FR/DP order; rows and columns are never silently permuted.
 - **Coupled-as-declared** — marks on both sides of the chosen triangle; a redesign or explicit reordering signal, not a pass.
+
+### Glossary (plan 20261204-093, TASK 1)
+- **gate-failure replay** — classifies each historical gate failure as `worker-defect`, `gate-false-positive`, or `bookkeeping`; only the first is a true positive.
+- **reduced-chain projection** — a reduced-chain estimate that is not a measured speedup: the recorded bench times only retained gates, while the subtracted per-spec shim has no timed before/after line item.
+- **thin spine** — `agent-spec lifecycle` + `guard`, `bun test`, `dprint`, minimal docs/drift, WIP proof, mechanical settle, and a post-merge reviewer.

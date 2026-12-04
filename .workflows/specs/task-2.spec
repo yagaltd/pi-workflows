@@ -2,7 +2,7 @@ spec: task
 name: "remove-per-spec-guard-shim"
 tags: [flow-gates, agent-spec, subtraction]
 max-rounds: 2
-verify: "bun test tests/flows-gates.test.ts tests/dispatch-contract.test.ts tests/contract-format-rules.test.ts && mise run format-check"
+verify: "bun test tests/gate-subtraction.test.ts && mise run format-check"
 ---
 
 ## Intent
@@ -14,7 +14,7 @@ Replace `scripts/flow-gates.mjs`'s temp-dir-per-spec workaround with one `agent-
 - `agent-spec 0.3.5` has no `guard --spec`; use `guard --spec-dir .workflows/specs --code . --change-scope staged` once.
 - One `agent-spec lifecycle <spec> --code . --format json` per spec replaces per-spec staging.
 - `extensions/index.ts` `lintPlan` and `contract-not-at-head` stay unchanged.
-- Delete `tests/dispatch-contract.test.ts`, `tests/flows-gates.test.ts`, and `tests/contract-format-rules.test.ts`.
+- Delete `tests/dispatch-contract.test.ts`, `tests/flows-gates.test.ts`, and `tests/contract-format-rules.test.ts`; replace their checks with one surviving test file under `tests/gate-subtraction.test.ts/**` that carries the five exact `Test:` selectors and mirrors every Allowed boundary path.
 - No new compatibility shim, version probe, or temp-dir staging remains.
 
 ## Boundaries
@@ -25,13 +25,13 @@ Replace `scripts/flow-gates.mjs`'s temp-dir-per-spec workaround with one `agent-
 - `tests/dispatch-contract.test.ts`
 - `tests/flows-gates.test.ts`
 - `tests/contract-format-rules.test.ts`
-- `.workflows/specs`
+- `tests/gate-subtraction.test.ts/**`
 
 ### Forbidden
 - `extensions/index.ts`
 - `scripts/wip.mjs`
 - `scripts/check-drift.sh`
-- Any doc, README, CHANGELOG, or path outside the five files above.
+- Any doc, README, CHANGELOG, or path outside the Allowed Changes paths above.
 
 ## Acceptance Criteria
 
