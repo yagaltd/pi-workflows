@@ -6,7 +6,7 @@
   ],
   "root_cause": "TASK 2 TDD needs one surviving exact-selector test file; its Verify line and the Layer 3/4 hygiene sweep must be at HEAD before worktrees are created.",
   "verdict": ".workflows/reviews/task-2-scope.md",
-  "status": "ready-to-ship",
+  "status": "shipped",
   "created_at": "2026-12-04T11:42:03.339Z",
   "task_ids": [
     "task-2-scope"
