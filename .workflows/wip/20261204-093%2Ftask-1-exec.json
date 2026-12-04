@@ -6,10 +6,16 @@
   ],
   "root_cause": "Plan 093 task-1 replay landed with reviewer ok:true; bind verdict and verified files before SHIP.",
   "verdict": ".workflows/reviews/task-1.md",
-  "status": "ready-to-ship",
+  "status": "shipped",
   "created_at": "2026-12-04T10:42:08.087Z",
   "task_ids": [
     "task-1-exec"
   ],
-  "verified_files": []
+  "verified_files": [
+    ".workflows/LOG.md",
+    ".workflows/plan.md",
+    ".workflows/reviews/gate-subtraction-replay.md",
+    ".workflows/reviews/task-1.md",
+    ".workflows/wip/20261204-093%2Ftask-1-exec.json"
+  ]
 }
