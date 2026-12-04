@@ -6,10 +6,21 @@
   ],
   "root_cause": "Plan 093 gate subtraction bootstrap: plan and five executable specs must be tracked at HEAD before dispatch_next can hand work to worker worktrees.",
   "verdict": ".workflows/reviews/plan-093-bootstrap.md",
-  "status": "ready-to-ship",
+  "status": "shipped",
   "created_at": "2026-12-04T10:20:26.551Z",
   "task_ids": [
     "task-1"
   ],
-  "verified_files": []
+  "verified_files": [
+    ".workflows/LOG.md",
+    ".workflows/plan.md",
+    ".workflows/reviews/plan-093-bootstrap.md",
+    ".workflows/scout/20261204-093-gate-subtraction.md",
+    ".workflows/specs/task-1.spec",
+    ".workflows/specs/task-2.spec",
+    ".workflows/specs/task-3.spec",
+    ".workflows/specs/task-4.spec",
+    ".workflows/specs/task-5.spec",
+    ".workflows/wip/20261204-093%2Ftask-1.json"
+  ]
 }
